@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Loader2 } from "lucide-react";
 import { showToast } from "@/components/ui/toast";
+import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics";
 
 function ArrowIcon() {
   return (
@@ -55,7 +56,7 @@ export function NewsletterForm() {
       }
 
       showToast(t("success"), "success");
-      window.gtag?.("event", "newsletter_signup", { method: "footer" });
+      trackEvent(ANALYTICS_EVENTS.newsletterSignup, { method: "footer" });
       form.reset();
     } catch (err) {
       showToast(
