@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { legalPageWidth } from "@/components/legal/LegalDocument";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -17,6 +17,7 @@ export async function generateMetadata({
     title: t("title"),
     description: t("description"),
     alternates: pageAlternates(locale, "/legal-notice"),
+    openGraph: pageOpenGraph(locale, "/legal-notice"),
   };
 }
 
