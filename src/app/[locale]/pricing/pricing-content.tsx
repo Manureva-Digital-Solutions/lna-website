@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { LinkButton } from "@/components/ui/button";
+import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
@@ -454,6 +455,12 @@ export function PricingContent() {
                       className="mt-6 w-full"
                       variant={isPro ? "default" : "outline"}
                       href={tier.ctaHref}
+                      onClick={() =>
+                        trackEvent(ANALYTICS_EVENTS.pricingCta, {
+                          tier: tier.key,
+                          href: tier.ctaHref,
+                        })
+                      }
                     >
                       {tier.cta}
                     </LinkButton>
@@ -624,13 +631,28 @@ export function PricingContent() {
           </AnimateIn>
           <AnimateIn delay={0.2}>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <LinkButton size="lg" href="/contact">
+              <LinkButton
+                size="lg"
+                href="/contact"
+                onClick={() =>
+                  trackEvent(ANALYTICS_EVENTS.pricingCta, {
+                    placement: "final",
+                    href: "/contact",
+                  })
+                }
+              >
                 {t("cta.buttonSales")}
               </LinkButton>
               <LinkButton
                 variant="outline"
                 size="lg"
                 href={registerUrl({ billing })}
+                onClick={() =>
+                  trackEvent(ANALYTICS_EVENTS.pricingCta, {
+                    placement: "final",
+                    href: "register",
+                  })
+                }
               >
                 {t("cta.buttonTrial")}
               </LinkButton>

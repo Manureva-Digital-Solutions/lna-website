@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/footer";
 import { SkipToContent } from "@/components/layout/skip-to-content";
 import { CrispChat } from "@/components/integrations/CrispChat";
 import { CookieConsent } from "@/components/integrations/CookieConsent";
+import { PlausibleAnalytics } from "@/components/integrations/PlausibleAnalytics";
 import { ToastProvider } from "@/components/ui/toast";
 import { DemoRequestModal } from "@/components/forms/DemoRequestModal";
 import { routing } from "@/i18n/routing";
@@ -101,6 +102,7 @@ export default async function LocaleLayout({
           </main>
           <Footer />
           <CrispChat />
+          <PlausibleAnalytics />
           <CookieConsent />
           <ToastProvider />
           <DemoRequestModal />

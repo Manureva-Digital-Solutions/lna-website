@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Loader2, AlertCircle, X } from "lucide-react";
+import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics";
 
 interface FormErrors {
   name?: string;
@@ -85,9 +86,8 @@ export function DemoRequestForm({ onClose, isModal }: DemoRequestFormProps) {
       // Soft-fail ack still counts as success (lead already in inbox).
       setAcknowledged(data.acknowledged !== false);
       setStatus("success");
-      window.gtag?.("event", "demo_request_submitted", {
-        company: formData.get("company"),
-        role: formData.get("role"),
+      trackEvent(ANALYTICS_EVENTS.demoRequest, {
+        role: String(formData.get("role") || ""),
       });
     } catch (err) {
       setStatus("error");

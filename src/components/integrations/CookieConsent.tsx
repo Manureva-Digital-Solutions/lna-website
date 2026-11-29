@@ -5,14 +5,53 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 
 const CONSENT_KEY = "lna-cookie-consent";
+/** CNIL / Gilbert (LNAW-12): store choice for 6 months, then ask again. */
+const CONSENT_TTL_MS = 182 * 24 * 60 * 60 * 1000;
+
 /** Dispatched when the user asks to reopen cookie preferences (footer link). */
 export const COOKIE_CONSENT_OPEN_EVENT = "cookie-consent-open";
 
 export type ConsentValue = "all" | "essential" | null;
 
-export function getConsent(): ConsentValue {
+type StoredConsent = {
+  value: "all" | "essential";
+  at: number;
+};
+
+function readStored(): StoredConsent | null {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem(CONSENT_KEY) as ConsentValue;
+  const raw = localStorage.getItem(CONSENT_KEY);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as StoredConsent | string;
+    // Legacy: plain "all" | "essential" string (pre–LNAW-12).
+    if (parsed === "all" || parsed === "essential") {
+      return { value: parsed, at: Date.now() };
+    }
+    if (
+      parsed &&
+      typeof parsed === "object" &&
+      (parsed.value === "all" || parsed.value === "essential") &&
+      typeof parsed.at === "number"
+    ) {
+      if (Date.now() - parsed.at > CONSENT_TTL_MS) {
+        localStorage.removeItem(CONSENT_KEY);
+        return null;
+      }
+      return parsed;
+    }
+  } catch {
+    /* ignore corrupt / legacy non-JSON */
+    if (raw === "all" || raw === "essential") {
+      return { value: raw, at: Date.now() };
+    }
+  }
+  localStorage.removeItem(CONSENT_KEY);
+  return null;
+}
+
+export function getConsent(): ConsentValue {
+  return readStored()?.value ?? null;
 }
 
 export function hasFullConsent(): boolean {
@@ -44,11 +83,13 @@ function subscribeConsent(cb: () => void) {
   };
 }
 
-function getConsentSnapshot() {
-  return localStorage.getItem(CONSENT_KEY);
+/** Client snapshot: consent value or "" when unset. */
+function getConsentSnapshot(): string {
+  return getConsent() ?? "";
 }
 
-function getServerSnapshot() {
+/** SSR: unknown so the banner does not flash before hydration. */
+function getServerSnapshot(): string {
   return "unknown";
 }
 
@@ -69,10 +110,12 @@ export function CookieConsent() {
     return () => window.removeEventListener(COOKIE_CONSENT_OPEN_EVENT, onOpen);
   }, []);
 
-  const visible = !consent && !dismissed;
+  // Show only when hydrated and no valid consent (empty string).
+  const visible = !dismissed && consent === "";
 
   function accept(value: "all" | "essential") {
-    localStorage.setItem(CONSENT_KEY, value);
+    const payload: StoredConsent = { value, at: Date.now() };
+    localStorage.setItem(CONSENT_KEY, JSON.stringify(payload));
     setDismissed(true);
     window.dispatchEvent(
       new CustomEvent("cookie-consent-change", { detail: value })

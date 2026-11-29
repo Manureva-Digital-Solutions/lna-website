@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Play } from "lucide-react";
+import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics";
 
 interface VideoEmbedProps {
   /** YouTube video ID or direct video URL */
@@ -66,7 +67,7 @@ export function VideoEmbed({
     if (!video || hasTrackedComplete.current) return;
     if (video.currentTime / video.duration > 0.9) {
       hasTrackedComplete.current = true;
-      window.gtag?.("event", "video_complete", {
+      trackEvent(ANALYTICS_EVENTS.videoComplete, {
         video_title: title,
         video_url: src,
       });
@@ -77,7 +78,7 @@ export function VideoEmbed({
     setPlaying(true);
     if (!hasTrackedPlay.current) {
       hasTrackedPlay.current = true;
-      window.gtag?.("event", "video_play", {
+      trackEvent(ANALYTICS_EVENTS.videoPlay, {
         video_title: title,
         video_url: src,
       });
