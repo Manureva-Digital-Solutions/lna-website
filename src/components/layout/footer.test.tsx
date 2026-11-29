@@ -171,6 +171,37 @@ describe("Footer", () => {
     ).toHaveAttribute("aria-selected", "false");
   });
 
+  it("navigates language options with ArrowDown/ArrowUp and closes on Escape (LNAW-136)", async () => {
+    const user = userEvent.setup();
+    renderWithIntl(<Footer />);
+
+    const trigger = screen.getByRole("button", {
+      name: en.languageSwitcher.label,
+    });
+    trigger.focus();
+    await user.keyboard("{ArrowDown}");
+
+    const english = screen.getByRole("option", {
+      name: en.languageSwitcher.english,
+    });
+    const francais = screen.getByRole("option", {
+      name: en.languageSwitcher.francais,
+    });
+    expect(english).toHaveFocus();
+
+    await user.keyboard("{ArrowDown}");
+    expect(francais).toHaveFocus();
+
+    await user.keyboard("{ArrowUp}");
+    expect(english).toHaveFocus();
+
+    await user.keyboard("{Escape}");
+    expect(
+      screen.queryByRole("option", { name: en.languageSwitcher.english })
+    ).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+  });
+
   it("renders matching FR labels including cookie settings and newsletter", async () => {
     const user = userEvent.setup();
     renderWithIntl(<Footer />, { locale: "fr" });
