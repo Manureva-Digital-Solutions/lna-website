@@ -12,6 +12,7 @@ import { DemoRequestModal } from "@/components/forms/DemoRequestModal";
 import { routing } from "@/i18n/routing";
 import { SITE_URL, PRELAUNCH } from "@/lib/site";
 import { localeOgImagePath } from "@/lib/og";
+import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import { ibmPlexMono, ibmPlexSans } from "@/lib/fonts";
 
 export function generateStaticParams() {
@@ -47,6 +48,7 @@ export async function generateMetadata({
       title: t("ogTitle"),
       description: t("ogDescription"),
       images: [ogImage],
+      ...pageOpenGraph(locale),
     },
     twitter: {
       card: "summary_large_image",
@@ -55,14 +57,7 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_URL),
     // Pre-launch: keep the site out of search indexes until launch day.
     robots: PRELAUNCH ? { index: false, follow: false } : undefined,
-    alternates: {
-      canonical: `${SITE_URL}/${locale}`,
-      languages: {
-        fr: `${SITE_URL}/fr`,
-        en: `${SITE_URL}/en`,
-        "x-default": `${SITE_URL}/fr`,
-      },
-    },
+    alternates: pageAlternates(locale),
   };
 }
 

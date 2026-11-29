@@ -18,7 +18,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { ThreeStepsVisuals } from "@/components/landing/visuals/ThreeStepsVisuals";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -31,6 +31,7 @@ export async function generateMetadata({
     title: t("title"),
     description: t("description"),
     alternates: pageAlternates(locale, "/about"),
+    openGraph: pageOpenGraph(locale, "/about"),
   };
 }
 

@@ -122,8 +122,9 @@ describe("LNAW-86 SEO metadata (title, canonical, hreflang, OG)", () => {
     expect(pricingFr.languages["x-default"]).toBe(`${SITE_URL}/fr/pricing`);
 
     const layout = read("src/app/[locale]/layout.tsx");
-    expect(layout).toMatch(/canonical:\s*`\$\{SITE_URL\}\/\$\{locale\}`/);
-    expect(layout).toMatch(/"x-default":\s*`\$\{SITE_URL\}\/fr`/);
+    // LNAW-110: layout uses shared helpers (canonical/hreflang + og:url).
+    expect(layout).toMatch(/alternates:\s*pageAlternates\(locale\)/);
+    expect(layout).toMatch(/pageOpenGraph\(locale\)/);
   });
 
   it("ships v4 locale OG PNGs at least 1200×630 (no legacy og-default.svg)", () => {

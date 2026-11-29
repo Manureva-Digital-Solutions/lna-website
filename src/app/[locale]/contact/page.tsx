@@ -5,7 +5,7 @@ import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { DemoRequestForm } from "@/components/forms/DemoRequestForm";
 import { Mail, Clock, Linkedin, Twitter, MapPin } from "lucide-react";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import { SOCIAL_LINKS } from "@/lib/site";
 
 export async function generateMetadata({
@@ -19,6 +19,7 @@ export async function generateMetadata({
     title: t("title"),
     description: t("description"),
     alternates: pageAlternates(locale, "/contact"),
+    openGraph: pageOpenGraph(locale, "/contact"),
   };
 }
 

@@ -9,7 +9,7 @@ import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BlogArticle } from "@/components/blog/BlogArticle";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, pageUrl } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string; locale: string }>;
@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: post.title,
       description: post.description,
+      url: pageUrl(locale, `/blog/${slug}`),
       images,
     },
     // Override layout twitter.images so posts keep their own share card (LNAW-122).
