@@ -1,6 +1,14 @@
 import { SITE_URL } from "@/lib/site";
 
 /**
+ * Absolute URL for a localized route (no trailing slash except site root locale).
+ */
+export function pageUrl(locale: string, path = ""): string {
+  const suffix = path === "/" ? "" : path;
+  return `${SITE_URL}/${locale}${suffix}`;
+}
+
+/**
  * Self-referential canonical + hreflang for a single route.
  *
  * Why this exists: the locale layout cannot know the current path, so it emitted
@@ -13,14 +21,20 @@ import { SITE_URL } from "@/lib/site";
  * fallback for unmatched languages.
  */
 export function pageAlternates(locale: string, path = "") {
-  const suffix = path === "/" ? "" : path;
-  const url = (l: string) => `${SITE_URL}/${l}${suffix}`;
   return {
-    canonical: url(locale),
+    canonical: pageUrl(locale, path),
     languages: {
-      fr: url("fr"),
-      en: url("en"),
-      "x-default": url("fr"),
+      fr: pageUrl("fr", path),
+      en: pageUrl("en", path),
+      "x-default": pageUrl("fr", path),
     },
   };
+}
+
+/**
+ * LNAW-110 — `og:url` for the current localized page.
+ * Child routes must set this so they do not inherit the layout home URL.
+ */
+export function pageOpenGraph(locale: string, path = "") {
+  return { url: pageUrl(locale, path) };
 }

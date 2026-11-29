@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LegalDocument } from "@/components/legal/LegalDocument";
 import { getLegalPage } from "@/lib/legal";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -16,6 +16,7 @@ export async function generateMetadata({
     title: page.metaTitle,
     description: page.metaDescription,
     alternates: pageAlternates(locale, "/security"),
+    openGraph: pageOpenGraph(locale, "/security"),
   };
 }
 
