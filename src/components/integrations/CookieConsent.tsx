@@ -18,15 +18,34 @@ type StoredConsent = {
   at: number;
 };
 
+/** Persist migrated/new consent. */
+function writeStored(
+  value: "all" | "essential",
+  at = Date.now()
+): StoredConsent {
+  const payload: StoredConsent = { value, at };
+  localStorage.setItem(CONSENT_KEY, JSON.stringify(payload));
+  return payload;
+}
+
+/**
+ * Legacy plain `"all"` / `"essential"` (pre–LNAW-12): intentional behaviour —
+ * treat as full/essential consent, migrate to JSON with a **fresh** 182-day TTL
+ * starting now, and **do not** re-prompt. Confirmed for Gilbert on #65 follow-up.
+ */
+function migrateLegacyConsent(value: "all" | "essential"): StoredConsent {
+  return writeStored(value, Date.now());
+}
+
 function readStored(): StoredConsent | null {
   if (typeof window === "undefined") return null;
   const raw = localStorage.getItem(CONSENT_KEY);
   if (!raw) return null;
   try {
     const parsed = JSON.parse(raw) as StoredConsent | string;
-    // Legacy: plain "all" | "essential" string (pre–LNAW-12).
+    // Legacy JSON-parsed string edge case (quoted) or plain handled in catch.
     if (parsed === "all" || parsed === "essential") {
-      return { value: parsed, at: Date.now() };
+      return migrateLegacyConsent(parsed);
     }
     if (
       parsed &&
@@ -41,9 +60,9 @@ function readStored(): StoredConsent | null {
       return parsed;
     }
   } catch {
-    /* ignore corrupt / legacy non-JSON */
+    /* legacy non-JSON: localStorage value is exactly "all" | "essential" */
     if (raw === "all" || raw === "essential") {
-      return { value: raw, at: Date.now() };
+      return migrateLegacyConsent(raw);
     }
   }
   localStorage.removeItem(CONSENT_KEY);
@@ -114,8 +133,7 @@ export function CookieConsent() {
   const visible = !dismissed && consent === "";
 
   function accept(value: "all" | "essential") {
-    const payload: StoredConsent = { value, at: Date.now() };
-    localStorage.setItem(CONSENT_KEY, JSON.stringify(payload));
+    writeStored(value);
     setDismissed(true);
     window.dispatchEvent(
       new CustomEvent("cookie-consent-change", { detail: value })

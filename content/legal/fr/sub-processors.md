@@ -8,11 +8,13 @@ slug: "sub-processors"
 
 LNA est édité par Lemon Tree SAS. Pour fournir le service, Lemon Tree recourt à des sous-traitants ultérieurs — des prestataires qui traitent des données personnelles pour le compte de Lemon Tree, dans le cadre de contrats écrits imposant des obligations de protection des données équivalentes à celles de notre [Accord de traitement des données](/fr/dpa).
 
-Cette page ne publie pas de liste nominative de ces prestataires. La liste actuelle, indiquant l'activité et le lieu de chaque prestataire, est disponible aux clients sur demande, selon les modalités ci-dessous.
+Cette page ne publie pas de liste nominative complète des prestataires de la plateforme. La liste actuelle, indiquant l'activité et le lieu de chaque prestataire, est disponible aux clients sur demande, selon les modalités ci-dessous.
+
+Pour le site marketing public ([lnaflow.com](https://lnaflow.com)), Lemon Tree utilise **Plausible Analytics** (Plausible Insights OÜ, Estonie / Union européenne) pour une mesure d'audience respectueuse de la vie privée. Le script Plausible n'est chargé qu'après acceptation des cookies analytiques par le visiteur, comme indiqué dans notre [Politique de confidentialité](/fr/privacy).
 
 <h2 id="1-role-des-sous-traitants-ulterieurs">1. Rôle des sous-traitants ultérieurs</h2>
 
-Un sous-traitant ultérieur n'est engagé que dans la mesure nécessaire à la fourniture de LNA, par exemple pour l'hébergement, l'extraction, les paiements ou les e-mails transactionnels. Lemon Tree reste responsable vis-à-vis du Client de l'exécution, par chaque sous-traitant ultérieur, de ses obligations en matière de protection des données.
+Un sous-traitant ultérieur n'est engagé que dans la mesure nécessaire à la fourniture de LNA, par exemple pour l'hébergement, l'extraction, les paiements, les e-mails transactionnels ou (pour le site marketing) une mesure d'audience respectueuse de la vie privée. Lemon Tree reste responsable vis-à-vis du Client de l'exécution, par chaque sous-traitant ultérieur, de ses obligations en matière de protection des données.
 
 <h2 id="2-autorisation-ecrite-generale">2. Autorisation écrite générale</h2>
 

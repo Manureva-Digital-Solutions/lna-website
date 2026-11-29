@@ -769,8 +769,8 @@
       "essential": "Cookies essentiels :",
       "essentialDesc": "Nécessaires au fonctionnement de la plateforme (ex. : authentification, gestion de session).",
       "analytics": "Cookies analytiques :",
-      "analyticsDesc": "Nous aident à comprendre comment la plateforme est utilisée afin de l'améliorer.",
-      "manage": "Vous pouvez gérer vos préférences de cookies via les paramètres de votre navigateur."
+      "analyticsDesc": "Nous aident à comprendre comment le site est utilisé afin de l'améliorer. Pour cela, nous utilisons Plausible Analytics (Plausible Insights OÜ, Estonie / UE), un outil d'audience respectueux de la vie privée. Le script Plausible n'est chargé que si vous acceptez les cookies analytiques.",
+      "manage": "Vous pouvez gérer vos préférences de cookies via les paramètres de votre navigateur ou via « Gérer les cookies » dans le pied de page du site."
     },
     "s8": {
       "heading": "8. Conservation des données",

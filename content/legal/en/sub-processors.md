@@ -8,11 +8,13 @@ slug: "sub-processors"
 
 LNA is published by Lemon Tree SAS. To operate the service, Lemon Tree uses sub-processors — service providers that process personal data on Lemon Tree's behalf, under written contracts that impose data protection obligations equivalent to those in our [Data Processing Agreement](/en/dpa).
 
-This page does not publish a named list of those providers. The current list, including each provider's activity and location, is available to customers on request, as described below.
+This page does not publish a full named list of platform providers. The current list, including each provider's activity and location, is available to customers on request, as described below.
+
+For the public marketing website ([lnaflow.com](https://lnaflow.com)), Lemon Tree uses **Plausible Analytics** (Plausible Insights OÜ, Estonia / European Union) for privacy-friendly audience measurement. The Plausible script is loaded only after the visitor accepts analytics cookies, as described in our [Privacy Policy](/en/privacy).
 
 <h2 id="1-role-of-sub-processors">1. Role of sub-processors</h2>
 
-A sub-processor is engaged only as needed to provide LNA, for example for hosting, extraction, payments, or transactional email. Lemon Tree remains responsible to the Customer for each sub-processor's performance of its data-protection obligations.
+A sub-processor is engaged only as needed to provide LNA, for example for hosting, extraction, payments, transactional email, or (for the marketing website) privacy-friendly analytics. Lemon Tree remains responsible to the Customer for each sub-processor's performance of its data-protection obligations.
 
 <h2 id="2-general-written-authorisation">2. General written authorisation</h2>
 
