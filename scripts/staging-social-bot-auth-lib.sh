@@ -5,19 +5,21 @@
 # Humans still need credentials. X-Robots-Tag noindex must stay on the vhost.
 # map must live in http context (top of the sites-available file is fine when
 # that file is included from http {}).
-
-STAGING_SOCIAL_BOT_MAP_BEGIN='# LNAW-137 — social preview bots (LinkedIn / WhatsApp / X / …)'
+#
+# UA allowlist is trimmed to the ticket bots (LinkedIn, WhatsApp, X/Twitter).
+# Matching is User-Agent based and therefore spoofable — staging stays noindex.
 
 # Prints the map + comment block that must appear once before any server {}.
 staging_social_bot_map_block() {
   cat <<'EOF'
-# LNAW-137 — social preview bots (LinkedIn / WhatsApp / X / …) cannot send
-# basic-auth credentials. Map known preview UAs to auth_basic "off" so they can
+# LNAW-137 — social preview bots (LinkedIn / WhatsApp / X) cannot send
+# basic-auth credentials. Map those UAs to auth_basic "off" so they can
 # read HTML + /brand/og-*.png. Humans still get the password prompt. Keep
 # X-Robots-Tag noindex so staging is not indexed.
+# Note: UA matching is spoofable; this is for preview crawlers only.
 map $http_user_agent $staging_basic_auth {
     default                 "LNA vitrine staging";
-    ~*(LinkedInBot|Twitterbot|facebookexternalhit|Facebot|WhatsApp|Slackbot|Discordbot|TelegramBot) "off";
+    ~*(LinkedInBot|Twitterbot|WhatsApp) "off";
 }
 
 EOF

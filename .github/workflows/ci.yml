@@ -82,6 +82,9 @@ jobs:
       - name: Rotation script tests (offline, stubbed)
         run: bash scripts/test-rotate-staging-basic-auth.sh
 
+      - name: Staging social-bot auth patch tests (LNAW-137)
+        run: bash scripts/test-staging-social-bot-auth.sh
+
   build:
     name: Build
     runs-on: ubuntu-latest

@@ -37,6 +37,18 @@ describe("LNAW-137 staging social-bot auth bypass", () => {
     const lib = read("scripts/staging-social-bot-auth-lib.sh");
     expect(lib).toMatch(/\$staging_basic_auth/);
     expect(lib).toMatch(/LinkedInBot/);
+    expect(lib).toMatch(/Twitterbot/);
+    expect(lib).toMatch(/WhatsApp/);
+    expect(lib).not.toMatch(
+      /facebookexternalhit|Slackbot|Discordbot|TelegramBot/
+    );
     expect(lib).toMatch(/patch_staging_nginx_social_bot_auth/);
+
+    const apply = read("scripts/apply-staging-social-bot-auth.sh");
+    expect(apply).toMatch(/STAGING_SSH_HOST/);
+    expect(apply).not.toMatch(/137\.74\.172\.61/);
+
+    const ci = read(".github/workflows/ci.yml");
+    expect(ci).toMatch(/test-staging-social-bot-auth\.sh/);
   });
 });

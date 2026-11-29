@@ -6,10 +6,13 @@
 #
 # Run by an operator with ssh + sudo on the OVH box (same access as
 # rotate-staging-basic-auth.sh). Reloads nginx after nginx -t succeeds.
+# Manual one-shot: a later vitrine deploy does NOT re-apply or undo this patch.
 #
 # Usage:
-#   scripts/apply-staging-social-bot-auth.sh [--dry-run]
-#   scripts/apply-staging-social-bot-auth.sh --ssh-host ubuntu@HOST --ssh-key PATH
+#   scripts/apply-staging-social-bot-auth.sh --ssh-host ubuntu@HOST [--dry-run]
+#   STAGING_SSH_HOST=ubuntu@HOST scripts/apply-staging-social-bot-auth.sh
+#
+# --ssh-host or STAGING_SSH_HOST is required (no default host in the repo).
 #
 set -euo pipefail
 
@@ -17,8 +20,8 @@ ROOT="$(cd "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck source=scripts/staging-social-bot-auth-lib.sh
 . "$ROOT/scripts/staging-social-bot-auth-lib.sh"
 
-SSH_HOST="ubuntu@137.74.172.61"
-SSH_KEY="${HOME}/.ssh/lna-ovh"
+SSH_HOST="${STAGING_SSH_HOST:-}"
+SSH_KEY="${STAGING_SSH_KEY:-${HOME}/.ssh/lna-ovh}"
 SITE_FILE="/etc/nginx/sites-available/staging.lnaflow.com"
 DRY_RUN=0
 URL_HTML="https://staging.lnaflow.com/fr"
@@ -43,6 +46,8 @@ while [ "$#" -gt 0 ]; do
   esac
   shift
 done
+
+[ -n "$SSH_HOST" ] || die "set --ssh-host ubuntu@HOST or STAGING_SSH_HOST (no default host)"
 
 case "$SITE_FILE" in
   /etc/nginx/sites-available/*) ;;

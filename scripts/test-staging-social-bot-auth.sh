@@ -18,6 +18,7 @@ check() {
   fi
 }
 
+# RFC 5737 documentation address — not a real staging upstream.
 SAMPLE=$(
   cat <<'EOF'
 # Staging only.
@@ -37,7 +38,7 @@ server {
     auth_basic_user_file /etc/nginx/.htpasswd-lna-vitrine-staging;
 
     location / {
-        proxy_pass http://127.0.0.1:3003;
+        proxy_pass http://192.0.2.10:3003;
     }
 }
 EOF
@@ -51,6 +52,15 @@ check "inserts map variable" \
 check "lists LinkedInBot" \
   grep -q 'LinkedInBot' <<<"$PATCHED"
 
+check "lists Twitterbot and WhatsApp (ticket bots)" \
+  grep -Eq 'Twitterbot' <<<"$PATCHED" && grep -Eq 'WhatsApp' <<<"$PATCHED"
+
+if grep -Eq 'facebookexternalhit|Facebot|Slackbot|Discordbot|TelegramBot' <<<"$PATCHED"; then
+  check "omits Facebook/Slack/Discord/Telegram (trimmed to ticket)" false
+else
+  check "omits Facebook/Slack/Discord/Telegram (trimmed to ticket)" true
+fi
+
 check "rewrites auth_basic to variable" \
   grep -Eq 'auth_basic[[:space:]]+\$staging_basic_auth;' <<<"$PATCHED"
 
@@ -59,6 +69,9 @@ check "keeps noindex header" \
 
 check "keeps htpasswd path" \
   grep -q 'htpasswd-lna-vitrine-staging' <<<"$PATCHED"
+
+check "keeps documentation upstream address" \
+  grep -q '192\.0\.2\.10:3003' <<<"$PATCHED"
 
 if grep -Eq 'auth_basic[[:space:]]+"LNA vitrine staging"' <<<"$PATCHED"; then
   check "does not leave hard-coded realm on auth_basic" false
@@ -77,7 +90,7 @@ PROD=$(
 server {
     server_name lnaflow.com;
     # no auth_basic
-    location / { proxy_pass http://127.0.0.1:3000; }
+    location / { proxy_pass http://192.0.2.10:3000; }
 }
 EOF
 )
@@ -87,8 +100,21 @@ else
   check "refuses conf without staging auth_basic" true
 fi
 
+# apply script must not embed a default SSH host
+APPLY="$ROOT/scripts/apply-staging-social-bot-auth.sh"
+if grep -Eq '137\.74\.172\.61|ubuntu@[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' "$APPLY"; then
+  check "apply script has no hardcoded OVH IP default" false
+else
+  check "apply script has no hardcoded OVH IP default" true
+fi
+
+check "apply script requires --ssh-host or STAGING_SSH_HOST" \
+  grep -Eq 'STAGING_SSH_HOST|--ssh-host' "$APPLY" && \
+  grep -Eq 'no default host' "$APPLY"
+
+TOTAL=13
 if [ "$FAILS" -ne 0 ]; then
   printf '%s failure(s)\n' "$FAILS" >&2
   exit 1
 fi
-printf 'all %s checks passed\n' 8
+printf 'all %s checks passed\n' "$TOTAL"
