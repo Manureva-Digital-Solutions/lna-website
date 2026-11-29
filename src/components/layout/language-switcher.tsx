@@ -4,7 +4,14 @@ import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
-import { useEffect, useId, useRef, useState, useTransition } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useTransition,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
 import { Globe } from "lucide-react";
 
 function GlobeMark({ className }: { className?: string }) {
@@ -108,6 +115,7 @@ export function LanguageSwitcher() {
 /**
  * Frozen footer language control (`.langsel`): globe + current locale,
  * chevron opens a menu listing English and Français (link to other locale).
+ * LNAW-136 — ArrowUp/ArrowDown + Enter/Escape listbox keyboard pattern.
  */
 export function FooterLanguageSwitcher() {
   const locale = useLocale();
@@ -117,6 +125,9 @@ export function FooterLanguageSwitcher() {
   const [isPending, startTransition] = useTransition();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const pendingFocusIndexRef = useRef(0);
   const listId = useId();
 
   const currentLabel = locale === "fr" ? t("francais") : t("english");
@@ -133,6 +144,23 @@ export function FooterLanguageSwitcher() {
     });
   }
 
+  function focusOption(index: number) {
+    const next = ((index % options.length) + options.length) % options.length;
+    optionRefs.current[next]?.focus();
+  }
+
+  function openMenu(focusIndex = 0) {
+    pendingFocusIndexRef.current = focusIndex;
+    setOpen(true);
+  }
+
+  function closeMenu(restoreTriggerFocus = true) {
+    setOpen(false);
+    if (restoreTriggerFocus) {
+      triggerRef.current?.focus();
+    }
+  }
+
   useEffect(() => {
     if (!open) return;
 
@@ -142,23 +170,87 @@ export function FooterLanguageSwitcher() {
       }
     }
 
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
-    }
-
     document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    focusOption(pendingFocusIndexRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- focus once on open
+  }, [open]);
+
+  function onTriggerKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>) {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (!open) {
+        openMenu(event.key === "ArrowUp" ? options.length - 1 : 0);
+      } else {
+        focusOption(event.key === "ArrowDown" ? 0 : options.length - 1);
+      }
+      return;
+    }
+    if (event.key === "Escape" && open) {
+      event.preventDefault();
+      closeMenu();
+    }
+  }
+
+  function onListKeyDown(event: ReactKeyboardEvent<HTMLUListElement>) {
+    const activeIndex = optionRefs.current.findIndex(
+      (node) => node === document.activeElement
+    );
+    const index = activeIndex >= 0 ? activeIndex : 0;
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      focusOption(index + 1);
+      return;
+    }
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      focusOption(index - 1);
+      return;
+    }
+    if (event.key === "Home") {
+      event.preventDefault();
+      focusOption(0);
+      return;
+    }
+    if (event.key === "End") {
+      event.preventDefault();
+      focusOption(options.length - 1);
+      return;
+    }
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeMenu();
+      return;
+    }
+    if (event.key === "Tab") {
+      closeMenu(false);
+    }
+  }
 
   return (
     <div ref={rootRef} className="relative" data-footer-langsel>
       <button
+        ref={triggerRef}
         type="button"
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => {
+          if (open) {
+            closeMenu(false);
+            return;
+          }
+          const selectedIndex = Math.max(
+            0,
+            options.findIndex((option) => option.locale === locale)
+          );
+          openMenu(selectedIndex);
+        }}
+        onKeyDown={onTriggerKeyDown}
         disabled={isPending}
         aria-label={t("label")}
         aria-haspopup="listbox"
@@ -181,16 +273,21 @@ export function FooterLanguageSwitcher() {
           id={listId}
           role="listbox"
           aria-label={t("label")}
+          onKeyDown={onListKeyDown}
           className="border-gray-60 bg-gray-90 absolute top-full right-0 left-0 z-20 border border-t-0"
         >
-          {options.map((option) => {
+          {options.map((option, index) => {
             const selected = option.locale === locale;
             return (
               <li key={option.locale} role="presentation">
                 <button
+                  ref={(node) => {
+                    optionRefs.current[index] = node;
+                  }}
                   type="button"
                   role="option"
                   aria-selected={selected}
+                  tabIndex={-1}
                   onClick={() => switchLocale(option.locale)}
                   className={cn(
                     "hover:bg-gray-80 w-full px-4 py-2.5 text-left text-sm text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white",
