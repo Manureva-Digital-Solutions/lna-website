@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img">
+<style><![CDATA[
+@font-face{font-family:Plex;src:url('../fonts/IBMPlexSans_Light.woff2') format('woff2');font-weight:300;font-style:normal}
+@font-face{font-family:Plex;src:url('../fonts/IBMPlexSans_Regular.woff2') format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:Plex;src:url('../fonts/IBMPlexSans_SemiBold.woff2') format('woff2');font-weight:600;font-style:normal}
+@font-face{font-family:PlexMono;src:url('../fonts/IBMPlexMono_Regular.woff2') format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:PlexMono;src:url('../fonts/IBMPlexMono_SemiBold.woff2') format('woff2');font-weight:600;font-style:normal}
+
+text{dominant-baseline:auto}]]></style>
+<rect x="0" y="0" width="1600" height="1000" fill="#F4F4F4" stroke="none"/>
+<rect x="0" y="0" width="1600" height="72" fill="#fff" stroke="none"/><line x1="0" y1="72" x2="1600" y2="72" stroke="#E0E0E0" stroke-width="1"/><g transform="translate(48,22) scale(0.8235294117647058)">
+      <path d="M2 2 H18 L28 12 V32 H2 Z" fill="none" stroke="#14366F" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M18 2 V12 H28" fill="none" stroke="#14366F" stroke-width="2" stroke-linejoin="round"/>
+    </g><text x="86" y="46" fill="#14366F" font-family="Plex, IBM Plex Sans, sans-serif" font-size="28" font-weight="600" text-anchor="start" letter-spacing="-0.02em">LNA</text><line x1="148" y1="25" x2="148" y2="47" stroke="#C6C6C6" stroke-width="1"/><text x="164" y="46" fill="#161616" font-family="Plex, IBM Plex Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start">Export</text><rect x="0" y="944" width="1600" height="56" fill="#F4F4F4" stroke="none"/><line x1="0" y1="944" x2="1600" y2="944" stroke="#E0E0E0" stroke-width="1"/><text x="48" y="980" fill="#525252" font-family="Plex, IBM Plex Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start">Démo illustrative : émetteurs fictifs et valeurs d’exemple. Pas une extraction client réelle.</text><rect x="48" y="96" width="860" height="832" fill="#fff" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="48" y="96" width="860" height="44" fill="#1D6F42" stroke="none"/>
+<rect x="62" y="106" width="20" height="20" fill="#fff" stroke="none"/>
+<text x="66" y="121" fill="#1D6F42" font-family="Plex, IBM Plex Sans, sans-serif" font-size="13" font-weight="600" text-anchor="start">X</text>
+<text x="90" y="122" fill="#fff" font-family="Plex, IBM Plex Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start">comparatif-adp.xlsx</text>
+<rect x="886" y="112" width="8" height="8" fill="#9BC7AE" stroke="none"/>
+<rect x="872" y="112" width="8" height="8" fill="#9BC7AE" stroke="none"/>
+<rect x="858" y="112" width="8" height="8" fill="#9BC7AE" stroke="none"/>
+<rect x="48" y="140" width="860" height="40" fill="#fff" stroke="none"/>
+<line x1="48" y1="180" x2="908" y2="180" stroke="#E0E0E0" stroke-width="1"/>
+<text x="64" y="168" fill="#525252" font-family="Plex, IBM Plex Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start">Fichier</text>
+<text x="143.39999999999998" y="168" fill="#161616" font-family="Plex, IBM Plex Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start">Accueil</text>
+<rect x="143.39999999999998" y="177" width="57.39999999999999" height="3" fill="#1D6F42" stroke="none"/>
+<text x="222.79999999999995" y="168" fill="#525252" font-family="Plex, IBM Plex Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start">Insertion</text>
+<text x="318.59999999999997" y="168" fill="#525252" font-family="Plex, IBM Plex Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start">Mise en page</text>
+<text x="438.99999999999994" y="168" fill="#525252" font-family="Plex, IBM Plex Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start">Formules</text>
+<text x="526.5999999999999" y="168" fill="#525252" font-family="Plex, IBM Plex Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start">Données</text>
+<text x="605.9999999999999" y="168" fill="#525252" font-family="Plex, IBM Plex Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start">Affichage</text>
+<rect x="48" y="180" width="860" height="28" fill="#F4F4F4" stroke="none"/>
+<line x1="48" y1="208" x2="908" y2="208" stroke="#E0E0E0" stroke-width="1"/>
+<text x="155.5" y="200" fill="#6F6F6F" font-family="Plex, IBM Plex Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle">A</text>
+<text x="370.5" y="200" fill="#6F6F6F" font-family="Plex, IBM Plex Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle">B</text>
+<line x1="263.0" y1="180" x2="263.0" y2="208" stroke="#E0E0E0" stroke-width="1"/>
+<text x="585.5" y="200" fill="#6F6F6F" font-family="Plex, IBM Plex Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle">C</text>
+<line x1="478.0" y1="180" x2="478.0" y2="208" stroke="#E0E0E0" stroke-width="1"/>
+<text x="800.5" y="200" fill="#6F6F6F" font-family="Plex, IBM Plex Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle">D</text>
+<line x1="693.0" y1="180" x2="693.0" y2="208" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="48" y="208" width="860" height="48" fill="#14366F" stroke="none"/>
+<text x="62.0" y="242" fill="#fff" font-family="Plex, IBM Plex Sans, sans-serif" font-size="17" font-weight="600" text-anchor="start">Garantie</text>
+<text x="278.0" y="242" fill="#fff" font-family="Plex, IBM Plex Sans, sans-serif" font-size="17" font-weight="600" text-anchor="start">Lumina Cover</text>
+<line x1="263.0" y1="208" x2="263.0" y2="256" stroke="#0E2A56" stroke-width="1"/>
+<text x="493.0" y="242" fill="#fff" font-family="Plex, IBM Plex Sans, sans-serif" font-size="17" font-weight="600" text-anchor="start">Atelier Protect</text>
+<line x1="478.0" y1="208" x2="478.0" y2="256" stroke="#0E2A56" stroke-width="1"/>
+<text x="708.0" y="242" fill="#fff" font-family="Plex, IBM Plex Sans, sans-serif" font-size="17" font-weight="600" text-anchor="start">Rive Prévoyance</text>
+<line x1="693.0" y1="208" x2="693.0" y2="256" stroke="#0E2A56" stroke-width="1"/>
+<rect x="48.0" y="256" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="263.0" y="256" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="478.0" y="256" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="693.0" y="256" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<text x="60" y="290" fill="#161616" font-family="Plex, IBM Plex Sans, sans-serif" font-size="18" font-weight="600" text-anchor="start">Taux</text>
+<text x="458.0" y="290" fill="#161616" font-family="PlexMono, IBM Plex Mono, monospace, IBM Plex Sans, sans-serif" font-size="17" font-weight="400" text-anchor="end">0,34 %</text>
+<text x="673.0" y="290" fill="#161616" font-family="PlexMono, IBM Plex Mono, monospace, IBM Plex Sans, sans-serif" font-size="17" font-weight="400" text-anchor="end">0,29 %</text>
+<text x="888.0" y="290" fill="#161616" font-family="PlexMono, IBM Plex Mono, monospace, IBM Plex Sans, sans-serif" font-size="17" font-weight="400" text-anchor="end">0,41 %</text>
+<rect x="48.0" y="304" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="263.0" y="304" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="478.0" y="304" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="693.0" y="304" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<text x="60" y="338" fill="#161616" font-family="Plex, IBM Plex Sans, sans-serif" font-size="18" font-weight="600" text-anchor="start">Coût total</text>
+<text x="458.0" y="338" fill="#161616" font-family="PlexMono, IBM Plex Mono, monospace, IBM Plex Sans, sans-serif" font-size="17" font-weight="400" text-anchor="end">4 218,00 €</text>
+<text x="673.0" y="338" fill="#161616" font-family="PlexMono, IBM Plex Mono, monospace, IBM Plex Sans, sans-serif" font-size="17" font-weight="400" text-anchor="end">3 640,00 €</text>
+<text x="888.0" y="338" fill="#161616" font-family="PlexMono, IBM Plex Mono, monospace, IBM Plex Sans, sans-serif" font-size="17" font-weight="400" text-anchor="end">5 102,00 €</text>
+<rect x="48.0" y="352" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="263.0" y="352" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="478.0" y="352" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="693.0" y="352" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<text x="60" y="386" fill="#161616" font-family="Plex, IBM Plex Sans, sans-serif" font-size="18" font-weight="600" text-anchor="start">Quotité</text>
+<text x="458.0" y="386" fill="#161616" font-family="PlexMono, IBM Plex Mono, monospace, IBM Plex Sans, sans-serif" font-size="17" font-weight="400" text-anchor="end">100 %</text>
+<text x="673.0" y="386" fill="#161616" font-family="PlexMono, IBM Plex Mono, monospace, IBM Plex Sans, sans-serif" font-size="17" font-weight="400" text-anchor="end">50 %</text>
+<text x="888.0" y="386" fill="#161616" font-family="PlexMono, IBM Plex Mono, monospace, IBM Plex Sans, sans-serif" font-size="17" font-weight="400" text-anchor="end">100 %</text>
+<rect x="48.0" y="400" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="263.0" y="400" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="478.0" y="400" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="693.0" y="400" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="48.0" y="448" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="263.0" y="448" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="478.0" y="448" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="693.0" y="448" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="48.0" y="496" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="263.0" y="496" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="478.0" y="496" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="693.0" y="496" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="48.0" y="544" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="263.0" y="544" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="478.0" y="544" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="693.0" y="544" width="215.0" height="48" fill="#fff" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="48" y="892" width="860" height="36" fill="#fff" stroke="none"/>
+<line x1="48" y1="892" x2="908" y2="892" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="60" y="898" width="70" height="24" fill="#fff" stroke="#C6C6C6" stroke-width="1"/>
+<text x="68" y="915" fill="#161616" font-family="Plex, IBM Plex Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start">Feuil1</text><rect x="928" y="96" width="624" height="832" fill="#fff" stroke="#C6C6C6" stroke-width="1"/><text x="956" y="148" fill="#161616" font-family="Plex, IBM Plex Sans, sans-serif" font-size="26" font-weight="600" text-anchor="start">Piste d’audit</text><text x="956" y="180" fill="#6F6F6F" font-family="Plex, IBM Plex Sans, sans-serif" font-size="14" font-weight="600" text-anchor="start" letter-spacing="0.06em">QUI</text><text x="1128" y="180" fill="#6F6F6F" font-family="Plex, IBM Plex Sans, sans-serif" font-size="14" font-weight="600" text-anchor="start" letter-spacing="0.06em">FICHIER</text><text x="1524" y="180" fill="#6F6F6F" font-family="Plex, IBM Plex Sans, sans-serif" font-size="14" font-weight="600" text-anchor="end" letter-spacing="0.06em">QUAND</text><line x1="956" y1="190" x2="1524" y2="190" stroke="#161616" stroke-width="2"/><text x="956" y="230" fill="#161616" font-family="Plex, IBM Plex Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start">Camille Martin</text><text x="1128" y="230" fill="#161616" font-family="PlexMono, IBM Plex Mono, monospace, IBM Plex Sans, sans-serif" font-size="13" font-weight="400" text-anchor="start">comparatif-adp.xlsx</text><text x="1524" y="230" fill="#161616" font-family="Plex, IBM Plex Sans, sans-serif" font-size="15" font-weight="400" text-anchor="end">18 mars 2026, 14:44</text><line x1="956" y1="250" x2="1524" y2="250" stroke="#E0E0E0" stroke-width="1"/><text x="956" y="302" fill="#161616" font-family="Plex, IBM Plex Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start">Noah Bernard</text><text x="1128" y="302" fill="#161616" font-family="PlexMono, IBM Plex Mono, monospace, IBM Plex Sans, sans-serif" font-size="13" font-weight="400" text-anchor="start">suivi-sante.xlsx</text><text x="1524" y="302" fill="#161616" font-family="Plex, IBM Plex Sans, sans-serif" font-size="15" font-weight="400" text-anchor="end">17 mars 2026, 22:12</text><line x1="956" y1="322" x2="1524" y2="322" stroke="#E0E0E0" stroke-width="1"/><text x="956" y="374" fill="#161616" font-family="Plex, IBM Plex Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start">Léa Petit</text><text x="1128" y="374" fill="#161616" font-family="PlexMono, IBM Plex Mono, monospace, IBM Plex Sans, sans-serif" font-size="13" font-weight="400" text-anchor="start">charges-copro.xlsx</text><text x="1524" y="374" fill="#161616" font-family="Plex, IBM Plex Sans, sans-serif" font-size="15" font-weight="400" text-anchor="end">17 mars 2026, 16:35</text><line x1="956" y1="394" x2="1524" y2="394" stroke="#E0E0E0" stroke-width="1"/><text x="956" y="446" fill="#161616" font-family="Plex, IBM Plex Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start">Inès Moreau</text><text x="1128" y="446" fill="#161616" font-family="PlexMono, IBM Plex Mono, monospace, IBM Plex Sans, sans-serif" font-size="13" font-weight="400" text-anchor="start">comparatif-adp.xlsx</text><text x="1524" y="446" fill="#161616" font-family="Plex, IBM Plex Sans, sans-serif" font-size="15" font-weight="400" text-anchor="end">16 mars 2026, 19:58</text><line x1="956" y1="466" x2="1524" y2="466" stroke="#E0E0E0" stroke-width="1"/><text x="956" y="860" fill="#525252" font-family="Plex, IBM Plex Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start">Démo illustrative : utilisateurs et noms de fichiers</text><text x="956" y="880" fill="#525252" font-family="Plex, IBM Plex Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start">fictifs. Pas un journal d’audit client réel.</text></svg>

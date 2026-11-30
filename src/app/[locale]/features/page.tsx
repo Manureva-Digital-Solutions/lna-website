@@ -45,12 +45,19 @@ const featureIcons: Record<FeatureKey, React.ElementType> = {
   exportAudit: Download,
 };
 
-const featureScreenshots: Record<FeatureKey, string> = {
-  documentManagement: "/illustrations/screenshots/screenshot-dashboard.svg",
-  dataExtraction: "/illustrations/screenshots/screenshot-extraction.svg",
-  templateMapping: "/illustrations/screenshots/screenshot-mapping.svg",
-  exportAudit: "/illustrations/screenshots/screenshot-export.svg",
+/** LNAW-138 — Carbon mocks per locale (slots 3–7). Static SVG first; loops later (LNAW-140). */
+const featureScreenshotSlugs: Record<FeatureKey, string> = {
+  documentManagement: "library",
+  dataExtraction: "extraction",
+  templateMapping: "mapping",
+  exportAudit: "export",
 };
+
+function featureScreenshotSrc(locale: string, slug: string) {
+  const folder = locale === "fr" ? "fr" : "en";
+  // Prefer PNG: SVG-as-<img> skips @font-face and fallback fonts collide.
+  return `/illustrations/screenshots/${folder}/screenshot-${slug}.png`;
+}
 
 const featureIds: Record<FeatureKey, string> = {
   documentManagement: "document-management",
@@ -166,7 +173,9 @@ export default async function FeaturesPage({
               <div
                 className={`grid items-center gap-12 lg:grid-cols-2 ${i % 2 === 1 ? "lg:direction-rtl" : ""}`}
               >
-                <AnimateIn className={i % 2 === 1 ? "lg:order-2" : ""}>
+                <AnimateIn
+                  className={`min-w-0 ${i % 2 === 1 ? "lg:order-2" : ""}`}
+                >
                   <div className="bg-primary/10 text-primary mb-4 w-fit rounded-none p-3">
                     <Icon className="size-7" />
                   </div>
@@ -188,13 +197,17 @@ export default async function FeaturesPage({
                 </AnimateIn>
                 <AnimateIn
                   delay={0.2}
-                  className={i % 2 === 1 ? "lg:order-1" : ""}
+                  className={`min-w-0 overflow-hidden ${i % 2 === 1 ? "lg:order-1" : ""}`}
                 >
                   <Image
-                    src={featureScreenshots[key]}
+                    src={featureScreenshotSrc(
+                      locale,
+                      featureScreenshotSlugs[key]
+                    )}
                     alt={t(`${key}.headline`)}
-                    width={600}
-                    height={400}
+                    width={1600}
+                    height={1000}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="border-border h-auto w-full max-w-full rounded-none border shadow-none"
                   />
                 </AnimateIn>
@@ -204,11 +217,11 @@ export default async function FeaturesPage({
         );
       })}
 
-      {/* User Management */}
+      {/* User Management — distinct access mock (not library/dashboard) */}
       <Section id="user-management">
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-2">
-            <AnimateIn>
+            <AnimateIn className="min-w-0">
               <div className="bg-primary/10 text-primary mb-4 w-fit rounded-none p-3">
                 <Users className="size-7" />
               </div>
@@ -227,12 +240,13 @@ export default async function FeaturesPage({
                 ))}
               </ul>
             </AnimateIn>
-            <AnimateIn delay={0.2}>
+            <AnimateIn delay={0.2} className="min-w-0 overflow-hidden">
               <Image
-                src="/illustrations/screenshots/screenshot-dashboard.svg"
+                src={featureScreenshotSrc(locale, "access")}
                 alt={t("userManagement.headline")}
-                width={600}
-                height={400}
+                width={1600}
+                height={1000}
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="border-border h-auto w-full max-w-full rounded-none border shadow-none"
               />
             </AnimateIn>
