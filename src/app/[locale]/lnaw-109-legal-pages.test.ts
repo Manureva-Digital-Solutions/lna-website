@@ -18,36 +18,25 @@ describe("LNAW-109 Security, DPA, Sub-processors", () => {
         expect(page!.metaDescription.length).toBeGreaterThan(0);
         expect(page!.toc.length).toBeGreaterThan(0);
         expect(page!.content.length).toBeGreaterThan(100);
-        expect(page!.updated).toMatch(
-          /\[(publication date|date de publication)\]/
-        );
+        expect(page!.updated).toMatch(/30 November 2026|30 novembre 2026/);
       }
     }
   });
 
-  it("keeps TO CONFIRM / À CONFIRMER markers on Security and DPA (staging)", () => {
-    const secEn = getLegalPage("security", "en")!;
-    const secFr = getLegalPage("security", "fr")!;
-    const dpaEn = getLegalPage("dpa", "en")!;
-    const dpaFr = getLegalPage("dpa", "fr")!;
-    expect(secEn.content).toMatch(/\[TO CONFIRM/);
-    expect(secFr.content).toMatch(/\[À CONFIRMER/);
-    expect(dpaEn.content).toMatch(/\[TO CONFIRM/);
-    expect(dpaFr.content).toMatch(/\[À CONFIRMER/);
+  it("treats Security, DPA and Sub-processors as final (no confirm markers)", () => {
+    for (const slug of LEGAL_SLUGS) {
+      const enPage = getLegalPage(slug, "en")!;
+      const frPage = getLegalPage(slug, "fr")!;
+      expect(enPage.content).not.toMatch(/\[TO CONFIRM/);
+      expect(frPage.content).not.toMatch(/\[À CONFIRMER/);
+      expect(enPage.content).toMatch(/privacy@lnaflow\.com/);
+      expect(frPage.content).toMatch(/privacy@lnaflow\.com/);
+      expect(enPage.content).toMatch(/Lemon Tree SAS/);
+      expect(frPage.content).toMatch(/Lemon Tree SAS/);
+    }
   });
 
-  it("treats Sub-processors as final (no confirm markers)", () => {
-    const enPage = getLegalPage("sub-processors", "en")!;
-    const frPage = getLegalPage("sub-processors", "fr")!;
-    expect(enPage.content).not.toMatch(/\[TO CONFIRM/);
-    expect(frPage.content).not.toMatch(/\[À CONFIRMER/);
-    expect(enPage.content).toMatch(/privacy@lnaflow\.com/);
-    expect(frPage.content).toMatch(/privacy@lnaflow\.com/);
-    expect(enPage.content).toMatch(/Lemon Tree SAS/);
-    expect(frPage.content).toMatch(/Lemon Tree SAS/);
-  });
-
-  it("wires DPA PDF download paths (PDFs supplied when text is frozen)", () => {
+  it("wires DPA PDF download paths to /legal/", () => {
     const enPage = getLegalPage("dpa", "en")!;
     const frPage = getLegalPage("dpa", "fr")!;
     expect(enPage.pdfEn).toBe("dpa-en.pdf");
@@ -56,25 +45,45 @@ describe("LNAW-109 Security, DPA, Sub-processors", () => {
     expect(frPage.pdfFr).toBe("dpa-fr.pdf");
   });
 
-  it("names Lemon Tree SAS as seller and Manureva Solutions as India processor", () => {
+  it("names Lemon Tree SAS as seller and Manureva Digital Solutions India as processor", () => {
     for (const slug of LEGAL_SLUGS) {
       for (const locale of ["en", "fr"] as const) {
         const page = getLegalPage(slug, locale)!;
         expect(page.content).toMatch(/Lemon Tree SAS/);
-        expect(page.content).toMatch(/Manureva Solutions/);
+        expect(page.content).toMatch(
+          /Manureva Digital Solutions India Pvt Ltd/
+        );
       }
     }
   });
 
-  it("uses support@ for Sub-processors and Security general enquiries", () => {
+  it("uses privacy@ for data protection and support@ for general enquiries", () => {
     for (const slug of ["sub-processors", "security"] as const) {
       const en = getLegalPage(slug, "en")!;
       const fr = getLegalPage(slug, "fr")!;
+      expect(en.content).toMatch(/privacy@lnaflow\.com/);
       expect(en.content).toMatch(/support@lnaflow\.com/);
       expect(en.content).not.toMatch(/hello@lnaflow\.com/);
+      expect(fr.content).toMatch(/privacy@lnaflow\.com/);
       expect(fr.content).toMatch(/support@lnaflow\.com/);
       expect(fr.content).not.toMatch(/hello@lnaflow\.com/);
     }
+  });
+
+  it("ships dated final copy without drafting notes or ticket ids", () => {
+    for (const slug of LEGAL_SLUGS) {
+      for (const locale of ["en", "fr"] as const) {
+        const page = getLegalPage(slug, locale)!;
+        expect(page.updated).toMatch(/30 November 2026|30 novembre 2026/);
+        expect(page.content).not.toMatch(/LNA-\d+/);
+        expect(page.content).not.toMatch(/TO CONFIRM|À CONFIRMER/i);
+      }
+    }
+  });
+
+  it("serves DPA PDFs from /legal/", () => {
+    expect(existsSync(join(root, "public/legal/dpa-en.pdf"))).toBe(true);
+    expect(existsSync(join(root, "public/legal/dpa-fr.pdf"))).toBe(true);
   });
 
   it("exposes routes, footer links, and sitemap entries", () => {

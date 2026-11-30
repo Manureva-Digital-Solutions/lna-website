@@ -39,6 +39,29 @@ const nextConfig: NextConfig = {
     }
     return rules;
   },
+  async headers() {
+    // Force download for DPA PDFs (browsers otherwise open application/pdf inline).
+    return [
+      {
+        source: "/legal/dpa-en.pdf",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: 'attachment; filename="dpa-en.pdf"',
+          },
+        ],
+      },
+      {
+        source: "/legal/dpa-fr.pdf",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: 'attachment; filename="dpa-fr.pdf"',
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default withNextIntl(nextConfig);

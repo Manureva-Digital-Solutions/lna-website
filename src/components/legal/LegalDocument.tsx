@@ -41,6 +41,7 @@ export function LegalDocument({
                   {page.pdfEn && (
                     <a
                       href={`/legal/${page.pdfEn}`}
+                      download={page.pdfEn}
                       className="text-primary focus-visible:outline-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                     >
                       {downloadPdfEn}
@@ -49,6 +50,7 @@ export function LegalDocument({
                   {page.pdfFr && (
                     <a
                       href={`/legal/${page.pdfFr}`}
+                      download={page.pdfFr}
                       className="text-primary focus-visible:outline-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                     >
                       {downloadPdfFr}
