@@ -75,5 +75,8 @@ describe("LNAW-72 legal notice, seller, emails", () => {
     expect(read("src/lib/mailer.ts")).toMatch(
       /CONTACT_INBOX.*support@lnaflow\.com/
     );
+    expect(read(".env.example")).toMatch(
+      /^CONTACT_INBOX=support@lnaflow\.com$/m
+    );
   });
 });

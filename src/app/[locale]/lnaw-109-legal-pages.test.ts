@@ -66,13 +66,15 @@ describe("LNAW-109 Security, DPA, Sub-processors", () => {
     }
   });
 
-  it("uses support@ for Sub-processors general enquiries", () => {
-    const en = getLegalPage("sub-processors", "en")!;
-    const fr = getLegalPage("sub-processors", "fr")!;
-    expect(en.content).toMatch(/support@lnaflow\.com/);
-    expect(en.content).not.toMatch(/hello@lnaflow\.com/);
-    expect(fr.content).toMatch(/support@lnaflow\.com/);
-    expect(fr.content).not.toMatch(/hello@lnaflow\.com/);
+  it("uses support@ for Sub-processors and Security general enquiries", () => {
+    for (const slug of ["sub-processors", "security"] as const) {
+      const en = getLegalPage(slug, "en")!;
+      const fr = getLegalPage(slug, "fr")!;
+      expect(en.content).toMatch(/support@lnaflow\.com/);
+      expect(en.content).not.toMatch(/hello@lnaflow\.com/);
+      expect(fr.content).toMatch(/support@lnaflow\.com/);
+      expect(fr.content).not.toMatch(/hello@lnaflow\.com/);
+    }
   });
 
   it("exposes routes, footer links, and sitemap entries", () => {
