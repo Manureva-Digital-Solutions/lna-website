@@ -53,14 +53,17 @@ describe("LNAW-115 390px overflow containment", () => {
     expect(grid).toMatch(/title=\{value\}/);
   });
 
-  it("exposes full cell text via title on ExportHistory truncation", () => {
+  it("scopes ExportHistory truncation to narrow screens and keeps titles", () => {
     const history = read(
       "src/components/landing/visuals/ExportHistoryVisual.tsx"
     );
     expect(history).toMatch(/title=\{user\}/);
     expect(history).toMatch(/title=\{row\.file\}/);
     expect(history).toMatch(/title=\{whenLabel\}/);
-    expect(history).toMatch(/\btruncate\b/);
+    expect(history).toMatch(/max-sm:table-fixed/);
+    const truncates = history.match(/\b[\w:-]*truncate\b/g) ?? [];
+    expect(truncates.length).toBeGreaterThan(0);
+    expect(truncates.every((cls) => cls.startsWith("max-sm:"))).toBe(true);
   });
 
   it("contains pricing and features comparison scrollports", () => {
