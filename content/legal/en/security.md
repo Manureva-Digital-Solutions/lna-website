@@ -76,7 +76,7 @@ If a personal data breach affects data we process on your behalf, we will inform
 <h2 id="13-contact">13. Contact</h2>
 
 - Security and data protection: [privacy@lnaflow.com](mailto:privacy@lnaflow.com)
-- General enquiries: [hello@lnaflow.com](mailto:hello@lnaflow.com)
+- General enquiries: [support@lnaflow.com](mailto:support@lnaflow.com)
 - Enterprise customers can request our full security documentation.
 
 Lemon Tree SAS, a French simplified joint-stock company (SAS) with share capital of €2,500. Registered office: 21 rue du Docteur Fournier, 37000 Tours, France. RCS Tours, SIREN 904 401 882.

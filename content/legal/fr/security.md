@@ -76,7 +76,7 @@ En cas de violation de données personnelles touchant des données que nous trai
 <h2 id="13-contact">13. Contact</h2>
 
 - Sécurité et protection des données : [privacy@lnaflow.com](mailto:privacy@lnaflow.com)
-- Demandes générales : [hello@lnaflow.com](mailto:hello@lnaflow.com)
+- Demandes générales : [support@lnaflow.com](mailto:support@lnaflow.com)
 - Les clients Enterprise peuvent demander notre documentation de sécurité complète.
 
 Lemon Tree SAS, société par actions simplifiée au capital de 2 500 €. Siège social : 21 rue du Docteur Fournier, 37000 Tours, France. RCS Tours, SIREN 904 401 882.
