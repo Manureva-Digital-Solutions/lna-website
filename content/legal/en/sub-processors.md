@@ -10,6 +10,8 @@ LNA is published by Lemon Tree SAS. To operate the service, Lemon Tree uses sub-
 
 This page does not publish a full named list of platform providers. The current list, including each provider's activity and location, is available to customers on request, as described below.
 
+**Manureva Solutions** acts as a processor (sub-processor) for the hosting and technical operation of LNA on behalf of Lemon Tree SAS, including access from India for operation and support. Standard Contractual Clauses with Manureva Solutions are being put in place and are not yet signed; see the [Data Processing Agreement](/en/dpa) and [Security](/en/security) pages.
+
 For the public marketing website ([lnaflow.com](https://lnaflow.com)), Lemon Tree uses **Plausible Analytics** (Plausible Insights OÜ, Estonia / European Union) for privacy-friendly audience measurement. The Plausible script is loaded only after the visitor accepts analytics cookies, as described in our [Privacy Policy](/en/privacy).
 
 <h2 id="1-role-of-sub-processors">1. Role of sub-processors</h2>
@@ -33,6 +35,6 @@ The current list of sub-processors, with their activity and location, is availab
 <h2 id="5-contact">5. Contact</h2>
 
 - Data protection and sub-processor list requests: [privacy@lnaflow.com](mailto:privacy@lnaflow.com)
-- General enquiries: [hello@lnaflow.com](mailto:hello@lnaflow.com)
+- General enquiries: [support@lnaflow.com](mailto:support@lnaflow.com)
 
 Lemon Tree SAS, a French simplified joint-stock company (SAS) with share capital of €2,500. Registered office: 21 rue du Docteur Fournier, 37000 Tours, France. RCS Tours, SIREN 904 401 882.

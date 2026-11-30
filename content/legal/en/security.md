@@ -59,7 +59,7 @@ Your documents and the data extracted from them belong to you. We collect and pr
 <h2 id="10-people-and-access-to-data">10. People and access to data</h2>
 
 - The LNA team works from Paris, France and Pondicherry, India.
-- Customer data is accessed from **India** for operating and supporting the platform. Standard Contractual Clauses (European Commission Decision (EU) 2021/914) **are being put in place** with the Indian entity that accesses the data, together with access controls. Those SCCs are **not yet signed**.
+- Customer data is accessed from **India** for operating and supporting the platform. The Indian entity that accesses the data is **Manureva Solutions**, which acts as a processor (sub-processor) for hosting and technical operation of LNA on behalf of Lemon Tree SAS. Standard Contractual Clauses (European Commission Decision (EU) 2021/914) **are being put in place** with Manureva Solutions, together with access controls. Those SCCs are **not yet signed**.
 - [TO CONFIRM — confidentiality undertakings for staff, least-privilege access, and logging of admin access (LNA-323 open).]
 - [TO CONFIRM — keep or delete. The privacy page says "Regular security audits and vulnerability assessments". No source confirms that they take place, how often, or who does them.]
 

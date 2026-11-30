@@ -15,7 +15,12 @@ describe("LNAW-72 legal notice, seller, emails", () => {
     expect(en.legalNotice.company).toBe("Lemon Tree SAS");
     expect(fr.legalNotice.company).toBe("Lemon Tree SAS");
     expect(en.legalNotice.registration).toMatch(/904 401 882/);
-    expect(en.legalNotice.publicationDirector).toMatch(/Alexandre Prieto/);
+    expect(en.legalNotice.publicationDirector).toMatch(
+      /Alexandre Prieto, President/
+    );
+    expect(fr.legalNotice.publicationDirector).toMatch(
+      /Alexandre Prieto, Président/
+    );
     expect(en.legalNotice.hosting).toMatch(/OVH SAS/);
     expect(en.seo.legalNotice.title).toMatch(/Legal notice/);
     expect(fr.seo.legalNotice.title).toMatch(/Mentions légales/);

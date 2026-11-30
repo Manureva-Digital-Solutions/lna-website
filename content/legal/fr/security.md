@@ -59,7 +59,7 @@ Vos documents et les données qui en sont extraites vous appartiennent. Nous les
 <h2 id="10-personnel-et-acces-aux-donnees">10. Personnel et accès aux données</h2>
 
 - L'équipe LNA travaille depuis Paris (France) et Pondichéry (Inde).
-- Des accès aux données clients ont lieu depuis **l'Inde** pour exploiter la plateforme et en assurer le support. Des clauses contractuelles types (décision (UE) 2021/914 de la Commission européenne) **sont en cours de mise en place** avec l'entité indienne qui accède aux données, assorties de contrôles d'accès. Ces CCT **ne sont pas encore signées**.
+- Des accès aux données clients ont lieu depuis **l'Inde** pour exploiter la plateforme et en assurer le support. L'entité indienne qui accède aux données est **Manureva Solutions**, qui agit en qualité de sous-traitant (sous-traitant ultérieur) pour l'hébergement et l'exploitation technique de LNA pour le compte de Lemon Tree SAS. Des clauses contractuelles types (décision (UE) 2021/914 de la Commission européenne) **sont en cours de mise en place** avec Manureva Solutions, assorties de contrôles d'accès. Ces CCT **ne sont pas encore signées**.
 - [À CONFIRMER — engagements de confidentialité du personnel, accès au strict nécessaire, journalisation des accès administrateur (LNA-323 ouvert).]
 - [À CONFIRMER — à garder ou supprimer. La politique de confidentialité mentionne « Audits de sécurité réguliers et évaluations de vulnérabilités ». Aucune source ne confirme leur réalité, leur fréquence ni leur auteur.]
 

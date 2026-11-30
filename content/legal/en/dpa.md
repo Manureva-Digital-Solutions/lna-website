@@ -57,7 +57,7 @@ Lemon Tree implements the technical and organisational measures described in Ann
 
 - Customer Data is hosted in the European Union, in France, on a VPS operated by OVH.
 - Lemon Tree, or a sub-processor, transfers Customer Data to a country outside the European Economic Area only if the transfer complies with Chapter V GDPR, through an adequacy decision (Art. 45) or appropriate safeguards (Art. 46), in particular the Standard Contractual Clauses adopted by the European Commission (Decision (EU) 2021/914) together with supplementary measures where needed.
-- Customer Data is currently accessed from **India** for operating and supporting the platform. Standard Contractual Clauses (Decision (EU) 2021/914, Module 3, processor to processor) **are being put in place** with the Indian entity that accesses the data, together with access controls. Those SCCs are **not yet signed**. Until they are signed, this transfer is not covered by an Article 46 safeguard.
+- Customer Data is currently accessed from **India** for operating and supporting the platform. The Indian entity that accesses the data is **Manureva Solutions**, which acts as a processor (sub-processor) for hosting and technical operation of LNA on behalf of Lemon Tree SAS. Standard Contractual Clauses (Decision (EU) 2021/914, Module 3, processor to processor) **are being put in place** with Manureva Solutions, together with access controls. Those SCCs are **not yet signed**. Until they are signed, this transfer is not covered by an Article 46 safeguard.
 - The AI model provider used for extraction is **Mistral AI** (Mistral AI, a French company, 15 rue des Halles, 75001 Paris). Mistral's help centre states that data is hosted in the EEA by default, but the global API endpoint (`api.mistral.ai`) does not commit to a specific inference location. Some Mistral features may temporarily transfer data outside the EU, under Mistral's own SCCs.
 
 <h2 id="10-assistance-to-the-customer-art-28-3-e-and-f">10. Assistance to the Customer (Art. 28(3)(e) and (f))</h2>
@@ -136,7 +136,7 @@ Data protection questions and requests for the sub-processor list: [privacy@lnaf
 </tr>
 <tr>
 <td>Transfers outside the EEA</td>
-<td>Access from India for operation and support. Standard Contractual Clauses are being put in place and are not yet signed; see section 9.</td>
+<td>Access from India by Manureva Solutions for operation and support. Standard Contractual Clauses are being put in place and are not yet signed; see section 9.</td>
 </tr>
 </tbody>
 </table>
@@ -150,7 +150,7 @@ Data protection questions and requests for the sub-processor list: [privacy@lnaf
 - Logging of every export: who exported what, and when
 - No use of Customer Data by Lemon Tree to train AI models. For Mistral AI, training is off only if the LNA account has opted out.
 - Export and deletion available to the Customer at any time; deletion within 30 days after the account ends
-- Access from India for operation and support: Standard Contractual Clauses are being put in place, together with access controls. Those SCCs are not yet signed.
+- Access from India by Manureva Solutions for operation and support: Standard Contractual Clauses are being put in place with Manureva Solutions, together with access controls. Those SCCs are not yet signed.
 - [TO CONFIRM — backups (frequency, encryption, retention)]
 - [TO CONFIRM — regular security audits and vulnerability assessments (stated in privacy §4 but not evidenced)]
 - [TO CONFIRM — staff confidentiality, least-privilege and logging of admin access (LNA-323 open)]
