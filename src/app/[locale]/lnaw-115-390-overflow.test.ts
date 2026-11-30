@@ -16,10 +16,10 @@ function expectClasses(source: string, classes: string[]) {
  * and features comparison. Locks containment + compact sheet contracts.
  */
 describe("LNAW-115 390px overflow containment", () => {
-  it("clips horizontal overflow on the document shell", () => {
+  it("does not clip the document shell (overlays stay usable)", () => {
     const layout = read("src/app/[locale]/layout.tsx");
-    expect(layout).toMatch(/body className="overflow-x-clip"/);
-    expect(layout).toMatch(/main[\s\S]*overflow-x-clip/);
+    expect(layout).not.toMatch(/body[^>]*overflow-x-clip/);
+    expect(layout).not.toMatch(/main[\s\S]{0,120}overflow-x-clip/);
   });
 
   it("keeps ExcelGrid from expanding flex/grid ancestors", () => {
@@ -28,20 +28,39 @@ describe("LNAW-115 390px overflow containment", () => {
     expectClasses(grid, ["w-full", "min-w-0", "max-w-full"]);
   });
 
-  it("uses compact sheets on home marketing visuals", () => {
+  it("scopes marketing Excel compact to narrow screens; keeps titles", () => {
     expect(
       read("src/components/landing/visuals/FilledComparisonSheet.tsx")
-    ).toMatch(/\bcompact\b/);
+    ).toMatch(/compact="narrow"/);
     expect(read("src/components/landing/visuals/BeforeAfterExcel.tsx")).toMatch(
-      /\bcompact\b/
+      /compact="narrow"/
     );
     const threeSteps = read(
       "src/components/landing/visuals/ThreeStepsVisuals.tsx"
     );
+    expect(threeSteps).toMatch(/compact="narrow"/);
     expect(threeSteps).toMatch(/tHero\("visual\.provenance"\)/);
     expect(threeSteps).toMatch(
       /text-pretty break-words[\s\S]{0,40}tHero\("visual\.provenance"\)/
     );
+
+    const grid = read("src/components/landing/visuals/ExcelGrid.tsx");
+    expect(grid).toMatch(/compact\?: boolean \| "narrow"/);
+    expect(grid).toMatch(/max-sm:table-fixed/);
+    expect(grid).toMatch(/title=\{caption\}/);
+    expect(grid).toMatch(/title=\{col\}/);
+    expect(grid).toMatch(/title=\{row\.label\}/);
+    expect(grid).toMatch(/title=\{value\}/);
+  });
+
+  it("exposes full cell text via title on ExportHistory truncation", () => {
+    const history = read(
+      "src/components/landing/visuals/ExportHistoryVisual.tsx"
+    );
+    expect(history).toMatch(/title=\{user\}/);
+    expect(history).toMatch(/title=\{row\.file\}/);
+    expect(history).toMatch(/title=\{whenLabel\}/);
+    expect(history).toMatch(/\btruncate\b/);
   });
 
   it("contains pricing and features comparison scrollports", () => {

@@ -50,19 +50,32 @@ export function ExportHistoryVisual() {
             </tr>
           </thead>
           <tbody>
-            {DEMO_EXPORT_HISTORY.map((row) => (
-              <tr key={`${row.userKey}-${row.at}`} className="bg-card">
-                <td className="border-border text-foreground max-w-0 truncate border-r border-b px-2.5 py-2.5">
-                  {t(row.userKey)}
-                </td>
-                <td className="border-border text-foreground max-w-0 truncate border-r border-b px-2.5 py-2.5 font-mono">
-                  {row.file}
-                </td>
-                <td className="border-border text-muted-foreground max-w-0 truncate border-b px-2.5 py-2.5">
-                  {when(row.at)}
-                </td>
-              </tr>
-            ))}
+            {DEMO_EXPORT_HISTORY.map((row) => {
+              const user = t(row.userKey);
+              const whenLabel = when(row.at);
+              return (
+                <tr key={`${row.userKey}-${row.at}`} className="bg-card">
+                  <td
+                    title={user}
+                    className="border-border text-foreground max-w-0 truncate border-r border-b px-2.5 py-2.5"
+                  >
+                    {user}
+                  </td>
+                  <td
+                    title={row.file}
+                    className="border-border text-foreground max-w-0 truncate border-r border-b px-2.5 py-2.5 font-mono"
+                  >
+                    {row.file}
+                  </td>
+                  <td
+                    title={whenLabel}
+                    className="border-border text-muted-foreground max-w-0 truncate border-b px-2.5 py-2.5"
+                  >
+                    {whenLabel}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
