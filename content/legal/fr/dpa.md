@@ -57,7 +57,7 @@ Lemon Tree met en œuvre les mesures techniques et organisationnelles décrites 
 
 - Les Données du Client sont hébergées dans l'Union européenne, en France, sur un VPS exploité par OVH.
 - Lemon Tree, ou un sous-traitant ultérieur, ne transfère des Données du Client vers un pays situé hors de l'Espace économique européen que si le transfert respecte le chapitre V du RGPD : décision d'adéquation (art. 45) ou garanties appropriées (art. 46), notamment les clauses contractuelles types adoptées par la Commission européenne (décision (UE) 2021/914), accompagnées si nécessaire de mesures supplémentaires.
-- Des accès aux Données du Client ont actuellement lieu depuis **l'Inde** pour exploiter la plateforme et en assurer le support. Des clauses contractuelles types (décision (UE) 2021/914, module 3, sous-traitant vers sous-traitant) **sont en cours de mise en place** avec l'entité indienne qui accède aux données, assorties de contrôles d'accès. Ces CCT **ne sont pas encore signées**. Tant qu'elles ne le sont pas, ce transfert n'est pas couvert par une garantie de l'article 46.
+- Des accès aux Données du Client ont actuellement lieu depuis **l'Inde** pour exploiter la plateforme et en assurer le support. L'entité indienne qui accède aux données est **Manureva Solutions**, qui agit en qualité de sous-traitant (sous-traitant ultérieur) pour l'hébergement et l'exploitation technique de LNA pour le compte de Lemon Tree SAS. Des clauses contractuelles types (décision (UE) 2021/914, module 3, sous-traitant vers sous-traitant) **sont en cours de mise en place** avec Manureva Solutions, assorties de contrôles d'accès. Ces CCT **ne sont pas encore signées**. Tant qu'elles ne le sont pas, ce transfert n'est pas couvert par une garantie de l'article 46.
 - Le fournisseur du modèle d'IA utilisé pour l'extraction est **Mistral AI** (Mistral AI, société française, 15 rue des Halles, 75001 Paris). Le centre d'aide de Mistral indique que les données sont hébergées par défaut dans l'EEE, mais l'endpoint mondial de l'API (`api.mistral.ai`) ne prend aucun engagement sur le lieu d'inférence. Certaines fonctions de Mistral peuvent transférer temporairement des données hors de l'UE, sous les propres CCT de Mistral.
 
 <h2 id="10-assistance-au-client-art-28-3-e-et-f">10. Assistance au Client (art. 28.3 e et f)</h2>
@@ -136,7 +136,7 @@ Questions relatives aux données personnelles et demandes de la liste des sous-t
 </tr>
 <tr>
 <td>Transferts hors EEE</td>
-<td>Accès depuis l'Inde pour l'exploitation et le support. Des clauses contractuelles types sont en cours de mise en place et ne sont pas encore signées ; voir l'article 9.</td>
+<td>Accès depuis l'Inde par Manureva Solutions pour l'exploitation et le support. Des clauses contractuelles types sont en cours de mise en place et ne sont pas encore signées ; voir l'article 9.</td>
 </tr>
 </tbody>
 </table>
@@ -150,7 +150,7 @@ Questions relatives aux données personnelles et demandes de la liste des sous-t
 - Journalisation de chaque export : qui a exporté quoi, et quand
 - Aucune utilisation des Données du Client par Lemon Tree pour entraîner des modèles d'IA. Chez Mistral AI, l'entraînement n'est désactivé que si le compte LNA a exercé l'opt-out.
 - Export et suppression possibles à tout moment par le Client ; suppression sous 30 jours après la fin du compte
-- Accès depuis l'Inde pour l'exploitation et le support : des clauses contractuelles types sont en cours de mise en place, assorties de contrôles d'accès. Ces CCT ne sont pas encore signées.
+- Accès depuis l'Inde par Manureva Solutions pour l'exploitation et le support : des clauses contractuelles types sont en cours de mise en place avec Manureva Solutions, assorties de contrôles d'accès. Ces CCT ne sont pas encore signées.
 - [À CONFIRMER — sauvegardes (fréquence, chiffrement, conservation)]
 - [À CONFIRMER — audits de sécurité et évaluations de vulnérabilités réguliers (annoncés en privacy §4 mais non prouvés)]
 - [À CONFIRMER — confidentialité du personnel, accès au strict nécessaire, journalisation des accès administrateur (LNA-323 ouvert)]

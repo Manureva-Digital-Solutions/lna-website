@@ -56,14 +56,23 @@ describe("LNAW-109 Security, DPA, Sub-processors", () => {
     expect(frPage.pdfFr).toBe("dpa-fr.pdf");
   });
 
-  it("names Lemon Tree SAS as seller only", () => {
+  it("names Lemon Tree SAS as seller and Manureva Solutions as India processor", () => {
     for (const slug of LEGAL_SLUGS) {
       for (const locale of ["en", "fr"] as const) {
         const page = getLegalPage(slug, locale)!;
         expect(page.content).toMatch(/Lemon Tree SAS/);
-        expect(page.content).not.toMatch(/Manureva/i);
+        expect(page.content).toMatch(/Manureva Solutions/);
       }
     }
+  });
+
+  it("uses support@ for Sub-processors general enquiries", () => {
+    const en = getLegalPage("sub-processors", "en")!;
+    const fr = getLegalPage("sub-processors", "fr")!;
+    expect(en.content).toMatch(/support@lnaflow\.com/);
+    expect(en.content).not.toMatch(/hello@lnaflow\.com/);
+    expect(fr.content).toMatch(/support@lnaflow\.com/);
+    expect(fr.content).not.toMatch(/hello@lnaflow\.com/);
   });
 
   it("exposes routes, footer links, and sitemap entries", () => {

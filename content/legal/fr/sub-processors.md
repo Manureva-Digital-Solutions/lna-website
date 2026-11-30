@@ -10,6 +10,8 @@ LNA est édité par Lemon Tree SAS. Pour fournir le service, Lemon Tree recourt 
 
 Cette page ne publie pas de liste nominative complète des prestataires de la plateforme. La liste actuelle, indiquant l'activité et le lieu de chaque prestataire, est disponible aux clients sur demande, selon les modalités ci-dessous.
 
+**Manureva Solutions** agit en qualité de sous-traitant (sous-traitant ultérieur) pour l'hébergement et l'exploitation technique de LNA pour le compte de Lemon Tree SAS, y compris les accès depuis l'Inde pour l'exploitation et le support. Des clauses contractuelles types avec Manureva Solutions sont en cours de mise en place et ne sont pas encore signées ; voir l'[Accord de traitement des données](/fr/dpa) et la page [Sécurité](/fr/security).
+
 Pour le site marketing public ([lnaflow.com](https://lnaflow.com)), Lemon Tree utilise **Plausible Analytics** (Plausible Insights OÜ, Estonie / Union européenne) pour une mesure d'audience respectueuse de la vie privée. Le script Plausible n'est chargé qu'après acceptation des cookies analytiques par le visiteur, comme indiqué dans notre [Politique de confidentialité](/fr/privacy).
 
 <h2 id="1-role-des-sous-traitants-ulterieurs">1. Rôle des sous-traitants ultérieurs</h2>
@@ -33,6 +35,6 @@ La liste actuelle des sous-traitants ultérieurs, avec leur activité et leur li
 <h2 id="5-contact">5. Contact</h2>
 
 - Protection des données et demandes de liste : [privacy@lnaflow.com](mailto:privacy@lnaflow.com)
-- Demandes générales : [hello@lnaflow.com](mailto:hello@lnaflow.com)
+- Demandes générales : [support@lnaflow.com](mailto:support@lnaflow.com)
 
 Lemon Tree SAS, société par actions simplifiée (SAS) au capital de 2 500 €. Siège social : 21 rue du Docteur Fournier, 37000 Tours, France. RCS Tours, SIREN 904 401 882.
