@@ -35,7 +35,11 @@ export function ExportHistoryVisual() {
       </div>
 
       <div className="max-w-full min-w-0 overflow-x-auto">
-        <table className="w-full min-w-0 table-fixed border-collapse text-left text-[11px] tabular-nums sm:text-[12px]">
+        {/*
+          Truncation only below sm (LNAW-115). Wider viewports keep full cell
+          text via nowrap + horizontal scroll. title always exposes the value.
+        */}
+        <table className="w-full min-w-0 border-collapse text-left text-[11px] tabular-nums max-sm:table-fixed sm:text-[12px]">
           <thead>
             <tr className="bg-sheet-header text-white">
               <th className="border-r border-b border-white/15 px-2.5 py-2 font-semibold">
@@ -57,19 +61,19 @@ export function ExportHistoryVisual() {
                 <tr key={`${row.userKey}-${row.at}`} className="bg-card">
                   <td
                     title={user}
-                    className="border-border text-foreground max-w-0 truncate border-r border-b px-2.5 py-2.5"
+                    className="border-border text-foreground border-r border-b px-2.5 py-2.5 whitespace-nowrap max-sm:max-w-0 max-sm:truncate"
                   >
                     {user}
                   </td>
                   <td
                     title={row.file}
-                    className="border-border text-foreground max-w-0 truncate border-r border-b px-2.5 py-2.5 font-mono"
+                    className="border-border text-foreground border-r border-b px-2.5 py-2.5 font-mono whitespace-nowrap max-sm:max-w-0 max-sm:truncate"
                   >
                     {row.file}
                   </td>
                   <td
                     title={whenLabel}
-                    className="border-border text-muted-foreground max-w-0 truncate border-b px-2.5 py-2.5"
+                    className="border-border text-muted-foreground border-b px-2.5 py-2.5 whitespace-nowrap max-sm:max-w-0 max-sm:truncate"
                   >
                     {whenLabel}
                   </td>
