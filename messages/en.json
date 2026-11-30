@@ -769,8 +769,8 @@
       "essential": "Essential Cookies:",
       "essentialDesc": "Required for the platform to function (e.g., authentication, session management).",
       "analytics": "Analytics Cookies:",
-      "analyticsDesc": "Help us understand how the platform is used so we can improve it.",
-      "manage": "You can manage cookie preferences through your browser settings."
+      "analyticsDesc": "Help us understand how the website is used so we can improve it. For this we use Plausible Analytics (Plausible Insights OÜ, Estonia / EU), a privacy-friendly audience tool. The Plausible script loads only if you accept analytics cookies.",
+      "manage": "You can manage cookie preferences through your browser settings or via Cookie settings in the site footer."
     },
     "s8": {
       "heading": "8. Data Retention",
