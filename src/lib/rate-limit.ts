@@ -15,8 +15,10 @@
  * CLIENT IP: nginx sets `X-Forwarded-For $proxy_add_x_forwarded_for`, which
  * APPENDS `$remote_addr` to whatever the client sent. A client can therefore
  * forge the leftmost entries, but the RIGHTMOST entry is always the address
- * that actually connected. We read the rightmost entry (or `X-Real-IP` when the
- * proxy sets it). Never trust the leftmost value.
+ * that actually connected. We read only that rightmost entry. Never trust the
+ * leftmost value. `X-Real-IP` is ignored: any caller can set it, and we have no
+ * verified trusted-proxy signal in this process, so it must not be a rate-limit
+ * key.
  *
  * If no IP can be determined the request still counts: every such request
  * shares one conservative "unknown" bucket per route, so a caller cannot dodge
@@ -80,13 +82,11 @@ export function rateLimitConfig(): RateLimitConfig {
 }
 
 /**
- * Rightmost `X-Forwarded-For` entry (the one nginx appended), else `X-Real-IP`,
- * else null. The leftmost entries are client-controlled and never trusted.
+ * Rightmost `X-Forwarded-For` entry (the one nginx appended), else null.
+ * Leftmost XFF entries and `X-Real-IP` are client-controllable here and are
+ * never used as the rate-limit key.
  */
 export function clientIp(request: Request): string | null {
-  const realIp = request.headers.get("x-real-ip")?.trim();
-  if (realIp) return realIp;
-
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {
     const chain = forwarded

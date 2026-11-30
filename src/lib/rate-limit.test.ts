@@ -24,15 +24,19 @@ describe("clientIp", () => {
     expect(clientIp(request)).toBe("203.0.113.9");
   });
 
-  it("prefers X-Real-IP when the proxy sets it", () => {
+  it("ignores caller-supplied X-Real-IP (cannot open a new bucket)", () => {
+    // A client can set X-Real-IP itself; without a verified trusted proxy it
+    // must not become the rate-limit key (use rightmost XFF instead).
     const request = req({
       "X-Real-IP": "203.0.113.10",
       "X-Forwarded-For": "1.2.3.4, 203.0.113.11",
     });
-    expect(clientIp(request)).toBe("203.0.113.10");
+    expect(clientIp(request)).toBe("203.0.113.11");
+    // X-Real-IP alone is also ignored — falls through to the unknown bucket.
+    expect(clientIp(req({ "X-Real-IP": "198.51.100.7" }))).toBeNull();
   });
 
-  it("returns null when neither header is present", () => {
+  it("returns null when X-Forwarded-For is absent", () => {
     expect(clientIp(req())).toBeNull();
   });
 });
@@ -174,6 +178,28 @@ describe("checkRateLimit", () => {
       checkRateLimit(
         "demo-request",
         req({ "X-Forwarded-For": "10.9.9.9, 203.0.113.25" }),
+        NOW
+      ).ok
+    ).toBe(false);
+  });
+
+  it("does not let a caller-supplied X-Real-IP open a new bucket", () => {
+    const xff = "203.0.113.40";
+    const { max } = rateLimitConfig();
+    for (let i = 0; i < max; i++) {
+      expect(
+        checkRateLimit(
+          "demo-request",
+          req({ "X-Forwarded-For": xff, "X-Real-IP": `198.51.100.${i}` }),
+          NOW
+        ).ok
+      ).toBe(true);
+    }
+    // Same XFF rightmost, different spoofed X-Real-IP — still blocked.
+    expect(
+      checkRateLimit(
+        "demo-request",
+        req({ "X-Forwarded-For": xff, "X-Real-IP": "198.51.100.99" }),
         NOW
       ).ok
     ).toBe(false);

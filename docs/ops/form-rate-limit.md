@@ -51,13 +51,16 @@ proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 `$proxy_add_x_forwarded_for` **appends** `$remote_addr` to whatever the client
 sent. The leading entries are therefore client-controlled, while the
 **rightmost** entry is always the address that actually connected. The limiter
-reads the rightmost `X-Forwarded-For` entry, and prefers `X-Real-IP` when the
-proxy sets it. The leftmost entry is never trusted — otherwise a caller could
-rotate a fake prefix and never be limited.
+reads only that rightmost `X-Forwarded-For` entry. The leftmost entry is never
+trusted — otherwise a caller could rotate a fake prefix and never be limited.
 
-If neither header is present the request still counts: all such requests share a
-single `unknown` bucket per route. That is deliberately conservative — the limit
-does not fail open when the IP cannot be determined.
+`X-Real-IP` is **not** used as a rate-limit key. Any caller can set that header,
+and this process has no verified trusted-proxy signal, so treating it as the
+client IP would let an attacker open a fresh bucket. Ignore it; use XFF only.
+
+If `X-Forwarded-For` is absent the request still counts: all such requests share
+a single `unknown` bucket per route. That is deliberately conservative — the
+limit does not fail open when the IP cannot be determined.
 
 ## Single Node process only
 
