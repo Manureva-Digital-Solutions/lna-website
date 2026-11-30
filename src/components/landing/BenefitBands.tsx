@@ -86,7 +86,7 @@ export function BenefitBands() {
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
-            <div className="bg-gray-10 min-w-0 p-4 max-[1056px]:mt-4 max-[672px]:-mx-4 max-[671px]:mt-3 min-[1056px]:col-span-11 min-[1056px]:mt-0 min-[1313px]:p-12 md:p-8">
+            <div className="bg-gray-10 max-w-full min-w-0 overflow-x-auto p-4 max-[1056px]:mt-4 max-[672px]:-mx-4 max-[671px]:mt-3 min-[1056px]:col-span-11 min-[1056px]:mt-0 min-[1313px]:p-12 md:p-8">
               <FilledComparisonSheet />
             </div>
           </div>
@@ -95,7 +95,7 @@ export function BenefitBands() {
         {/* .split.rev — mt 96 · c1-10 .stage | c11-16 text on white */}
         <AnimateIn>
           <div className="mt-16 grid min-w-0 grid-cols-1 items-start gap-8 min-[1056px]:mt-24 min-[1056px]:grid-cols-[repeat(16,minmax(0,1fr))] min-[1056px]:gap-x-8">
-            <div className="bg-gray-10 order-2 flex min-w-0 items-start p-4 max-[1056px]:mt-8 max-[672px]:-mx-4 min-[1056px]:order-none min-[1056px]:col-span-10 min-[1313px]:p-12 md:p-8">
+            <div className="bg-gray-10 order-2 flex max-w-full min-w-0 items-start overflow-x-auto p-4 max-[1056px]:mt-8 max-[672px]:-mx-4 min-[1056px]:order-none min-[1056px]:col-span-10 min-[1313px]:p-12 md:p-8">
               <ExportGate />
             </div>
             <div className="order-1 flex min-w-0 flex-col min-[1056px]:order-none min-[1056px]:col-span-6">

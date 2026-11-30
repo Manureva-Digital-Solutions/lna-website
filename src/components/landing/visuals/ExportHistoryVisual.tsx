@@ -34,8 +34,8 @@ export function ExportHistoryVisual() {
         </span>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[18rem] border-collapse text-left text-[11px] tabular-nums sm:text-[12px]">
+      <div className="max-w-full min-w-0 overflow-x-auto">
+        <table className="w-full min-w-0 table-fixed border-collapse text-left text-[11px] tabular-nums sm:text-[12px]">
           <thead>
             <tr className="bg-sheet-header text-white">
               <th className="border-r border-b border-white/15 px-2.5 py-2 font-semibold">
@@ -52,13 +52,13 @@ export function ExportHistoryVisual() {
           <tbody>
             {DEMO_EXPORT_HISTORY.map((row) => (
               <tr key={`${row.userKey}-${row.at}`} className="bg-card">
-                <td className="border-border text-foreground border-r border-b px-2.5 py-2.5 whitespace-nowrap">
+                <td className="border-border text-foreground max-w-0 truncate border-r border-b px-2.5 py-2.5">
                   {t(row.userKey)}
                 </td>
-                <td className="border-border text-foreground border-r border-b px-2.5 py-2.5 font-mono whitespace-nowrap">
+                <td className="border-border text-foreground max-w-0 truncate border-r border-b px-2.5 py-2.5 font-mono">
                   {row.file}
                 </td>
-                <td className="border-border text-muted-foreground border-b px-2.5 py-2.5 whitespace-nowrap">
+                <td className="border-border text-muted-foreground max-w-0 truncate border-b px-2.5 py-2.5">
                   {when(row.at)}
                 </td>
               </tr>

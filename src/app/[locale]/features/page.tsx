@@ -103,15 +103,19 @@ export default async function FeaturesPage({
             </p>
           </AnimateIn>
           <AnimateIn delay={0.2}>
-            <div className="mt-8 flex justify-center gap-3">
-              <LinkButton size="lg" className="px-6" href="/contact">
+            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center">
+              <LinkButton
+                size="lg"
+                className="w-full px-6 min-[480px]:w-auto"
+                href="/contact"
+              >
                 {t("hero.ctaDemo")}
                 <ArrowRight data-icon="inline-end" aria-hidden="true" />
               </LinkButton>
               <LinkButton
                 variant="outline"
                 size="lg"
-                className="px-6"
+                className="w-full px-6 min-[480px]:w-auto"
                 href="/pricing"
               >
                 {t("hero.ctaPricing")} <ArrowRight className="ml-1 size-4" />
@@ -191,7 +195,7 @@ export default async function FeaturesPage({
                     alt={t(`${key}.headline`)}
                     width={600}
                     height={400}
-                    className="border-border rounded-none border shadow-none"
+                    className="border-border h-auto w-full max-w-full rounded-none border shadow-none"
                   />
                 </AnimateIn>
               </div>
@@ -229,7 +233,7 @@ export default async function FeaturesPage({
                 alt={t("userManagement.headline")}
                 width={600}
                 height={400}
-                className="border-border rounded-none border shadow-none"
+                className="border-border h-auto w-full max-w-full rounded-none border shadow-none"
               />
             </AnimateIn>
           </div>
@@ -249,9 +253,9 @@ export default async function FeaturesPage({
               </h2>
             </div>
           </AnimateIn>
-          <AnimateIn delay={0.1}>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+          <AnimateIn delay={0.1} className="max-w-full min-w-0">
+            <div className="max-w-full min-w-0 overflow-x-auto">
+              <table className="w-full min-w-[36rem] text-sm">
                 <thead>
                   <tr className="border-border border-b">
                     <th className="p-3 text-left font-semibold">

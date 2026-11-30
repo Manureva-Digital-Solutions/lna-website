@@ -55,13 +55,23 @@ export function BeforeAfterExcel() {
         <p className="text-muted-foreground mb-2 text-xs leading-4">
           {t("before")}
         </p>
-        <ExcelGrid columns={columns} rows={beforeRows} caption={filename} />
+        <ExcelGrid
+          columns={columns}
+          rows={beforeRows}
+          caption={filename}
+          compact
+        />
       </div>
       <div className="min-w-0">
         <p className="text-muted-foreground mb-2 text-xs leading-4">
           {t("after")}
         </p>
-        <ExcelGrid columns={columns} rows={afterRows} caption={filename} />
+        <ExcelGrid
+          columns={columns}
+          rows={afterRows}
+          caption={filename}
+          compact
+        />
       </div>
       <p className="text-muted-foreground col-span-full text-[11px] leading-4">
         {t("provenance")}
