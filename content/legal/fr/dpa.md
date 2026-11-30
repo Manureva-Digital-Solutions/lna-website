@@ -2,7 +2,7 @@
 title: "Accord de traitement des données (DPA)"
 metaTitle: "Accord de traitement des données (DPA) — LNA par Lemon Tree SAS"
 metaDescription: "L'accord de sous-traitance au sens de l'article 28 du RGPD entre les clients de LNA et Lemon Tree SAS, éditeur de LNA."
-updated: "Dernière mise à jour : [date de publication]"
+updated: "Dernière mise à jour : 30 novembre 2026"
 slug: "dpa"
 pdfEn: "dpa-en.pdf"
 pdfFr: "dpa-fr.pdf"
@@ -35,11 +35,11 @@ Lemon Tree traite les Données du Client uniquement pour fournir LNA : stockage 
 - Lemon Tree ne traite les Données du Client que sur instruction documentée du Client, à savoir les Conditions d'utilisation, le présent DPA, et l'utilisation et le paramétrage de LNA par le Client. Cela vaut aussi pour les transferts vers un pays tiers, qui n'ont lieu que dans les conditions de l'article 9. Fait exception le traitement imposé par le droit de l'Union ou d'un État membre : dans ce cas, Lemon Tree informe le Client de cette obligation avant le traitement, sauf si la loi l'interdit.
 - Lemon Tree informe immédiatement le Client si, selon elle, une instruction constitue une violation du RGPD ou d'une autre disposition relative à la protection des données.
 - Lemon Tree n'utilise pas les Données du Client pour entraîner des modèles d'IA et ne les vend pas.
-- Le Client s'interdit d'importer des catégories particulières de données personnelles au sens de l'article 9 du RGPD, y compris des données de santé. Ces données ne sont pas acceptées sur LNA et ne sont pas transmises au fournisseur de modèle d'IA (Mistral AI). Une clause correspondante est proposée pour les Conditions d'utilisation.
+- Le Client s'interdit d'importer des catégories particulières de données personnelles au sens de l'article 9 du RGPD, y compris des données de santé. Ces données ne sont pas acceptées sur LNA et ne sont pas transmises au fournisseur de modèle d'IA (Mistral AI).
 
 <h2 id="6-confidentialite-art-28-3-b">6. Confidentialité (art. 28.3 b)</h2>
 
-Lemon Tree veille à ce que les personnes autorisées à traiter les Données du Client s'engagent à respecter la confidentialité ou soient soumises à une obligation légale appropriée de confidentialité. [À CONFIRMER — forme de cet engagement (clause du contrat de travail, accord de confidentialité).]
+Lemon Tree veille à ce que les personnes autorisées à traiter les Données du Client s'engagent à respecter la confidentialité ou soient soumises à une obligation légale appropriée de confidentialité.
 
 <h2 id="7-securite-du-traitement-art-28-3-c-et-art-32">7. Sécurité du traitement (art. 28.3 c et art. 32)</h2>
 
@@ -55,15 +55,15 @@ Lemon Tree met en œuvre les mesures techniques et organisationnelles décrites 
 
 <h2 id="9-transferts-hors-de-l-union-europeenne-art-44-a-46">9. Transferts hors de l'Union européenne (art. 44 à 46)</h2>
 
-- Les Données du Client sont hébergées dans l'Union européenne, en France, sur un VPS exploité par OVH.
+- Les Données du Client sont hébergées dans l'Union européenne, en France, par un hébergeur français.
 - Lemon Tree, ou un sous-traitant ultérieur, ne transfère des Données du Client vers un pays situé hors de l'Espace économique européen que si le transfert respecte le chapitre V du RGPD : décision d'adéquation (art. 45) ou garanties appropriées (art. 46), notamment les clauses contractuelles types adoptées par la Commission européenne (décision (UE) 2021/914), accompagnées si nécessaire de mesures supplémentaires.
-- Des accès aux Données du Client ont actuellement lieu depuis **l'Inde** pour exploiter la plateforme et en assurer le support. L'entité indienne qui accède aux données est **Manureva Solutions**, qui agit en qualité de sous-traitant (sous-traitant ultérieur) pour l'hébergement et l'exploitation technique de LNA pour le compte de Lemon Tree SAS. Des clauses contractuelles types (décision (UE) 2021/914, module 3, sous-traitant vers sous-traitant) **sont en cours de mise en place** avec Manureva Solutions, assorties de contrôles d'accès. Ces CCT **ne sont pas encore signées**. Tant qu'elles ne le sont pas, ce transfert n'est pas couvert par une garantie de l'article 46.
-- Le fournisseur du modèle d'IA utilisé pour l'extraction est **Mistral AI** (Mistral AI, société française, 15 rue des Halles, 75001 Paris). Le centre d'aide de Mistral indique que les données sont hébergées par défaut dans l'EEE, mais l'endpoint mondial de l'API (`api.mistral.ai`) ne prend aucun engagement sur le lieu d'inférence. Certaines fonctions de Mistral peuvent transférer temporairement des données hors de l'UE, sous les propres CCT de Mistral.
+- Des accès aux Données du Client ont lieu depuis **l'Inde** pour le support et le développement. L'entité indienne qui accède aux données est **Manureva Digital Solutions India Pvt Ltd**, qui agit en qualité de sous-traitant ultérieur pour le support et le développement de LNA pour le compte de Lemon Tree SAS. Elle n'héberge ni la plateforme ni les Données du Client. Des clauses contractuelles types (décision (UE) 2021/914, module 3, sous-traitant vers sous-traitant) sont en cours de mise en place avec Manureva Digital Solutions India Pvt Ltd, assorties de contrôles d'accès.
+- Le fournisseur du modèle d'IA utilisé pour l'extraction est **Mistral AI** (société française, 15 rue des Halles, 75001 Paris), qui agit en qualité de sous-traitant ultérieur dans le cadre de son accord de traitement des données. Lorsque Mistral AI transfère des données hors de l'Espace économique européen, elle le fait sous ses propres clauses contractuelles types.
 
 <h2 id="10-assistance-au-client-art-28-3-e-et-f">10. Assistance au Client (art. 28.3 e et f)</h2>
 
 - Compte tenu de la nature du traitement, Lemon Tree aide le Client, par des mesures techniques et organisationnelles appropriées, à répondre aux demandes d'exercice des droits des personnes concernées. Le Client peut exporter ou supprimer ses données à tout moment depuis les paramètres de son compte. Lemon Tree transmet au Client, dans les meilleurs délais, toute demande qu'elle reçoit directement d'une personne concernée au sujet des Données du Client.
-- Lemon Tree aide le Client à respecter ses obligations prévues aux articles 32 à 36 du RGPD (sécurité, notification des violations, analyses d'impact, consultation préalable), compte tenu de la nature du traitement et des informations dont elle dispose. [À CONFIRMER — assistance gratuite ou facturée.]
+- Lemon Tree aide le Client à respecter ses obligations prévues aux articles 32 à 36 du RGPD (sécurité, notification des violations, analyses d'impact, consultation préalable), compte tenu de la nature du traitement et des informations dont elle dispose.
 
 <h2 id="11-violations-de-donnees-personnelles-art-33-2">11. Violations de données personnelles (art. 33.2)</h2>
 
@@ -72,8 +72,7 @@ Lemon Tree notifie au Client toute violation de données personnelles touchant l
 <h2 id="12-suppression-ou-restitution-des-donnees-art-28-3-g">12. Suppression ou restitution des données (art. 28.3 g)</h2>
 
 - Pendant toute la durée de l'abonnement, le Client peut exporter ses documents et les données extraites.
-- À la fin des services, Lemon Tree supprime les Données du Client sous 30 jours, sauf si le droit de l'Union ou d'un État membre exige leur conservation. [À CONFIRMER — durée de persistance des copies de sauvegarde, et remise d'une attestation de suppression sur demande.]
-- [À CONFIRMER — ne mentionner la durée de conservation paramétrable par organisation et le délai de grâce de 30 jours pour la suppression d'une organisation qu'une fois LNA-302 livré.]
+- À la fin des services, Lemon Tree supprime les Données du Client sous 30 jours, sauf si le droit de l'Union ou d'un État membre exige leur conservation.
 
 <h2 id="13-audits-et-information-art-28-3-h">13. Audits et information (art. 28.3 h)</h2>
 
@@ -92,7 +91,7 @@ La limitation de responsabilité de l'article 9 des Conditions d'utilisation s'a
 
 <h2 id="16-contact">16. Contact</h2>
 
-Questions relatives aux données personnelles et demandes de la liste des sous-traitants ultérieurs : [privacy@lnaflow.com](mailto:privacy@lnaflow.com) · Juridique : legal@lnaflow.com. Lemon Tree n'a pas désigné de délégué à la protection des données (DPO). Le contact privacy nommé est privacy@lnaflow.com.
+Questions relatives aux données personnelles et demandes de la liste des sous-traitants ultérieurs : [privacy@lnaflow.com](mailto:privacy@lnaflow.com) · Juridique : [legal@lnaflow.com](mailto:legal@lnaflow.com). Lemon Tree n'a pas désigné de délégué à la protection des données (DPO). Le contact désigné pour la protection des données est [privacy@lnaflow.com](mailto:privacy@lnaflow.com).
 
 ---
 
@@ -116,15 +115,15 @@ Questions relatives aux données personnelles et demandes de la liste des sous-t
 </tr>
 <tr>
 <td>Catégories de personnes concernées</td>
-<td>Personnes citées dans les documents importés par le Client, par exemple les propres clients du Client, assurés, emprunteurs, copropriétaires ou locataires, et les contacts chez les fournisseurs ou assureurs. [À CONFIRMER — liste déduite des cas d'usage (devis, tableaux d'amortissement, relevés de charges ; métiers : experts-comptables, courtiers en assurance, gestionnaires de biens)]</td>
+<td>Personnes citées dans les documents importés par le Client, par exemple les propres clients du Client, assurés, emprunteurs, copropriétaires ou locataires, et les contacts chez les fournisseurs ou assureurs</td>
 </tr>
 <tr>
 <td>Catégories de données</td>
-<td>Données d'identification et de contact, références de contrats et de polices, données financières figurant dans les documents (montants, taux, charges). [À CONFIRMER]</td>
+<td>Données d'identification et de contact, références de contrats et de polices, données financières figurant dans les documents (montants, taux, charges)</td>
 </tr>
 <tr>
 <td>Catégories particulières (art. 9)</td>
-<td>Non acceptées. Le Client s'interdit d'importer des catégories particulières de données personnelles au sens de l'article 9 du RGPD, y compris des données de santé (par exemple des informations figurant dans des devis d'assurance santé). Ces données ne sont pas traitées sur LNA et ne sont pas transmises au fournisseur de modèle d'IA (Mistral AI). Une clause correspondante est proposée pour les Conditions d'utilisation.</td>
+<td>Non acceptées. Le Client s'interdit d'importer des catégories particulières de données personnelles au sens de l'article 9 du RGPD, y compris des données de santé (par exemple des informations figurant dans des devis d'assurance santé). Ces données ne sont pas traitées sur LNA et ne sont pas transmises au fournisseur de modèle d'IA (Mistral AI).</td>
 </tr>
 <tr>
 <td>Durée</td>
@@ -132,29 +131,29 @@ Questions relatives aux données personnelles et demandes de la liste des sous-t
 </tr>
 <tr>
 <td>Lieu d'hébergement</td>
-<td>Union européenne, France, sur un VPS exploité par OVH.</td>
+<td>Union européenne, France, chez un hébergeur français</td>
 </tr>
 <tr>
 <td>Transferts hors EEE</td>
-<td>Accès depuis l'Inde par Manureva Solutions pour l'exploitation et le support. Des clauses contractuelles types sont en cours de mise en place et ne sont pas encore signées ; voir l'article 9.</td>
+<td>Accès depuis l'Inde par Manureva Digital Solutions India Pvt Ltd pour le support et le développement, sous des clauses contractuelles types en cours de mise en place ; voir l'article 9</td>
 </tr>
 </tbody>
 </table>
 
 <h2 id="annexe-2-mesures-techniques-et-organisationnelles">Annexe 2 : mesures techniques et organisationnelles</h2>
 
-- Chiffrement en transit (TLS) et au repos des documents et des données extraites. [À CONFIRMER — preuve et mécanisme]
-- Isolation des données au niveau de l'organisation entre clients. [À CONFIRMER — preuve]
+- Hébergement de la plateforme et des Données du Client en France
+- Chiffrement en transit (TLS)
+- Sauvegardes quotidiennes, chiffrées et stockées en France
+- Isolation des données au niveau de l'organisation entre clients
 - Authentification par jetons (JWT)
 - Contrôle d'accès par rôle, avec les rôles Administrateur et Membre
 - Journalisation de chaque export : qui a exporté quoi, et quand
-- Aucune utilisation des Données du Client par Lemon Tree pour entraîner des modèles d'IA. Chez Mistral AI, l'entraînement n'est désactivé que si le compte LNA a exercé l'opt-out.
+- Aucune utilisation des Données du Client par Lemon Tree pour entraîner des modèles d'IA
+- Catégories particulières de données personnelles, y compris les données de santé, non acceptées et non transmises au fournisseur de modèle d'IA
 - Export et suppression possibles à tout moment par le Client ; suppression sous 30 jours après la fin du compte
-- Accès depuis l'Inde par Manureva Solutions pour l'exploitation et le support : des clauses contractuelles types sont en cours de mise en place avec Manureva Solutions, assorties de contrôles d'accès. Ces CCT ne sont pas encore signées.
-- [À CONFIRMER — sauvegardes (fréquence, chiffrement, conservation)]
-- [À CONFIRMER — audits de sécurité et évaluations de vulnérabilités réguliers (annoncés en privacy §4 mais non prouvés)]
-- [À CONFIRMER — confidentialité du personnel, accès au strict nécessaire, journalisation des accès administrateur (LNA-323 ouvert)]
-- [À CONFIRMER — procédure de gestion des incidents]
+- Engagements de confidentialité des personnes autorisées à traiter les Données du Client (article 6)
+- Accès depuis l'Inde par Manureva Digital Solutions India Pvt Ltd pour le support et le développement, avec contrôles d'accès, sous des clauses contractuelles types en cours de mise en place (article 9)
 
 <h2 id="annexe-3-sous-traitants-ulterieurs">Annexe 3 : sous-traitants ultérieurs</h2>
 

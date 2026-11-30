@@ -2,7 +2,7 @@
 title: "Data Processing Agreement"
 metaTitle: "Data Processing Agreement (DPA) — LNA by Lemon Tree SAS"
 metaDescription: "The Data Processing Agreement under Article 28 GDPR between LNA customers and Lemon Tree SAS, publisher of LNA."
-updated: "Last updated: [publication date]"
+updated: "Last updated: 30 November 2026"
 slug: "dpa"
 pdfEn: "dpa-en.pdf"
 pdfFr: "dpa-fr.pdf"
@@ -35,11 +35,11 @@ Lemon Tree processes Customer Data only to provide LNA: storing uploaded documen
 - Lemon Tree processes Customer Data only on the Customer's documented instructions. These are the Terms of Service, this DPA, and the Customer's use and configuration of LNA. This includes transfers to a third country, which take place only under section 9. The exception is processing required by EU or Member State law, in which case Lemon Tree informs the Customer of that legal requirement before processing, unless the law prohibits it.
 - Lemon Tree informs the Customer immediately if, in its opinion, an instruction infringes the GDPR or other data protection law.
 - Lemon Tree does not use Customer Data to train AI models and does not sell it.
-- The Customer must not upload special categories of personal data within the meaning of Article 9 GDPR, including health data. Such data is not accepted on LNA and is not sent to the AI model provider (Mistral AI). A corresponding clause is proposed for the Terms of Service.
+- The Customer must not upload special categories of personal data within the meaning of Article 9 GDPR, including health data. Such data is not accepted on LNA and is not sent to the AI model provider (Mistral AI).
 
 <h2 id="6-confidentiality-art-28-3-b">6. Confidentiality (Art. 28(3)(b))</h2>
 
-Lemon Tree ensures that the people authorised to process Customer Data have committed themselves to confidentiality or are under an appropriate legal duty of confidentiality. [TO CONFIRM — the form of that commitment (employment contract clause, NDA).]
+Lemon Tree ensures that the people authorised to process Customer Data have committed themselves to confidentiality or are under an appropriate legal duty of confidentiality.
 
 <h2 id="7-security-of-processing-art-28-3-c-art-32">7. Security of processing (Art. 28(3)(c), Art. 32)</h2>
 
@@ -55,15 +55,15 @@ Lemon Tree implements the technical and organisational measures described in Ann
 
 <h2 id="9-international-transfers-art-44-46">9. International transfers (Art. 44–46)</h2>
 
-- Customer Data is hosted in the European Union, in France, on a VPS operated by OVH.
+- Customer Data is hosted in the European Union, in France, by a French hosting provider.
 - Lemon Tree, or a sub-processor, transfers Customer Data to a country outside the European Economic Area only if the transfer complies with Chapter V GDPR, through an adequacy decision (Art. 45) or appropriate safeguards (Art. 46), in particular the Standard Contractual Clauses adopted by the European Commission (Decision (EU) 2021/914) together with supplementary measures where needed.
-- Customer Data is currently accessed from **India** for operating and supporting the platform. The Indian entity that accesses the data is **Manureva Solutions**, which acts as a processor (sub-processor) for hosting and technical operation of LNA on behalf of Lemon Tree SAS. Standard Contractual Clauses (Decision (EU) 2021/914, Module 3, processor to processor) **are being put in place** with Manureva Solutions, together with access controls. Those SCCs are **not yet signed**. Until they are signed, this transfer is not covered by an Article 46 safeguard.
-- The AI model provider used for extraction is **Mistral AI** (Mistral AI, a French company, 15 rue des Halles, 75001 Paris). Mistral's help centre states that data is hosted in the EEA by default, but the global API endpoint (`api.mistral.ai`) does not commit to a specific inference location. Some Mistral features may temporarily transfer data outside the EU, under Mistral's own SCCs.
+- Customer Data is accessed from **India** for support and development. The Indian entity that accesses the data is **Manureva Digital Solutions India Pvt Ltd**, which acts as a sub-processor for the support and development of LNA on behalf of Lemon Tree SAS. It does not host the platform or Customer Data. Standard Contractual Clauses (Decision (EU) 2021/914, Module 3, processor to processor) are being put in place with Manureva Digital Solutions India Pvt Ltd, together with access controls.
+- The AI model provider used for extraction is **Mistral AI** (a French company, 15 rue des Halles, 75001 Paris), which acts as a sub-processor under its data processing addendum. Where Mistral AI transfers data outside the European Economic Area, it does so under its own Standard Contractual Clauses.
 
 <h2 id="10-assistance-to-the-customer-art-28-3-e-and-f">10. Assistance to the Customer (Art. 28(3)(e) and (f))</h2>
 
 - Taking into account the nature of the processing, Lemon Tree helps the Customer with appropriate technical and organisational measures to respond to data subjects' requests to exercise their rights. Customers can export or delete their data at any time from their account settings. Lemon Tree forwards to the Customer, without undue delay, any request it receives directly from a data subject about Customer Data.
-- Lemon Tree helps the Customer meet its obligations under Articles 32 to 36 GDPR (security, breach notification, data protection impact assessments and prior consultation), taking into account the nature of the processing and the information available to Lemon Tree. [TO CONFIRM — whether this assistance is free or charged.]
+- Lemon Tree helps the Customer meet its obligations under Articles 32 to 36 GDPR (security, breach notification, data protection impact assessments and prior consultation), taking into account the nature of the processing and the information available to Lemon Tree.
 
 <h2 id="11-personal-data-breaches-art-33-2">11. Personal data breaches (Art. 33(2))</h2>
 
@@ -72,8 +72,7 @@ Lemon Tree notifies the Customer without undue delay after becoming aware of a p
 <h2 id="12-deletion-or-return-of-data-art-28-3-g">12. Deletion or return of data (Art. 28(3)(g))</h2>
 
 - Throughout the subscription the Customer can export its documents and extracted data.
-- When the services end, Lemon Tree deletes Customer Data within 30 days, unless EU or Member State law requires it to be kept. [TO CONFIRM — how long backup copies persist, and whether a deletion certificate is provided on request.]
-- [TO CONFIRM — mention the per-organisation retention setting and the 30-day grace window for organisation deletion only once LNA-302 has shipped.]
+- When the services end, Lemon Tree deletes Customer Data within 30 days, unless EU or Member State law requires it to be kept.
 
 <h2 id="13-audits-and-information-art-28-3-h">13. Audits and information (Art. 28(3)(h))</h2>
 
@@ -92,7 +91,7 @@ The limitation of liability in section 9 of the Terms of Service also applies to
 
 <h2 id="16-contact">16. Contact</h2>
 
-Data protection questions and requests for the sub-processor list: [privacy@lnaflow.com](mailto:privacy@lnaflow.com) · Legal: legal@lnaflow.com. Lemon Tree has not appointed a Data Protection Officer. The named privacy contact is privacy@lnaflow.com.
+Data protection questions and requests for the sub-processor list: [privacy@lnaflow.com](mailto:privacy@lnaflow.com) · Legal: [legal@lnaflow.com](mailto:legal@lnaflow.com). Lemon Tree has not appointed a Data Protection Officer. The named data protection contact is [privacy@lnaflow.com](mailto:privacy@lnaflow.com).
 
 ---
 
@@ -116,15 +115,15 @@ Data protection questions and requests for the sub-processor list: [privacy@lnaf
 </tr>
 <tr>
 <td>Categories of data subjects</td>
-<td>People named in the documents the Customer uploads, for example the Customer's own clients, policyholders, borrowers, co-owners or tenants, and contacts at suppliers or insurers. [TO CONFIRM — this list is inferred from the use cases (quotes, amortisation schedules, service-charge statements; roles: accountants, insurance brokers, property managers)]</td>
+<td>People named in the documents the Customer uploads, for example the Customer's own clients, policyholders, borrowers, co-owners or tenants, and contacts at suppliers or insurers</td>
 </tr>
 <tr>
 <td>Categories of personal data</td>
-<td>Identification and contact data, contract and policy references, and financial data in the documents (amounts, rates, charges). [TO CONFIRM]</td>
+<td>Identification and contact data, contract and policy references, and financial data in the documents (amounts, rates, charges)</td>
 </tr>
 <tr>
 <td>Special categories (Art. 9)</td>
-<td>Not accepted. The Customer must not upload special categories of personal data within the meaning of Article 9 GDPR, including health data (for example information in health-insurance quotes). Such data is not processed on LNA and is not sent to the AI model provider (Mistral AI). A corresponding clause is proposed for the Terms of Service.</td>
+<td>Not accepted. The Customer must not upload special categories of personal data within the meaning of Article 9 GDPR, including health data (for example information in health-insurance quotes). Such data is not processed on LNA and is not sent to the AI model provider (Mistral AI).</td>
 </tr>
 <tr>
 <td>Duration</td>
@@ -132,29 +131,29 @@ Data protection questions and requests for the sub-processor list: [privacy@lnaf
 </tr>
 <tr>
 <td>Hosting location</td>
-<td>European Union, France, on a VPS operated by OVH.</td>
+<td>European Union, France, with a French hosting provider</td>
 </tr>
 <tr>
 <td>Transfers outside the EEA</td>
-<td>Access from India by Manureva Solutions for operation and support. Standard Contractual Clauses are being put in place and are not yet signed; see section 9.</td>
+<td>Access from India by Manureva Digital Solutions India Pvt Ltd for support and development, under Standard Contractual Clauses being put in place; see section 9</td>
 </tr>
 </tbody>
 </table>
 
 <h2 id="annex-2-technical-and-organisational-measures">Annex 2: Technical and organisational measures</h2>
 
-- Encryption in transit (TLS) and at rest for documents and extracted data. [TO CONFIRM — evidence and mechanism]
-- Organisation-level data isolation between customers. [TO CONFIRM — evidence]
+- Hosting of the platform and of Customer Data in France
+- Encryption in transit (TLS)
+- Daily backups, encrypted and stored in France
+- Organisation-level data isolation between customers
 - Token-based authentication (JWT)
 - Role-based access control, with Admin and Member roles
 - Logging of every export: who exported what, and when
-- No use of Customer Data by Lemon Tree to train AI models. For Mistral AI, training is off only if the LNA account has opted out.
+- No use of Customer Data by Lemon Tree to train AI models
+- Special categories of personal data, including health data, not accepted and not sent to the AI model provider
 - Export and deletion available to the Customer at any time; deletion within 30 days after the account ends
-- Access from India by Manureva Solutions for operation and support: Standard Contractual Clauses are being put in place with Manureva Solutions, together with access controls. Those SCCs are not yet signed.
-- [TO CONFIRM — backups (frequency, encryption, retention)]
-- [TO CONFIRM — regular security audits and vulnerability assessments (stated in privacy §4 but not evidenced)]
-- [TO CONFIRM — staff confidentiality, least-privilege and logging of admin access (LNA-323 open)]
-- [TO CONFIRM — incident response process]
+- Confidentiality commitments for the people authorised to process Customer Data (section 6)
+- Access from India by Manureva Digital Solutions India Pvt Ltd for support and development, with access controls, under Standard Contractual Clauses being put in place (section 9)
 
 <h2 id="annex-3-sub-processors">Annex 3: Sub-processors</h2>
 
