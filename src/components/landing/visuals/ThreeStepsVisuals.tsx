@@ -296,7 +296,7 @@ export function ThreeStepsVisuals({
           );
         })}
       </ol>
-      <p className="text-muted-foreground w-full text-[11px] leading-4 whitespace-nowrap">
+      <p className="text-muted-foreground w-full min-w-0 text-[11px] leading-4 text-pretty break-words">
         {tHero("visual.provenance")}
       </p>
     </div>
@@ -371,6 +371,7 @@ function StepTemplateVisual({
           rowLabelClassName="font-normal"
           headerClassName={DEEP_NAVY_BG}
           className="w-full"
+          compact
         />
       </div>
     </>
@@ -481,6 +482,7 @@ function StepDownloadVisual({
         headerClassName={DEEP_NAVY_BG}
         valueClassName="font-mono"
         className="w-full"
+        compact
       />
       <div
         className={cn(

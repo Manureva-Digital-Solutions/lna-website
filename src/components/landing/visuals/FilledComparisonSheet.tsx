@@ -46,12 +46,16 @@ export function FilledComparisonSheet() {
   ];
 
   return (
-    <div data-filled-comparison-sheet className="flex w-full flex-col gap-3">
+    <div
+      data-filled-comparison-sheet
+      className="flex w-full max-w-full min-w-0 flex-col gap-3"
+    >
       <ExcelGrid
         columns={columns}
         rows={rows}
         caption={filename}
         className="w-full"
+        compact
       />
       <p className="sr-only">{t("tableCaption")}</p>
       <p className="text-muted-foreground text-[11px] leading-4">

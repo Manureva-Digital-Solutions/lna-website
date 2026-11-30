@@ -509,8 +509,8 @@ export function PricingContent() {
               {t("comparison.heading")}
             </h2>
           </AnimateIn>
-          <AnimateIn delay={0.1}>
-            <div className="border-border overflow-x-auto rounded-none border">
+          <AnimateIn delay={0.1} className="max-w-full min-w-0">
+            <div className="border-border max-w-full min-w-0 overflow-x-auto rounded-none border">
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
                   <tr className="bg-gray-10 border-border border-b">

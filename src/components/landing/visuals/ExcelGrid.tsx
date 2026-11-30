@@ -46,7 +46,8 @@ export function ExcelGrid({
   return (
     <div
       className={cn(
-        "bg-background border-gray-30 max-w-full overflow-hidden rounded-none border shadow-none",
+        // min-w-0 keeps nowrap cells from expanding flex/grid ancestors (LNAW-115).
+        "bg-background border-gray-30 w-full max-w-full min-w-0 overflow-hidden rounded-none border shadow-none",
         className
       )}
     >
@@ -57,7 +58,7 @@ export function ExcelGrid({
       ) : null}
       <div
         className={cn(
-          "max-w-full",
+          "w-full max-w-full min-w-0",
           compact ? "overflow-hidden" : "overflow-x-auto"
         )}
       >
