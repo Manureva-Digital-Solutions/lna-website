@@ -59,7 +59,7 @@ export function BeforeAfterExcel() {
           columns={columns}
           rows={beforeRows}
           caption={filename}
-          compact
+          compact="narrow"
         />
       </div>
       <div className="min-w-0">
@@ -70,7 +70,7 @@ export function BeforeAfterExcel() {
           columns={columns}
           rows={afterRows}
           caption={filename}
-          compact
+          compact="narrow"
         />
       </div>
       <p className="text-muted-foreground col-span-full text-[11px] leading-4">

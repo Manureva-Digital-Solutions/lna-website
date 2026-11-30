@@ -84,14 +84,14 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       className={`${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="overflow-x-clip">
+      <body>
         <NextIntlClientProvider>
           <SkipToContent />
           <Header />
           <main
             id="main"
             tabIndex={-1}
-            className="min-h-screen overflow-x-clip pt-12 outline-none"
+            className="min-h-screen pt-12 outline-none"
           >
             {children}
           </main>

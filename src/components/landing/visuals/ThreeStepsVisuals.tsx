@@ -371,7 +371,7 @@ function StepTemplateVisual({
           rowLabelClassName="font-normal"
           headerClassName={DEEP_NAVY_BG}
           className="w-full"
-          compact
+          compact="narrow"
         />
       </div>
     </>
@@ -412,7 +412,10 @@ function StepDocumentsVisual({
               )}
             >
               <PdfGlyph />
-              <span className="text-foreground min-w-0 flex-1 truncate font-mono text-[11px]">
+              <span
+                title={doc.file}
+                className="text-foreground min-w-0 flex-1 truncate font-mono text-[11px]"
+              >
                 {doc.file}
               </span>
               <span
@@ -482,7 +485,7 @@ function StepDownloadVisual({
         headerClassName={DEEP_NAVY_BG}
         valueClassName="font-mono"
         className="w-full"
-        compact
+        compact="narrow"
       />
       <div
         className={cn(
@@ -491,7 +494,10 @@ function StepDownloadVisual({
         )}
       >
         <ExcelFileGlyph />
-        <span className="text-foreground min-w-0 flex-1 truncate font-mono text-[12px]">
+        <span
+          title={filename}
+          className="text-foreground min-w-0 flex-1 truncate font-mono text-[12px]"
+        >
           {filename}
         </span>
       </div>

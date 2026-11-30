@@ -55,7 +55,7 @@ export function FilledComparisonSheet() {
         rows={rows}
         caption={filename}
         className="w-full"
-        compact
+        compact="narrow"
       />
       <p className="sr-only">{t("tableCaption")}</p>
       <p className="text-muted-foreground text-[11px] leading-4">

@@ -20,10 +20,11 @@ export interface ExcelGridProps {
   /** Extra classes on numeric cell values. */
   valueClassName?: string;
   /**
-   * Fit table to container with no horizontal scrollbar (LNAW-127 mini cards).
-   * Uses table-fixed + truncated cells instead of overflow-x-auto.
+   * Fit table to container with no horizontal scrollbar.
+   * - `true` — always (mini cards, LNAW-127)
+   * - `"narrow"` — only below `sm` (marketing sheets, LNAW-115); wider viewports scroll
    */
-  compact?: boolean;
+  compact?: boolean | "narrow";
 }
 
 /**
@@ -43,6 +44,10 @@ export function ExcelGrid({
   valueClassName,
   compact = false,
 }: ExcelGridProps) {
+  const compactAlways = compact === true;
+  const compactNarrow = compact === "narrow";
+  const usesCompact = compactAlways || compactNarrow;
+
   return (
     <div
       className={cn(
@@ -52,23 +57,31 @@ export function ExcelGrid({
       )}
     >
       {!hideCaption ? (
-        <div className="bg-excel-green truncate px-2 py-1 font-mono text-[11.5px] text-white">
+        <div
+          title={caption}
+          className="bg-excel-green truncate px-2 py-1 font-mono text-[11.5px] text-white"
+        >
           {caption}
         </div>
       ) : null}
       <div
         className={cn(
           "w-full max-w-full min-w-0",
-          compact ? "overflow-hidden" : "overflow-x-auto"
+          compactAlways
+            ? "overflow-hidden"
+            : compactNarrow
+              ? "overflow-x-auto max-sm:overflow-hidden"
+              : "overflow-x-auto"
         )}
       >
         <table
           className={cn(
             "w-full min-w-0 border-collapse text-left text-[12.5px] tabular-nums",
-            compact && "table-fixed"
+            compactAlways && "table-fixed",
+            compactNarrow && "max-sm:table-fixed"
           )}
         >
-          {compact ? (
+          {usesCompact ? (
             <colgroup>
               <col style={{ width: "38%" }} />
               {columns.slice(1).map((col) => (
@@ -85,9 +98,11 @@ export function ExcelGrid({
                   title={col}
                   className={cn(
                     "border-gray-30 border px-2 font-semibold text-white",
-                    compact
+                    compactAlways
                       ? "h-auto max-w-0 py-1 break-words whitespace-normal"
-                      : "h-[30px] whitespace-nowrap",
+                      : compactNarrow
+                        ? "h-[30px] whitespace-nowrap max-sm:h-auto max-sm:max-w-0 max-sm:py-1 max-sm:break-words max-sm:whitespace-normal"
+                        : "h-[30px] whitespace-nowrap",
                     i > 0 && "text-right"
                   )}
                 >
@@ -104,9 +119,11 @@ export function ExcelGrid({
                   title={row.label}
                   className={cn(
                     "border-gray-30 text-foreground border px-2 text-left font-semibold",
-                    compact
+                    compactAlways
                       ? "h-auto max-w-0 py-1 break-words whitespace-normal"
-                      : "h-[30px] whitespace-nowrap",
+                      : compactNarrow
+                        ? "h-[30px] whitespace-nowrap max-sm:h-auto max-sm:max-w-0 max-sm:py-1 max-sm:break-words max-sm:whitespace-normal"
+                        : "h-[30px] whitespace-nowrap",
                     rowLabelClassName
                   )}
                 >
@@ -123,9 +140,11 @@ export function ExcelGrid({
                       title={value}
                       className={cn(
                         "border-gray-30 border px-2 text-right",
-                        compact
+                        compactAlways
                           ? "h-auto max-w-0 py-1 break-words whitespace-normal"
-                          : "h-[30px] whitespace-nowrap"
+                          : compactNarrow
+                            ? "h-[30px] whitespace-nowrap max-sm:h-auto max-sm:max-w-0 max-sm:py-1 max-sm:break-words max-sm:whitespace-normal"
+                            : "h-[30px] whitespace-nowrap"
                       )}
                     >
                       <span
