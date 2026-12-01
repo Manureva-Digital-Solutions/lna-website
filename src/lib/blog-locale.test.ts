@@ -6,6 +6,12 @@ import { getAllPosts, getPostBySlug } from "@/lib/blog";
 const publicPath = (url: string) =>
   join(process.cwd(), "public", url.replace(/^\//, ""));
 
+const SHARED_LEGACY = [
+  "/illustrations/hero-mockup.svg",
+  "/illustrations/lna-blog-hero-1600x900.webp",
+  "/illustrations/lna-blog-hero-og-1200x630.png",
+];
+
 describe("blog locale content (FR MDX + EN fallback)", () => {
   it("serves French card metadata and body for both posts", () => {
     const five = getPostBySlug("five-signs-you-need-document-automation", "fr");
@@ -15,26 +21,30 @@ describe("blog locale content (FR MDX + EN fallback)", () => {
       "5 signes que votre équipe a besoin d'automatiser ses documents"
     );
     expect(five?.category).toBe("Bonnes pratiques");
-    expect(five?.image).toBe("/illustrations/hero-mockup.svg");
-    expect(five?.articleImage).toBe(
-      "/illustrations/lna-blog-hero-1600x900.webp"
+    expect(five?.image).toBe(
+      "/illustrations/blog/fr/blog-cover-five-signs.png"
     );
-    expect(five?.ogImage).toBe("/illustrations/lna-blog-hero-og-1200x630.png");
+    expect(five?.articleImage).toBe(
+      "/illustrations/blog/fr/blog-cover-five-signs.png"
+    );
+    expect(five?.ogImage).toBe("/illustrations/og/fr/og-five-signs.png");
     expect(five?.content).toMatch(/L'automatisation documentaire/);
 
     expect(why?.title).toBe(
       "Pourquoi l'automatisation PDF vers Excel compte plus que jamais"
     );
     expect(why?.category).toBe("Perspectives sectorielles");
-    expect(why?.image).toBe("/illustrations/hero-mockup.svg");
-    expect(why?.articleImage).toBe(
-      "/illustrations/lna-blog-hero-1600x900.webp"
+    expect(why?.image).toBe(
+      "/illustrations/blog/fr/blog-cover-pdf-to-excel.png"
     );
-    expect(why?.ogImage).toBe("/illustrations/lna-blog-hero-og-1200x630.png");
+    expect(why?.articleImage).toBe(
+      "/illustrations/blog/fr/blog-cover-pdf-to-excel.png"
+    );
+    expect(why?.ogImage).toBe("/illustrations/og/fr/og-pdf-to-excel.png");
     expect(why?.content).toMatch(/coût caché de la saisie manuelle/);
   });
 
-  it("keeps FR/EN blog share images on the OG PNG, not the old workflow SVG", () => {
+  it("uses distinct localized OG images per article (LNAW-141)", () => {
     const whyFr = getPostBySlug("why-pdf-to-excel-automation-matters", "fr");
     const whyEn = getPostBySlug("why-pdf-to-excel-automation-matters", "en");
     const fiveFr = getPostBySlug(
@@ -46,28 +56,36 @@ describe("blog locale content (FR MDX + EN fallback)", () => {
       "en"
     );
 
-    expect(whyFr?.ogImage).toBe(whyEn?.ogImage);
-    expect(whyFr?.ogImage).toBe("/illustrations/lna-blog-hero-og-1200x630.png");
-    expect(existsSync(publicPath(whyFr!.ogImage!))).toBe(true);
+    expect(whyEn?.ogImage).toBe("/illustrations/og/en/og-pdf-to-excel.png");
+    expect(whyFr?.ogImage).toBe("/illustrations/og/fr/og-pdf-to-excel.png");
+    expect(fiveEn?.ogImage).toBe("/illustrations/og/en/og-five-signs.png");
+    expect(fiveFr?.ogImage).toBe("/illustrations/og/fr/og-five-signs.png");
 
-    expect(fiveEn?.ogImage).toBe(
-      "/illustrations/lna-blog-hero-og-1200x630.png"
-    );
-    expect(fiveFr?.ogImage).toBe(fiveEn?.ogImage);
-    expect(existsSync(publicPath(fiveEn!.ogImage!))).toBe(true);
-    expect(fiveEn?.image).not.toMatch(/workflow-diagram/);
-    expect(fiveFr?.image).not.toMatch(/workflow-diagram/);
+    expect(whyFr?.ogImage).not.toBe(whyEn?.ogImage);
+    expect(fiveFr?.ogImage).not.toBe(fiveEn?.ogImage);
+    expect(whyEn?.ogImage).not.toBe(fiveEn?.ogImage);
+
+    for (const post of [whyFr, whyEn, fiveFr, fiveEn]) {
+      expect(existsSync(publicPath(post!.ogImage!))).toBe(true);
+      for (const legacy of SHARED_LEGACY) {
+        expect(post!.image).not.toBe(legacy);
+        expect(post!.articleImage).not.toBe(legacy);
+        expect(post!.ogImage).not.toBe(legacy);
+      }
+    }
   });
 
-  it("keeps English posts on blog-style images when locale is en", () => {
+  it("keeps English posts on localized blog covers when locale is en", () => {
     const five = getPostBySlug("five-signs-you-need-document-automation", "en");
     expect(five?.title).toBe("5 Signs Your Team Needs Document Automation");
     expect(five?.category).toBe("Best Practices");
-    expect(five?.image).toBe("/illustrations/hero-mockup.svg");
-    expect(five?.articleImage).toBe(
-      "/illustrations/lna-blog-hero-1600x900.webp"
+    expect(five?.image).toBe(
+      "/illustrations/blog/en/blog-cover-five-signs.png"
     );
-    expect(five?.ogImage).toBe("/illustrations/lna-blog-hero-og-1200x630.png");
+    expect(five?.articleImage).toBe(
+      "/illustrations/blog/en/blog-cover-five-signs.png"
+    );
+    expect(five?.ogImage).toBe("/illustrations/og/en/og-five-signs.png");
     expect(five?.content).toMatch(/Document automation isn't just/);
   });
 
