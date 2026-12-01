@@ -38,3 +38,25 @@ export function pageAlternates(locale: string, path = "") {
 export function pageOpenGraph(locale: string, path = "") {
   return { url: pageUrl(locale, path) };
 }
+
+/**
+ * LNAW-142 — page-specific `og:title` / `og:description` (and twitter),
+ * while keeping `og:url` from `pageOpenGraph`. Does not set images.
+ */
+export function pageShareMeta(
+  locale: string,
+  path: string,
+  meta: { title: string; description: string }
+) {
+  return {
+    openGraph: {
+      ...pageOpenGraph(locale, path),
+      title: meta.title,
+      description: meta.description,
+    },
+    twitter: {
+      title: meta.title,
+      description: meta.description,
+    },
+  };
+}

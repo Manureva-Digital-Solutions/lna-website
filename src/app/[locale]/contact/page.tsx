@@ -5,7 +5,7 @@ import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { DemoRequestForm } from "@/components/forms/DemoRequestForm";
 import { Mail, Clock, Linkedin, Twitter, MapPin } from "lucide-react";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, pageShareMeta } from "@/lib/seo";
 import { SOCIAL_LINKS } from "@/lib/site";
 
 export async function generateMetadata({
@@ -15,11 +15,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "seo.contact" });
+  const title = t("title");
+  const description = t("description");
   return {
-    title: t("title"),
-    description: t("description"),
+    title,
+    description,
     alternates: pageAlternates(locale, "/contact"),
-    openGraph: pageOpenGraph(locale, "/contact"),
+    ...pageShareMeta(locale, "/contact", { title, description }),
   };
 }
 
