@@ -55,7 +55,7 @@ describe("LNAW-110 hreflang + og:url", () => {
         continue;
       }
       expect(src, rel).toMatch(/pageAlternates\(/);
-      expect(src, rel).toMatch(/pageOpenGraph\(|pageUrl\(/);
+      expect(src, rel).toMatch(/pageOpenGraph\(|pageShareMeta\(|pageUrl\(/);
     }
   });
 });

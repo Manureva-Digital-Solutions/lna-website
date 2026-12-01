@@ -18,7 +18,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { ThreeStepsVisuals } from "@/components/landing/visuals/ThreeStepsVisuals";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, pageShareMeta } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -27,11 +27,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "seo.about" });
+  const title = t("title");
+  const description = t("description");
   return {
-    title: t("title"),
-    description: t("description"),
+    title,
+    description,
     alternates: pageAlternates(locale, "/about"),
-    openGraph: pageOpenGraph(locale, "/about"),
+    ...pageShareMeta(locale, "/about", { title, description }),
   };
 }
 

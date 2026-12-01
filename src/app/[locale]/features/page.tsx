@@ -13,7 +13,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, pageShareMeta } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -22,11 +22,13 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "seo.features" });
+  const title = t("title");
+  const description = t("description");
   return {
-    title: t("title"),
-    description: t("description"),
+    title,
+    description,
     alternates: pageAlternates(locale, "/features"),
-    openGraph: pageOpenGraph(locale, "/features"),
+    ...pageShareMeta(locale, "/features", { title, description }),
   };
 }
 
