@@ -1,17 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Target,
-  Eye,
-  ShieldCheck,
-  Lightbulb,
-  Users,
-  Sparkles,
-  ArrowUpRight,
-  BrainCircuit,
-  LayoutTemplate,
-  Building2,
-  MapPinned,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -46,7 +34,7 @@ export default async function AboutPage({
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "about" });
 
-  const valueIcons = [ShieldCheck, Lightbulb, Users, Eye, Sparkles];
+  // LNAW-143 — typographic Carbon cards; no Lucide icon tiles / portraits.
   const valueKeys = [
     "accuracyFirst",
     "aiPurpose",
@@ -55,7 +43,6 @@ export default async function AboutPage({
     "innovation",
   ] as const;
 
-  const teamIcons = [BrainCircuit, LayoutTemplate, Building2, MapPinned];
   const teamKeys = ["ai", "product", "enterprise", "delivery"] as const;
 
   return (
@@ -117,8 +104,7 @@ export default async function AboutPage({
           <div className="mt-8 grid gap-8 md:grid-cols-2">
             <AnimateIn delay={0.1}>
               <div className="bg-card border-border rounded-none border p-8 shadow-none">
-                <Target className="text-primary size-8" />
-                <h3 className="text-tile text-foreground mt-4">
+                <h3 className="text-tile text-foreground">
                   {t("missionVision.mission.title")}
                 </h3>
                 <p className="text-body mt-3">
@@ -128,8 +114,7 @@ export default async function AboutPage({
             </AnimateIn>
             <AnimateIn delay={0.2}>
               <div className="bg-card border-border rounded-none border p-8 shadow-none">
-                <Eye className="text-primary size-8" />
-                <h3 className="text-tile text-foreground mt-4">
+                <h3 className="text-tile text-foreground">
                   {t("missionVision.vision.title")}
                 </h3>
                 <p className="text-body mt-3">
@@ -153,22 +138,21 @@ export default async function AboutPage({
             </h2>
           </AnimateIn>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {valueKeys.map((key, i) => {
-              const Icon = valueIcons[i];
-              return (
-                <AnimateIn key={key} delay={0.1 * i}>
-                  <div className="bg-card border-border rounded-none border p-6 shadow-none">
-                    <Icon className="text-primary size-6" />
-                    <h3 className="text-tile text-foreground mt-3">
-                      {t(`values.${key}.title`)}
-                    </h3>
-                    <p className="text-body mt-2 text-sm">
-                      {t(`values.${key}.description`)}
-                    </p>
-                  </div>
-                </AnimateIn>
-              );
-            })}
+            {valueKeys.map((key, i) => (
+              <AnimateIn key={key} delay={0.1 * i}>
+                <div className="bg-card border-border rounded-none border p-6 shadow-none">
+                  <p className="text-primary mb-3 font-mono text-sm font-semibold tracking-widest">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="text-tile text-foreground">
+                    {t(`values.${key}.title`)}
+                  </h3>
+                  <p className="text-body mt-2 text-sm">
+                    {t(`values.${key}.description`)}
+                  </p>
+                </div>
+              </AnimateIn>
+            ))}
           </div>
         </Container>
       </Section>
@@ -186,25 +170,18 @@ export default async function AboutPage({
             <p className="text-body mt-3 max-w-2xl">{t("team.description")}</p>
           </AnimateIn>
           <div className="mt-12 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {teamKeys.map((key, i) => {
-              const Icon = teamIcons[i];
-              return (
-                <AnimateIn key={key} delay={0.1 * i} className="h-full">
-                  <div className="bg-card border-border flex h-full min-h-[14rem] flex-col rounded-none border p-6 shadow-none">
-                    <Icon
-                      className="text-primary size-6 shrink-0"
-                      aria-hidden="true"
-                    />
-                    <h3 className="text-tile text-foreground mt-3">
-                      {t(`team.${key}.title`)}
-                    </h3>
-                    <p className="text-body mt-2 flex-1 text-sm">
-                      {t(`team.${key}.description`)}
-                    </p>
-                  </div>
-                </AnimateIn>
-              );
-            })}
+            {teamKeys.map((key, i) => (
+              <AnimateIn key={key} delay={0.1 * i} className="h-full">
+                <div className="bg-card border-border flex h-full min-h-[14rem] flex-col rounded-none border p-6 shadow-none">
+                  <h3 className="text-tile text-foreground">
+                    {t(`team.${key}.title`)}
+                  </h3>
+                  <p className="text-body mt-2 flex-1 text-sm">
+                    {t(`team.${key}.description`)}
+                  </p>
+                </div>
+              </AnimateIn>
+            ))}
           </div>
         </Container>
       </Section>

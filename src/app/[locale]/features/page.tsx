@@ -1,13 +1,5 @@
 import Image from "next/image";
-import {
-  FolderOpen,
-  ScanLine,
-  GitMerge,
-  Download,
-  Users,
-  ArrowRight,
-  Check,
-} from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -40,12 +32,10 @@ const featureKeys = [
 ] as const;
 type FeatureKey = (typeof featureKeys)[number];
 
-const featureIcons: Record<FeatureKey, React.ElementType> = {
-  documentManagement: FolderOpen,
-  dataExtraction: ScanLine,
-  templateMapping: GitMerge,
-  exportAudit: Download,
-};
+/** LNAW-143 — typographic Carbon index instead of Lucide icon tiles. */
+function featureIndexLabel(index: number) {
+  return String(index + 1).padStart(2, "0");
+}
 
 /** LNAW-138 — Carbon mocks per locale (slots 3–7). Static SVG first; loops later (LNAW-140). */
 const featureScreenshotSlugs: Record<FeatureKey, string> = {
@@ -159,7 +149,6 @@ export default async function FeaturesPage({
 
       {/* Standard Features */}
       {featureKeys.map((key, i) => {
-        const Icon = featureIcons[key];
         const bullets = Array.from(
           { length: featureBulletCounts[key] },
           (_, idx) => t(`${key}.bullet${idx + 1}`)
@@ -178,9 +167,9 @@ export default async function FeaturesPage({
                 <AnimateIn
                   className={`min-w-0 ${i % 2 === 1 ? "lg:order-2" : ""}`}
                 >
-                  <div className="bg-primary/10 text-primary mb-4 w-fit rounded-none p-3">
-                    <Icon className="size-7" />
-                  </div>
+                  <p className="text-primary mb-4 font-mono text-sm font-semibold tracking-widest">
+                    {featureIndexLabel(i)}
+                  </p>
                   <h2 className="text-h2 text-foreground">
                     {t(`${key}.headline`)}
                   </h2>
@@ -224,9 +213,9 @@ export default async function FeaturesPage({
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <AnimateIn className="min-w-0">
-              <div className="bg-primary/10 text-primary mb-4 w-fit rounded-none p-3">
-                <Users className="size-7" />
-              </div>
+              <p className="text-primary mb-4 font-mono text-sm font-semibold tracking-widest">
+                {featureIndexLabel(featureKeys.length)}
+              </p>
               <h2 className="text-h2 text-foreground">
                 {t("userManagement.headline")}
               </h2>
