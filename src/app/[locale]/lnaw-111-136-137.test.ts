@@ -9,10 +9,13 @@ const root = process.cwd();
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 
 describe("LNAW-111 about team section", () => {
-  it("uses discipline titles + icons, not Membre de l'équipe placeholders", () => {
+  it("uses discipline titles (no placeholders); icons removed in LNAW-143", () => {
     const about = read("src/app/[locale]/about/page.tsx");
-    expect(about).toMatch(/teamIcons/);
-    expect(about).toMatch(/BrainCircuit|LayoutTemplate|Building2|MapPinned/);
+    expect(about).toMatch(/teamKeys/);
+    expect(about).not.toMatch(/teamIcons/);
+    expect(about).not.toMatch(
+      /BrainCircuit|LayoutTemplate|Building2|MapPinned/
+    );
     expect(JSON.stringify(fr.about.team)).not.toMatch(/Membre de l'équipe/i);
     expect(JSON.stringify(en.about.team)).not.toMatch(/Team Member/i);
     for (const key of ["ai", "product", "enterprise", "delivery"] as const) {
