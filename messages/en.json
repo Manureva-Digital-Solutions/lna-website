@@ -162,7 +162,8 @@
         "stepLabel": "Download your Excel",
         "downloadButton": "Download Excel",
         "auditNote": "The export is recorded in the audit trail."
-      }
+      },
+      "overviewCaption": "Illustrative overview: empty template beside the filled sheet, with the four sample PDFs that feed it."
     },
     "howItWorks": {
       "heading": "Three steps, the same as in the app",

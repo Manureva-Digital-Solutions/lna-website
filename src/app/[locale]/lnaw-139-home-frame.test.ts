@@ -6,62 +6,75 @@ const root = process.cwd();
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 
 /**
- * LNAW-139 — Home BenefitBands Carbon frame « Ce que vous obtenez » FR/EN.
- * Static SVG+PNG first; product-loop wiring is LNAW-140.
+ * LNAW-139 — BenefitBands section visual via HTML mocks (Gilbert HTML path),
+ * not the Drive static frame. Copy only via messages/fr.json + en.json.
  */
-describe("LNAW-139 home frame Ce que vous obtenez", () => {
-  it("ships SVG + PNG 1×/2× under public/illustrations/frames/{fr,en}/", () => {
-    for (const locale of ["fr", "en"] as const) {
-      const base = join(
-        root,
-        "public/illustrations/frames",
-        locale,
-        "frame-ce-que-vous-obtenez"
-      );
-      expect(existsSync(`${base}.svg`), `${locale}.svg`).toBe(true);
-      expect(existsSync(`${base}.png`), `${locale}.png`).toBe(true);
-      expect(existsSync(`${base}@2x.png`), `${locale}@2x.png`).toBe(true);
-    }
+describe("LNAW-139 home BenefitBands HTML overview", () => {
+  it("does not ship the Drive static frame assets", () => {
+    expect(
+      existsSync(
+        join(
+          root,
+          "public/illustrations/frames/en/frame-ce-que-vous-obtenez.png"
+        )
+      )
+    ).toBe(false);
+    expect(
+      existsSync(
+        join(
+          root,
+          "public/illustrations/frames/fr/frame-ce-que-vous-obtenez.png"
+        )
+      )
+    ).toBe(false);
   });
 
-  it("wires locale PNG frame into BenefitBands without removing HTML tiles", () => {
+  it("extends BenefitBands with an HTML overview reusing homepage mocks", () => {
     const bands = read("src/components/landing/BenefitBands.tsx");
-    expect(bands).toMatch(/bandsFrameSrc|frame-ce-que-vous-obtenez\.png/);
-    expect(bands).toMatch(/illustrations\/frames/);
+    expect(bands).not.toMatch(/frame-ce-que-vous-obtenez/);
+    expect(bands).not.toMatch(/illustrations\/frames/);
+    expect(bands).not.toMatch(/from \"next\/image\"/);
+    expect(bands).toMatch(/overviewCaption/);
     expect(bands).toMatch(/BeforeAfterExcel/);
     expect(bands).toMatch(/RoleClassification/);
     expect(bands).toMatch(/FilledComparisonSheet/);
     expect(bands).toMatch(/ExportGate/);
-    expect(bands).toMatch(/width=\{1600\}/);
-    expect(bands).toMatch(/height=\{1000\}/);
-    expect(bands).toMatch(/rounded-none/);
+    // Overview + tiles: BeforeAfterExcel and RoleClassification appear twice each
+    expect(
+      bands.match(/<BeforeAfterExcel\s*\/>/g)?.length
+    ).toBeGreaterThanOrEqual(2);
+    expect(
+      bands.match(/<RoleClassification\s*\/>/g)?.length
+    ).toBeGreaterThanOrEqual(2);
   });
 
-  it("keeps home composition: Hero + HowItWorks + BenefitBands; no Features reuse required", () => {
+  it("keeps home composition and leaves Features Carbon mocks alone (LNAW-138)", () => {
     const home = read("src/app/[locale]/page.tsx");
     expect(home).toMatch(/<Hero\s*\/>/);
     expect(home).toMatch(/<HowItWorks\s*\/>/);
     expect(home).toMatch(/<BenefitBands\s*\/>/);
     const features = read("src/app/[locale]/features/page.tsx");
+    expect(features).toMatch(/featureScreenshotSrc/);
     expect(features).not.toMatch(/frame-ce-que-vous-obtenez/);
   });
 
-  it("keeps brand rules on frame SVGs and reuses home.bands.heading", () => {
-    for (const locale of ["fr", "en"] as const) {
-      const svg = read(
-        `public/illustrations/frames/${locale}/frame-ce-que-vous-obtenez.svg`
-      );
-      expect(svg).toMatch(/#14366F/);
-      expect(svg).not.toMatch(/\[REVIEW\]/);
-      expect(svg).not.toMatch(/1\s*247|8\s*432|98[,.]7\s*%/);
-    }
+  it("routes overview caption through messages with no hardcoded UI copy in bands", () => {
     const en = JSON.parse(read("messages/en.json")) as {
-      home: { bands: { heading: string } };
+      home: { bands: { overviewCaption: string; heading: string } };
     };
     const fr = JSON.parse(read("messages/fr.json")) as {
-      home: { bands: { heading: string } };
+      home: { bands: { overviewCaption: string; heading: string } };
     };
     expect(en.home.bands.heading).toMatch(/What you get/i);
     expect(fr.home.bands.heading).toMatch(/Ce que vous obtenez/i);
+    expect(en.home.bands.overviewCaption.length).toBeGreaterThan(20);
+    expect(fr.home.bands.overviewCaption.length).toBeGreaterThan(20);
+
+    const bands = read("src/components/landing/BenefitBands.tsx");
+    // No English/French sentences hardcoded in the component body
+    expect(bands).not.toMatch(/What you get/);
+    expect(bands).not.toMatch(/Ce que vous obtenez/);
+    expect(bands).not.toMatch(/Illustrative overview/);
+    expect(bands).not.toMatch(/Aperçu illustratif/);
   });
 });

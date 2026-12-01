@@ -162,7 +162,8 @@
         "stepLabel": "Téléchargez votre Excel",
         "downloadButton": "Télécharger Excel",
         "auditNote": "L'export est inscrit dans la piste d'audit."
-      }
+      },
+      "overviewCaption": "Aperçu illustratif : modèle vide à côté du même fichier rempli, avec les quatre PDF d’exemple qui l’alimentent."
     },
     "howItWorks": {
       "heading": "Trois étapes, les mêmes que dans l'application",

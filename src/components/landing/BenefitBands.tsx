@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -12,15 +11,12 @@ import { FilledComparisonSheet } from "@/components/landing/visuals/FilledCompar
 import { ExportGate } from "@/components/landing/visuals/ExportGate";
 import { appUrls } from "@/lib/app-urls";
 
-/** LNAW-139 — static Carbon frame first; product loop is LNAW-140. */
-function bandsFrameSrc(locale: string) {
-  const folder = locale === "fr" ? "fr" : "en";
-  return `/illustrations/frames/${folder}/frame-ce-que-vous-obtenez.png`;
-}
-
 /**
  * LNAW-97 — frozen v4 from lna-v4-fr.html:
  * tiles2 → split (c1-5 | c6-16 stage) → split.rev (c1-10 stage | c11-16).
+ *
+ * LNAW-139 — section overview is HTML (reuse homepage mocks), not the Drive
+ * static frame. Copy stays in messages/fr.json + en.json.
  */
 function FeatureTile({
   heading,
@@ -49,7 +45,6 @@ function FeatureTile({
 export function BenefitBands() {
   const t = useTranslations("home.bands");
   const tHero = useTranslations("home.hero");
-  const locale = useLocale();
 
   return (
     <Section className="pt-16 pb-16 md:pt-24 md:pb-24">
@@ -61,19 +56,19 @@ export function BenefitBands() {
           </h2>
         </AnimateIn>
 
-        {/* LNAW-139 — section frame (adds visual; keeps the four HTML tiles below) */}
+        {/* LNAW-139 — HTML overview (empty‖filled template + 4 PDFs), reuse mocks */}
         <AnimateIn>
-          <div className="mb-8 max-w-full min-w-0 overflow-hidden md:mb-12">
-            <Image
-              src={bandsFrameSrc(locale)}
-              alt={t("heading")}
-              width={1600}
-              height={1000}
-              sizes="(max-width: 1312px) 100vw, 1312px"
-              className="border-border h-auto w-full max-w-full rounded-none border shadow-none"
-              priority={false}
-            />
-          </div>
+          <figure className="mb-8 max-w-full min-w-0 md:mb-12">
+            <div className="border-gray-20 bg-gray-10 grid grid-cols-1 gap-0 overflow-hidden rounded-none border shadow-none min-[1056px]:grid-cols-2">
+              <div className="min-w-0 overflow-x-auto p-4 md:p-8">
+                <BeforeAfterExcel />
+              </div>
+              <div className="border-gray-20 min-w-0 overflow-x-auto border-t p-4 min-[1056px]:border-t-0 min-[1056px]:border-l md:p-8">
+                <RoleClassification />
+              </div>
+            </div>
+            <figcaption className="sr-only">{t("overviewCaption")}</figcaption>
+          </figure>
         </AnimateIn>
 
         <AnimateIn>
