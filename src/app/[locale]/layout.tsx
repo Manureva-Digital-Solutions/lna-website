@@ -38,12 +38,23 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    // LNAW-144 — PNG apple-touch + PWA icons from brand mark; keep svg/ico for browsers.
+    manifest: "/site.webmanifest",
     icons: {
       icon: [
         { url: "/favicon.svg", type: "image/svg+xml" },
         { url: "/favicon.ico", sizes: "any" },
+        { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+        { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
       ],
-      apple: "/favicon.svg",
+      apple: [
+        { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+        {
+          url: "/apple-touch-icon-180x180.png",
+          sizes: "180x180",
+          type: "image/png",
+        },
+      ],
     },
     openGraph: {
       title: t("ogTitle"),
