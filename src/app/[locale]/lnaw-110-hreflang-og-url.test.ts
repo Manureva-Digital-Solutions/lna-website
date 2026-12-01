@@ -54,6 +54,11 @@ describe("LNAW-110 hreflang + og:url", () => {
         expect(src, rel).not.toMatch(/generateMetadata/);
         continue;
       }
+      // LNAW-145 catch-all only calls notFound(); no SEO metadata of its own.
+      if (rel.includes("/[...rest]/")) {
+        expect(src, rel).toMatch(/notFound\(\)/);
+        continue;
+      }
       expect(src, rel).toMatch(/pageAlternates\(/);
       expect(src, rel).toMatch(/pageOpenGraph\(|pageShareMeta\(|pageUrl\(/);
     }
