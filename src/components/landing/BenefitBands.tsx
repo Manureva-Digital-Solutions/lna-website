@@ -14,9 +14,6 @@ import { appUrls } from "@/lib/app-urls";
 /**
  * LNAW-97 — frozen v4 from lna-v4-fr.html:
  * tiles2 → split (c1-5 | c6-16 stage) → split.rev (c1-10 stage | c11-16).
- *
- * LNAW-139 — section overview is HTML (reuse homepage mocks), not the Drive
- * static frame. Copy stays in messages/fr.json + en.json.
  */
 function FeatureTile({
   heading,
@@ -54,21 +51,6 @@ export function BenefitBands() {
           <h2 className="text-h2 text-foreground mb-8 md:mb-12">
             {t("heading")}
           </h2>
-        </AnimateIn>
-
-        {/* LNAW-139 — HTML overview (empty‖filled template + 4 PDFs), reuse mocks */}
-        <AnimateIn>
-          <figure className="mb-8 max-w-full min-w-0 md:mb-12">
-            <div className="border-gray-20 bg-gray-10 grid grid-cols-1 gap-0 overflow-hidden rounded-none border shadow-none min-[1056px]:grid-cols-2">
-              <div className="min-w-0 overflow-x-auto p-4 md:p-8">
-                <BeforeAfterExcel />
-              </div>
-              <div className="border-gray-20 min-w-0 overflow-x-auto border-t p-4 min-[1056px]:border-t-0 min-[1056px]:border-l md:p-8">
-                <RoleClassification />
-              </div>
-            </div>
-            <figcaption className="sr-only">{t("overviewCaption")}</figcaption>
-          </figure>
         </AnimateIn>
 
         <AnimateIn>

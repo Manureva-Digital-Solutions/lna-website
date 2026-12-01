@@ -6,10 +6,10 @@ const root = process.cwd();
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 
 /**
- * LNAW-139 — BenefitBands section visual via HTML mocks (Gilbert HTML path),
- * not the Drive static frame. Copy only via messages/fr.json + en.json.
+ * LNAW-139 — Gilbert HTML path: keep existing BenefitBands mocks (once each),
+ * no Drive static frame, no duplicated overview.
  */
-describe("LNAW-139 home BenefitBands HTML overview", () => {
+describe("LNAW-139 home BenefitBands HTML (no Drive frame)", () => {
   it("does not ship the Drive static frame assets", () => {
     expect(
       existsSync(
@@ -29,23 +29,16 @@ describe("LNAW-139 home BenefitBands HTML overview", () => {
     ).toBe(false);
   });
 
-  it("extends BenefitBands with an HTML overview reusing homepage mocks", () => {
+  it("keeps each homepage mock once — no duplicated overview", () => {
     const bands = read("src/components/landing/BenefitBands.tsx");
     expect(bands).not.toMatch(/frame-ce-que-vous-obtenez/);
     expect(bands).not.toMatch(/illustrations\/frames/);
     expect(bands).not.toMatch(/from \"next\/image\"/);
-    expect(bands).toMatch(/overviewCaption/);
-    expect(bands).toMatch(/BeforeAfterExcel/);
-    expect(bands).toMatch(/RoleClassification/);
-    expect(bands).toMatch(/FilledComparisonSheet/);
-    expect(bands).toMatch(/ExportGate/);
-    // Overview + tiles: BeforeAfterExcel and RoleClassification appear twice each
-    expect(
-      bands.match(/<BeforeAfterExcel\s*\/>/g)?.length
-    ).toBeGreaterThanOrEqual(2);
-    expect(
-      bands.match(/<RoleClassification\s*\/>/g)?.length
-    ).toBeGreaterThanOrEqual(2);
+    expect(bands).not.toMatch(/overviewCaption/);
+    expect(bands.match(/<BeforeAfterExcel\s*\/>/g)?.length).toBe(1);
+    expect(bands.match(/<RoleClassification\s*\/>/g)?.length).toBe(1);
+    expect(bands.match(/<FilledComparisonSheet\s*\/>/g)?.length).toBe(1);
+    expect(bands.match(/<ExportGate\s*\/>/g)?.length).toBe(1);
   });
 
   it("keeps home composition and leaves Features Carbon mocks alone (LNAW-138)", () => {
@@ -58,23 +51,16 @@ describe("LNAW-139 home BenefitBands HTML overview", () => {
     expect(features).not.toMatch(/frame-ce-que-vous-obtenez/);
   });
 
-  it("routes overview caption through messages with no hardcoded UI copy in bands", () => {
+  it("keeps bands heading in messages only", () => {
     const en = JSON.parse(read("messages/en.json")) as {
-      home: { bands: { overviewCaption: string; heading: string } };
+      home: { bands: { heading: string; overviewCaption?: string } };
     };
     const fr = JSON.parse(read("messages/fr.json")) as {
-      home: { bands: { overviewCaption: string; heading: string } };
+      home: { bands: { heading: string; overviewCaption?: string } };
     };
     expect(en.home.bands.heading).toMatch(/What you get/i);
     expect(fr.home.bands.heading).toMatch(/Ce que vous obtenez/i);
-    expect(en.home.bands.overviewCaption.length).toBeGreaterThan(20);
-    expect(fr.home.bands.overviewCaption.length).toBeGreaterThan(20);
-
-    const bands = read("src/components/landing/BenefitBands.tsx");
-    // No English/French sentences hardcoded in the component body
-    expect(bands).not.toMatch(/What you get/);
-    expect(bands).not.toMatch(/Ce que vous obtenez/);
-    expect(bands).not.toMatch(/Illustrative overview/);
-    expect(bands).not.toMatch(/Aperçu illustratif/);
+    expect(en.home.bands.overviewCaption).toBeUndefined();
+    expect(fr.home.bands.overviewCaption).toBeUndefined();
   });
 });
