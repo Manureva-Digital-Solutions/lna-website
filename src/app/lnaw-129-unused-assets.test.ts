@@ -41,6 +41,12 @@ describe("LNAW-129 unused public assets removed", () => {
       "brand/logo-white.svg",
       "brand/logo-email.png",
       "favicon.svg",
+      // LNAW-144 apple-touch / PWA PNGs
+      "apple-touch-icon.png",
+      "apple-touch-icon-180x180.png",
+      "icon-192.png",
+      "icon-512.png",
+      "site.webmanifest",
     ]) {
       expect(existsSync(pub(rel)), `must keep: ${rel}`).toBe(true);
     }
