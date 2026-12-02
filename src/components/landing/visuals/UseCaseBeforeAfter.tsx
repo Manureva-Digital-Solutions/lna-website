@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useReducedMotion } from "framer-motion";
-import { cn } from "@/lib/utils";
 import { ExcelGrid } from "@/components/landing/visuals/ExcelGrid";
 import {
   DEMO_USE_CASE_ADP,
@@ -145,11 +144,12 @@ function DocExcerpt({
 }) {
   return (
     <div className="border-border bg-background flex h-full min-h-0 min-w-0 flex-col border p-2">
-      <div className="flex min-h-[28px] items-start justify-between gap-1.5">
-        <p className="text-foreground min-w-0 flex-1 text-[10px] leading-tight font-semibold">
+      {/* Stack title + badge — side-by-side overlaps on ~390px half-cards */}
+      <div className="flex min-w-0 flex-col gap-1">
+        <p className="text-foreground min-w-0 text-[10px] leading-tight font-semibold text-pretty">
           {title}
         </p>
-        <span className="bg-foreground text-background shrink-0 px-1.5 py-0.5 text-[8px] leading-none font-semibold whitespace-nowrap">
+        <span className="bg-foreground text-background w-fit max-w-full px-1.5 py-0.5 text-[8px] leading-snug font-semibold break-words">
           {badge}
         </span>
       </div>

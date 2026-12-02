@@ -20,4 +20,21 @@ describe("ExcelGrid", () => {
     );
     expect(screen.getByText("comparison-adp.xlsx")).toBeInTheDocument();
   });
+
+  it("gives compact tables a wider label column and even issuer columns", () => {
+    const { container } = render(
+      <ExcelGrid
+        columns={["Guarantee", "Lumina", "Atelier", "Rive Prévoyance"]}
+        rows={[{ label: "Rate", values: ["0.34%", "0.29%", "0.41%"] }]}
+        caption="comparison-adp.xlsx"
+        compact="narrow"
+      />
+    );
+    const cols = [...container.querySelectorAll("colgroup col")];
+    expect(cols).toHaveLength(4);
+    expect((cols[0] as HTMLElement).style.width).toBe("30%");
+    expect((cols[1] as HTMLElement).style.width).toBe(`${70 / 3}%`);
+    expect((cols[2] as HTMLElement).style.width).toBe(`${70 / 3}%`);
+    expect((cols[3] as HTMLElement).style.width).toBe(`${70 / 3}%`);
+  });
 });

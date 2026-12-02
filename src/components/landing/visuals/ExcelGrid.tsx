@@ -27,9 +27,25 @@ export interface ExcelGridProps {
   compact?: boolean | "narrow";
 }
 
+/** Label column share so row titles stay readable; issuers split the rest evenly. */
+function compactColumnWidths(columnCount: number): number[] {
+  if (columnCount <= 1) return [100];
+  const labelPct =
+    columnCount === 2
+      ? 42
+      : columnCount === 3
+        ? 34
+        : columnCount === 4
+          ? 30
+          : 28;
+  const rest = (100 - labelPct) / (columnCount - 1);
+  return [labelPct, ...Array.from({ length: columnCount - 1 }, () => rest)];
+}
+
 /**
  * Mini sheet (lna-v4-fr.html `.file` / `.ms`):
  * gray-30 border · Excel green filename · header navy · 30px rows.
+ * LNAW-115 / home @390 — compact cells wrap at words, values stay on one line.
  */
 export function ExcelGrid({
   columns,
@@ -47,6 +63,38 @@ export function ExcelGrid({
   const compactAlways = compact === true;
   const compactNarrow = compact === "narrow";
   const usesCompact = compactAlways || compactNarrow;
+  const widths = usesCompact ? compactColumnWidths(columns.length) : null;
+
+  const headerCell = (i: number) =>
+    cn(
+      "border-gray-30 border align-middle font-semibold text-white",
+      compactAlways
+        ? "h-auto max-w-0 px-1 py-1.5 text-[10px] leading-tight break-normal hyphens-none whitespace-normal sm:px-2 sm:text-[12.5px]"
+        : compactNarrow
+          ? "h-[30px] px-2 whitespace-nowrap max-sm:h-auto max-sm:max-w-0 max-sm:px-1 max-sm:py-1.5 max-sm:text-[10px] max-sm:leading-tight max-sm:break-normal max-sm:hyphens-none max-sm:whitespace-normal"
+          : "h-[30px] px-2 whitespace-nowrap",
+      i > 0 && "text-right"
+    );
+
+  const labelCell = cn(
+    "border-gray-30 text-foreground border align-middle text-left font-semibold",
+    compactAlways
+      ? "h-auto max-w-0 px-1 py-1.5 text-[10px] leading-tight break-normal hyphens-none whitespace-normal sm:px-2 sm:text-[12.5px]"
+      : compactNarrow
+        ? "h-[30px] px-2 whitespace-nowrap max-sm:h-auto max-sm:max-w-0 max-sm:px-1 max-sm:py-1.5 max-sm:text-[10px] max-sm:leading-tight max-sm:break-normal max-sm:hyphens-none max-sm:whitespace-normal"
+        : "h-[30px] px-2 whitespace-nowrap",
+    rowLabelClassName
+  );
+
+  const valueCell = cn(
+    "border-gray-30 border align-middle text-right",
+    compactAlways
+      ? // Keep amounts on one line; shrink type instead of mid-digit wraps.
+        "h-auto max-w-0 px-1 py-1.5 text-[10px] leading-none whitespace-nowrap sm:px-2 sm:text-[12.5px]"
+      : compactNarrow
+        ? "h-[30px] px-2 whitespace-nowrap max-sm:h-auto max-sm:max-w-0 max-sm:px-1 max-sm:py-1.5 max-sm:text-[10px] max-sm:leading-none"
+        : "h-[30px] px-2 whitespace-nowrap"
+  );
 
   return (
     <div
@@ -81,31 +129,17 @@ export function ExcelGrid({
             compactNarrow && "max-sm:table-fixed"
           )}
         >
-          {usesCompact ? (
+          {widths ? (
             <colgroup>
-              <col style={{ width: "38%" }} />
-              {columns.slice(1).map((col) => (
-                <col key={col} />
+              {columns.map((col, i) => (
+                <col key={col} style={{ width: `${widths[i]}%` }} />
               ))}
             </colgroup>
           ) : null}
           <thead>
             <tr className={cn("bg-sheet-header", headerClassName)}>
               {columns.map((col, i) => (
-                <th
-                  key={col}
-                  scope="col"
-                  title={col}
-                  className={cn(
-                    "border-gray-30 border px-2 font-semibold text-white",
-                    compactAlways
-                      ? "h-auto max-w-0 py-1 break-words whitespace-normal"
-                      : compactNarrow
-                        ? "h-[30px] whitespace-nowrap max-sm:h-auto max-sm:max-w-0 max-sm:py-1 max-sm:break-words max-sm:whitespace-normal"
-                        : "h-[30px] whitespace-nowrap",
-                    i > 0 && "text-right"
-                  )}
-                >
+                <th key={col} scope="col" title={col} className={headerCell(i)}>
                   {col}
                 </th>
               ))}
@@ -114,19 +148,7 @@ export function ExcelGrid({
           <tbody>
             {rows.map((row, rowIdx) => (
               <tr key={row.label}>
-                <th
-                  scope="row"
-                  title={row.label}
-                  className={cn(
-                    "border-gray-30 text-foreground border px-2 text-left font-semibold",
-                    compactAlways
-                      ? "h-auto max-w-0 py-1 break-words whitespace-normal"
-                      : compactNarrow
-                        ? "h-[30px] whitespace-nowrap max-sm:h-auto max-sm:max-w-0 max-sm:py-1 max-sm:break-words max-sm:whitespace-normal"
-                        : "h-[30px] whitespace-nowrap",
-                    rowLabelClassName
-                  )}
-                >
+                <th scope="row" title={row.label} className={labelCell}>
                   {row.label}
                 </th>
                 {row.values.map((value, i) => {
@@ -138,14 +160,7 @@ export function ExcelGrid({
                     <td
                       key={row.label + "-" + i}
                       title={value}
-                      className={cn(
-                        "border-gray-30 border px-2 text-right",
-                        compactAlways
-                          ? "h-auto max-w-0 py-1 break-words whitespace-normal"
-                          : compactNarrow
-                            ? "h-[30px] whitespace-nowrap max-sm:h-auto max-sm:max-w-0 max-sm:py-1 max-sm:break-words max-sm:whitespace-normal"
-                            : "h-[30px] whitespace-nowrap"
-                      )}
+                      className={valueCell}
                     >
                       <span
                         className={cn(

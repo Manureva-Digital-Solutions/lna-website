@@ -48,7 +48,7 @@ export default async function AboutPage({
   return (
     <>
       {/* Hero */}
-      <Section className="overflow-hidden pt-24 pb-8 md:pt-32 md:pb-12">
+      <Section className="overflow-hidden pt-8 pb-6 md:pt-32 md:pb-12">
         <Container className="text-center">
           <AnimateIn>
             <h1 className="text-hero text-foreground text-balance">
@@ -64,8 +64,8 @@ export default async function AboutPage({
       </Section>
 
       {/* The Problem — LNAW-131: full-width section (copy + three-steps) */}
-      <Section>
-        <Container className="flex w-full flex-col gap-12">
+      <Section className="py-10 md:py-24">
+        <Container className="flex w-full flex-col gap-8 md:gap-12">
           <AnimateIn className="w-full">
             <div className="w-full">
               <span className="text-primary text-xs font-semibold tracking-widest uppercase">
@@ -94,7 +94,7 @@ export default async function AboutPage({
       </Section>
 
       {/* Mission & Vision */}
-      <Section className="bg-gray-10 border-border border-t">
+      <Section className="bg-gray-10 border-border border-t py-10 md:py-24">
         <Container>
           <AnimateIn>
             <span className="text-primary text-xs font-semibold tracking-widest uppercase">
@@ -127,7 +127,7 @@ export default async function AboutPage({
       </Section>
 
       {/* Values */}
-      <Section>
+      <Section className="py-10 md:py-24">
         <Container>
           <AnimateIn>
             <span className="text-primary text-xs font-semibold tracking-widest uppercase">
@@ -137,7 +137,7 @@ export default async function AboutPage({
               {t("values.heading")}
             </h2>
           </AnimateIn>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 md:mt-12 lg:grid-cols-3">
             {valueKeys.map((key, i) => (
               <AnimateIn key={key} delay={0.1 * i}>
                 <div className="bg-card border-border rounded-none border p-6 shadow-none">
@@ -158,7 +158,7 @@ export default async function AboutPage({
       </Section>
 
       {/* Team */}
-      <Section className="bg-gray-10 border-border border-t">
+      <Section className="bg-gray-10 border-border border-t py-10 md:py-24">
         <Container>
           <AnimateIn>
             <span className="text-primary text-xs font-semibold tracking-widest uppercase">
@@ -169,7 +169,7 @@ export default async function AboutPage({
             </h2>
             <p className="text-body mt-3 max-w-2xl">{t("team.description")}</p>
           </AnimateIn>
-          <div className="mt-12 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid items-stretch gap-6 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
             {teamKeys.map((key, i) => (
               <AnimateIn key={key} delay={0.1 * i} className="h-full">
                 <div className="bg-card border-border flex h-full min-h-[14rem] flex-col rounded-none border p-6 shadow-none">
@@ -187,7 +187,7 @@ export default async function AboutPage({
       </Section>
 
       {/* The Company — Lemon Tree SAS */}
-      <Section>
+      <Section className="py-10 md:py-24">
         <Container className="max-w-3xl">
           <AnimateIn>
             <span className="text-primary text-xs font-semibold tracking-widest uppercase">
@@ -218,13 +218,13 @@ export default async function AboutPage({
       </Section>
 
       {/* Final CTA */}
-      <Section className="bg-gray-10 border-border border-t">
+      <Section className="bg-gray-10 border-border border-t py-10 md:py-24">
         <Container className="text-center">
           <AnimateIn>
             <h2 className="text-h2 text-foreground">{t("cta.heading")}</h2>
           </AnimateIn>
           <AnimateIn delay={0.1}>
-            <p className="text-body mx-auto mt-4 max-w-xl text-pretty">
+            <p className="text-body mx-auto mt-3 max-w-xl text-pretty md:mt-4">
               {t("cta.description")}
             </p>
           </AnimateIn>

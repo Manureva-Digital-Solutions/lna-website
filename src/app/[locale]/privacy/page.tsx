@@ -45,7 +45,7 @@ export default async function PrivacyPage({
 
   return (
     <>
-      <Section className="overflow-hidden pt-16 pb-8 md:pt-20 md:pb-10">
+      <Section className="overflow-hidden pt-8 pb-6 md:pt-20 md:pb-10">
         <Container className={legalPageWidth}>
           <AnimateIn>
             <div className="mx-auto max-w-3xl text-center">
@@ -58,7 +58,7 @@ export default async function PrivacyPage({
         </Container>
       </Section>
 
-      <Section className="border-gray-20 border-t pt-10 md:pt-14">
+      <Section className="border-gray-20 border-t pt-8 pb-12 md:pt-14 md:pb-24">
         <Container className={legalPageWidth}>
           <div className="grid gap-10 lg:grid-cols-[220px_1fr] lg:gap-16">
             {/* Table of Contents */}

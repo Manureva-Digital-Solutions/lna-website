@@ -57,10 +57,10 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
-      <Section className="overflow-hidden pt-10 pb-12 md:pt-12">
+      <Section className="overflow-hidden pt-6 pb-10 md:pt-12 md:pb-12">
         <Container>
           <AnimateIn>
-            {/* Back link — right-aligned, default container inset (no 70px pad) */}
+            {/* Back link + article share Container gutters (no extra side inset) */}
             <div className="mb-6 flex justify-end">
               <Link
                 href="/blog"
@@ -71,52 +71,48 @@ export default async function BlogPostPage({ params }: Props) {
               </Link>
             </div>
 
-            {/* Title + body: 70px side padding (tighter on small screens) */}
-            <div className="px-6 md:px-[70px]">
-              <span className="text-primary mt-0 block text-xs font-semibold tracking-wide uppercase">
-                {post.category}
+            <span className="text-primary mt-0 block text-xs font-semibold tracking-wide uppercase">
+              {post.category}
+            </span>
+            <h1 className="text-hero text-foreground mt-3 text-balance">
+              {post.title}
+            </h1>
+            <div className="text-muted-foreground mt-3 mb-5 flex flex-wrap items-center gap-4 text-sm">
+              <span>{post.author}</span>
+              <span className="inline-flex items-center gap-1">
+                <Calendar className="size-3.5" />
+                {new Date(post.date).toLocaleDateString(
+                  locale === "fr" ? "fr-FR" : "en-US",
+                  {
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric",
+                  }
+                )}
               </span>
-              <h1 className="text-hero text-foreground mt-3 text-balance">
-                {post.title}
-              </h1>
-              <div className="text-muted-foreground mt-3 mb-5 flex flex-wrap items-center gap-4 text-sm">
-                <span>{post.author}</span>
-                <span className="inline-flex items-center gap-1">
-                  <Calendar className="size-3.5" />
-                  {new Date(post.date).toLocaleDateString(
-                    locale === "fr" ? "fr-FR" : "en-US",
-                    {
-                      month: "long",
-                      day: "numeric",
-                      year: "numeric",
-                    }
-                  )}
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <Clock className="size-3.5" />
-                  {post.readingTime}
-                </span>
-              </div>
-              {post.articleImage && (
-                <div className="bg-muted relative mb-8 aspect-[16/9] w-full overflow-hidden">
-                  <Image
-                    src={post.articleImage}
-                    alt={post.title}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 960px"
-                    priority
-                  />
-                </div>
-              )}
-              <BlogArticle content={post.content} />
+              <span className="inline-flex items-center gap-1">
+                <Clock className="size-3.5" />
+                {post.readingTime}
+              </span>
             </div>
+            {post.articleImage && (
+              <div className="bg-muted relative mb-8 aspect-[16/9] w-full overflow-hidden">
+                <Image
+                  src={post.articleImage}
+                  alt={post.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 960px"
+                  priority
+                />
+              </div>
+            )}
+            <BlogArticle content={post.content} />
           </AnimateIn>
         </Container>
       </Section>
 
-      {/* Bottom back link — same as top, no 70px pad */}
-      <Section className="border-border border-t py-8 md:pt-10 md:pb-12">
+      <Section className="border-border border-t py-6 md:pt-10 md:pb-12">
         <Container>
           <Link
             href="/blog"

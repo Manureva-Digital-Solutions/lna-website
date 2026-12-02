@@ -9,18 +9,23 @@ import {
   THREE_STEPS_LOOP_MS,
 } from "@/components/landing/visuals/ThreeStepsVisuals";
 import { DEMO_SOURCE_DOCS } from "@/components/landing/visuals/demo-sheet-data";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const reducedMotionState = { current: true as boolean | null };
 
 vi.mock("framer-motion", async () => {
   const actual =
     await vi.importActual<typeof import("framer-motion")>("framer-motion");
   return {
     ...actual,
-    useReducedMotion: () => true,
+    useReducedMotion: () => reducedMotionState.current,
   };
 });
 
 describe("ThreeStepsVisuals (LNAW-123)", () => {
   beforeEach(() => {
+    reducedMotionState.current = true;
     Object.defineProperty(window, "matchMedia", {
       writable: true,
       value: (query: string) => ({
@@ -137,5 +142,60 @@ describe("ThreeStepsVisuals (LNAW-123)", () => {
       within(root as HTMLElement).getByText(/Download Excel/i)
     ).toBeInTheDocument();
     expect(within(root as HTMLElement).queryByText(/CSV|JSON|API/i)).toBeNull();
+  });
+
+  it("animates from the start at 390px when reduced-motion is off (LNAW-150)", () => {
+    reducedMotionState.current = false;
+    Object.defineProperty(window, "matchMedia", {
+      writable: true,
+      value: (query: string) => ({
+        matches: query.includes("max-width: 390px"),
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      }),
+    });
+    // jsdom may lack IntersectionObserver — treat as in-view.
+    class FakeIO {
+      constructor(cb: IntersectionObserverCallback) {
+        queueMicrotask(() =>
+          cb(
+            [{ isIntersecting: true } as IntersectionObserverEntry],
+            this as unknown as IntersectionObserver
+          )
+        );
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return [];
+      }
+      root = null;
+      rootMargin = "";
+      thresholds = [];
+    }
+    vi.stubGlobal("IntersectionObserver", FakeIO);
+
+    const { container } = renderWithIntl(<ThreeStepsVisuals />);
+    const root = container.querySelector("[data-three-steps-visuals]");
+    expect(root?.getAttribute("data-static-complete")).toBe("false");
+    // Opening frame — not the pre-filled download end-state.
+    expect(root?.getAttribute("data-active-step")).toBe("template");
+
+    const src = readFileSync(
+      join(
+        process.cwd(),
+        "src/components/landing/visuals/ThreeStepsVisuals.tsx"
+      ),
+      "utf8"
+    );
+    expect(src).not.toMatch(/max-width:\s*390px/);
+    expect(src).not.toMatch(/useIsNarrow390/);
+    expect(src).toMatch(/IntersectionObserver/);
   });
 });

@@ -38,7 +38,7 @@ export default async function BlogPage({
   return (
     <>
       {/* Hero */}
-      <Section className="overflow-hidden pt-24 pb-8 md:pt-32 md:pb-12">
+      <Section className="overflow-hidden pt-8 pb-6 md:pt-32 md:pb-12">
         <Container className="text-center">
           <AnimateIn>
             <h1 className="text-hero text-foreground text-balance">
@@ -54,7 +54,7 @@ export default async function BlogPage({
       </Section>
 
       {/* Post Grid */}
-      <Section className="pt-8 md:pt-12">
+      <Section className="pt-6 pb-10 md:pt-12 md:pb-24">
         <Container>
           {posts.length === 0 ? (
             <p className="text-muted-foreground text-center">
@@ -115,7 +115,7 @@ export default async function BlogPage({
       </Section>
 
       {/* RSS Link */}
-      <Section className="py-8 md:py-12">
+      <Section className="py-6 md:py-12">
         <Container className="text-center">
           <a
             href="/feed.xml"

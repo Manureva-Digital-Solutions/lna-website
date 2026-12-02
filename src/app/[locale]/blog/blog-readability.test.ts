@@ -12,11 +12,11 @@ describe("LNAW-991 blog readability contracts", () => {
     expect(page).toMatch(/BlogArticle/);
     expect(page).not.toMatch(/MDXRemote/);
     expect(page).not.toMatch(/max-w-3xl/);
-    expect(page).toMatch(/pt-10/);
+    expect(page).toMatch(/pt-6/);
     expect(page).toMatch(/md:pt-12/);
     expect(page).toMatch(/mb-5/);
-    expect(page).toMatch(/md:px-\[70px\]/);
-    // Back links sit on default Container (no 70px wrapper)
+    // Article uses Container gutters only (no nested side inset)
+    expect(page).not.toMatch(/px-\[70px\]/);
     expect(page).toMatch(/backToBlog/);
   });
 
