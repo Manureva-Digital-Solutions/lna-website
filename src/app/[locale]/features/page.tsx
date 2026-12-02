@@ -88,8 +88,8 @@ export default async function FeaturesPage({
 
   return (
     <>
-      {/* Hero */}
-      <Section className="overflow-hidden pt-24 pb-16 md:pt-32 md:pb-24">
+      {/* Hero — tighter on mobile only; desktop rhythm unchanged */}
+      <Section className="overflow-hidden pt-8 pb-8 md:pt-32 md:pb-24">
         <Container className="text-center">
           <AnimateIn>
             <h1 className="text-hero text-foreground mx-auto max-w-4xl text-balance">
@@ -102,7 +102,7 @@ export default async function FeaturesPage({
             </p>
           </AnimateIn>
           <AnimateIn delay={0.2}>
-            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center">
+            <div className="mt-6 flex flex-col items-stretch justify-center gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center">
               <LinkButton
                 size="lg"
                 className="w-full px-6 min-[480px]:w-auto"
@@ -124,21 +124,21 @@ export default async function FeaturesPage({
           {/* Anchor Nav */}
           <AnimateIn delay={0.3}>
             <nav
-              className="mt-12 flex flex-wrap justify-center gap-2"
+              className="mt-8 flex flex-wrap justify-center gap-2"
               aria-label={t("navLabel")}
             >
               {featureKeys.map((key) => (
                 <a
                   key={featureIds[key]}
                   href={`#${featureIds[key]}`}
-                  className="border-border text-muted-foreground hover:text-primary hover:bg-gray-10 rounded-none border px-4 py-1.5 text-sm transition-colors"
+                  className="border-border text-muted-foreground hover:text-primary hover:bg-gray-10 rounded-none border px-3 py-1.5 text-sm transition-colors min-[480px]:px-4"
                 >
                   {t(`${key}.label`)}
                 </a>
               ))}
               <a
                 href="#user-management"
-                className="border-border text-muted-foreground hover:text-primary hover:bg-gray-10 rounded-none border px-4 py-1.5 text-sm transition-colors"
+                className="border-border text-muted-foreground hover:text-primary hover:bg-gray-10 rounded-none border px-3 py-1.5 text-sm transition-colors min-[480px]:px-4"
               >
                 {t("userManagement.label")}
               </a>
@@ -158,23 +158,25 @@ export default async function FeaturesPage({
           <Section
             key={key}
             id={featureIds[key]}
-            className={i % 2 === 1 ? "bg-gray-10" : ""}
+            className={`py-10 md:py-24 ${i % 2 === 1 ? "bg-gray-10" : ""}`}
           >
             <Container>
               <div
-                className={`grid items-center gap-12 lg:grid-cols-2 ${i % 2 === 1 ? "lg:direction-rtl" : ""}`}
+                className={`grid items-center gap-8 lg:grid-cols-2 lg:gap-12 ${i % 2 === 1 ? "lg:direction-rtl" : ""}`}
               >
                 <AnimateIn
                   className={`min-w-0 ${i % 2 === 1 ? "lg:order-2" : ""}`}
                 >
-                  <p className="text-primary mb-4 font-mono text-sm font-semibold tracking-widest">
+                  <p className="text-primary mb-3 font-mono text-sm font-semibold tracking-widest md:mb-4">
                     {featureIndexLabel(i)}
                   </p>
                   <h2 className="text-h2 text-foreground">
                     {t(`${key}.headline`)}
                   </h2>
-                  <p className="text-body mt-4">{t(`${key}.description`)}</p>
-                  <ul className="mt-6 space-y-3">
+                  <p className="text-body mt-3 md:mt-4">
+                    {t(`${key}.description`)}
+                  </p>
+                  <ul className="mt-5 space-y-2.5 md:mt-6 md:space-y-3">
                     {bullets.map((bullet) => (
                       <li
                         key={bullet}
@@ -209,20 +211,20 @@ export default async function FeaturesPage({
       })}
 
       {/* User Management — distinct access mock (not library/dashboard) */}
-      <Section id="user-management">
+      <Section id="user-management" className="py-10 md:py-24">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
             <AnimateIn className="min-w-0">
-              <p className="text-primary mb-4 font-mono text-sm font-semibold tracking-widest">
+              <p className="text-primary mb-3 font-mono text-sm font-semibold tracking-widest md:mb-4">
                 {featureIndexLabel(featureKeys.length)}
               </p>
               <h2 className="text-h2 text-foreground">
                 {t("userManagement.headline")}
               </h2>
-              <p className="text-body mt-4">
+              <p className="text-body mt-3 md:mt-4">
                 {t("userManagement.description")}
               </p>
-              <ul className="mt-6 space-y-3">
+              <ul className="mt-5 space-y-2.5 md:mt-6 md:space-y-3">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <li key={n} className="flex items-start gap-3 text-sm">
                     <Check className="text-primary mt-0.5 size-4 shrink-0" />
@@ -246,10 +248,10 @@ export default async function FeaturesPage({
       </Section>
 
       {/* Comparison Table */}
-      <Section className="bg-gray-10 border-border border-t">
+      <Section className="bg-gray-10 border-border border-t py-10 md:py-24">
         <Container>
           <AnimateIn>
-            <div className="mb-12 text-center">
+            <div className="mb-8 text-center md:mb-12">
               <p className="text-primary mb-2 text-sm font-semibold tracking-wider uppercase">
                 {t("comparison.subheading")}
               </p>
@@ -297,26 +299,35 @@ export default async function FeaturesPage({
                 </tbody>
               </table>
             </div>
-            <p className="text-muted-foreground mt-6 text-center text-sm">
+            <p className="text-muted-foreground mt-5 text-center text-sm text-pretty">
               {t("comparison.footer")}
             </p>
           </AnimateIn>
         </Container>
       </Section>
 
-      {/* Final CTA */}
-      <Section className="bg-gray-10 border-border border-t">
+      {/* Final CTA — mobile pad tighter; desktop keeps full section rhythm */}
+      <Section className="bg-gray-10 border-border border-t py-10 md:py-24">
         <Container className="text-center">
           <AnimateIn>
             <h2 className="text-h2 text-foreground">{t("cta.heading")}</h2>
-            <p className="text-body mx-auto mt-4 max-w-2xl text-pretty">
+            <p className="text-body mx-auto mt-3 max-w-2xl text-pretty md:mt-4">
               {t("cta.description")}
             </p>
-            <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-              <LinkButton size="lg" href="/contact">
+            <div className="mt-6 flex w-full flex-col items-stretch justify-center gap-3 min-[480px]:flex-row min-[480px]:items-center md:mt-8">
+              <LinkButton
+                size="lg"
+                className="w-full min-[480px]:w-auto"
+                href="/contact"
+              >
                 {t("cta.button")}
               </LinkButton>
-              <LinkButton variant="outline" size="lg" href="/pricing">
+              <LinkButton
+                variant="outline"
+                size="lg"
+                className="w-full min-[480px]:w-auto"
+                href="/pricing"
+              >
                 {t("hero.ctaPricing")} <ArrowRight className="size-4" />
               </LinkButton>
             </div>

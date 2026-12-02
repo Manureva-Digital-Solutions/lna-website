@@ -400,7 +400,7 @@ export function PricingContent() {
       </Section>
 
       {/* ── Tier Cards ── */}
-      <Section className="pt-8 md:pt-12">
+      <Section className="pt-6 pb-10 md:pt-12 md:pb-24">
         <Container>
           <div className="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {tiers.map((tier, i) => {
@@ -485,7 +485,7 @@ export function PricingContent() {
       </Section>
 
       {/* ── Trust Signals ── */}
-      <Section className="py-8 md:py-12">
+      <Section className="py-6 md:py-12">
         <Container>
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm">
             {trustSignals.map(({ icon: Icon, text }) => (
@@ -502,7 +502,7 @@ export function PricingContent() {
       </Section>
 
       {/* ── Comparison Table ── */}
-      <Section>
+      <Section className="py-10 md:py-24">
         <Container>
           <AnimateIn>
             <h2 className="text-h2 text-foreground mb-8 text-center">
@@ -572,7 +572,7 @@ export function PricingContent() {
       </Section>
 
       {/* ── FAQ Accordion ── */}
-      <Section>
+      <Section className="py-10 md:py-24">
         <Container className="max-w-3xl">
           <AnimateIn>
             <h2 className="text-h2 text-foreground mb-8 text-center">
@@ -619,20 +619,21 @@ export function PricingContent() {
       </Section>
 
       {/* ── Final CTA ── */}
-      <Section className="bg-gray-10 border-border border-t">
+      <Section className="bg-gray-10 border-border border-t py-10 md:py-24">
         <Container className="text-center">
           <AnimateIn>
             <h2 className="text-h2 text-foreground">{t("cta.heading")}</h2>
           </AnimateIn>
           <AnimateIn delay={0.1}>
-            <p className="text-body mx-auto mt-4 max-w-xl text-pretty">
+            <p className="text-body mx-auto mt-3 max-w-xl text-pretty md:mt-4">
               {t("cta.description")}
             </p>
           </AnimateIn>
           <AnimateIn delay={0.2}>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-6 flex w-full flex-col items-stretch justify-center gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center md:mt-8">
               <LinkButton
                 size="lg"
+                className="w-full min-[480px]:w-auto"
                 href="/contact"
                 onClick={() =>
                   trackEvent(ANALYTICS_EVENTS.pricingCta, {
@@ -646,6 +647,7 @@ export function PricingContent() {
               <LinkButton
                 variant="outline"
                 size="lg"
+                className="w-full min-[480px]:w-auto"
                 href={registerUrl({ billing })}
                 onClick={() =>
                   trackEvent(ANALYTICS_EVENTS.pricingCta, {

@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useReducedMotion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useHasMounted } from "@/lib/use-has-mounted";
 import { ExcelGrid } from "@/components/landing/visuals/ExcelGrid";
 import {
   DEMO_FILLED,
@@ -27,30 +28,6 @@ const STEP_RULE_MUTED = "border-[#e5e7eb]";
 /** Deep navy for how-it-works table headers + download CTA (matches step-02 pills). */
 const DEEP_NAVY_BG = "bg-[#19376d]";
 const DEEP_NAVY_BORDER = "border-[#19376d]";
-
-function subscribeNarrow(cb: () => void) {
-  if (typeof window.matchMedia !== "function") return () => {};
-  const mq = window.matchMedia("(max-width: 390px)");
-  mq.addEventListener("change", cb);
-  return () => mq.removeEventListener("change", cb);
-}
-
-function getNarrowSnapshot() {
-  if (typeof window.matchMedia !== "function") return false;
-  return window.matchMedia("(max-width: 390px)").matches;
-}
-
-function getNarrowServerSnapshot() {
-  return false;
-}
-
-function useIsNarrow390() {
-  return useSyncExternalStore(
-    subscribeNarrow,
-    getNarrowSnapshot,
-    getNarrowServerSnapshot
-  );
-}
 
 function ExcelFileGlyph({ className }: { className?: string }) {
   return (
@@ -81,7 +58,7 @@ function PdfGlyph({ className }: { className?: string }) {
 }
 
 type ThreeStepsVisualsProps = {
-  /** Force the completed end-state (About page). Still used when reduced-motion / narrow. */
+  /** Force the completed end-state (About page). Still used when reduced-motion. */
   staticComplete?: boolean;
   /** Override the default howItWorks visual aria-label (e.g. About imageAlt). */
   ariaLabel?: string;
@@ -90,6 +67,7 @@ type ThreeStepsVisualsProps = {
 /**
  * LNAW-123 — animated product visuals for the three-steps section.
  * LNAW-131 — optional static completed state for About (Excel-only product story).
+ * LNAW-150 — play the loop on mobile (incl. 390px) when reduced-motion is off.
  * Reuses demo-sheet-data; no review/confidence cues.
  */
 export function ThreeStepsVisuals({
@@ -102,28 +80,47 @@ export function ThreeStepsVisuals({
   const g = useTranslations("grid");
   const locale = useLocale();
   const reduceMotion = useReducedMotion();
-  const isNarrow = useIsNarrow390();
-  const staticComplete = staticCompleteProp || !!reduceMotion || isNarrow;
+  const mounted = useHasMounted();
+  // Honour reduced-motion only after mount (SSR/hydration-safe, same as hero).
+  const motionReduced = mounted && reduceMotion === true;
+  // LNAW-150 — do not freeze the loop at ≤390px; only About prop / reduced-motion.
+  const staticComplete = staticCompleteProp || motionReduced;
 
   const filename = tHero("excel.filename");
-  /** null = not ticking yet; derived elapsed stays at final frame when static. */
+  /** null = not ticking yet; start at 0 so mobile does not paint the final frame. */
   const [tickMs, setTickMs] = useState<number | null>(null);
+  const [inView, setInView] = useState(true);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (staticComplete) return;
-    const started = performance.now();
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.25 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    // staticComplete is derived above; elapsed ignores tickMs when true.
+    if (staticComplete || !inView) return;
+
+    // LNAW-150 — only run while visible so mobile users scrolling to #steps
+    // see the progression from the start, not a loop that already finished.
     let frame = 0;
+    let started = 0;
     const tick = (now: number) => {
+      if (!started) started = now;
       setTickMs((now - started) % THREE_STEPS_LOOP_MS);
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [staticComplete]);
+  }, [staticComplete, inView]);
 
-  const elapsed = staticComplete
-    ? THREE_STEPS_LOOP_MS
-    : (tickMs ?? THREE_STEPS_LOOP_MS);
+  const elapsed = staticComplete ? THREE_STEPS_LOOP_MS : (tickMs ?? 0);
 
   const pct = (v: number, digits = 2) =>
     new Intl.NumberFormat(locale, {
@@ -205,8 +202,10 @@ export function ThreeStepsVisuals({
 
   return (
     <div
+      ref={rootRef}
       data-three-steps-visuals
       data-static-complete={staticComplete ? "true" : "false"}
+      data-active-step={activeStep}
       role="img"
       aria-label={ariaLabel ?? t("visual.description")}
       className={cn(

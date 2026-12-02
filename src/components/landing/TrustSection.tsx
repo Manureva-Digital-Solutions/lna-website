@@ -26,7 +26,7 @@ export function TrustSection() {
   return (
     <Section
       data-trust-band
-      className="bg-gray-10 mt-24 pt-16! pb-16! md:mt-24 md:pt-16! md:pb-16!"
+      className="bg-gray-10 mt-10 pt-10! pb-10! md:mt-24 md:pt-16! md:pb-16!"
     >
       <Container>
         <AnimateIn>

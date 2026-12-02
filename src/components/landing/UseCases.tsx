@@ -28,7 +28,7 @@ export function UseCases() {
     <Section className="pt-0! pb-0! md:pt-0! md:pb-0!">
       <Container>
         <AnimateIn>
-          <h2 className="text-h2 text-foreground mb-8 md:mb-12">
+          <h2 className="text-h2 text-foreground mb-6 md:mb-12">
             {t("heading")}
           </h2>
         </AnimateIn>

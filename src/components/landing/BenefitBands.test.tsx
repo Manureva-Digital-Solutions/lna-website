@@ -37,6 +37,20 @@ describe("BenefitBands", () => {
     expect(link.className).toMatch(/hover:underline/);
   });
 
+  it("keeps fields and export stages aligned with tiles (no mobile -mx bleed)", () => {
+    const { container } = renderWithIntl(<BenefitBands />);
+    const fieldsStage = container
+      .querySelector("[data-filled-comparison-sheet]")
+      ?.closest(".bg-gray-10");
+    const exportStage = container
+      .querySelector("[data-export-gate]")
+      ?.closest(".bg-gray-10");
+    expect(fieldsStage).toBeTruthy();
+    expect(exportStage).toBeTruthy();
+    expect(fieldsStage!.className).not.toMatch(/-mx-4/);
+    expect(exportStage!.className).not.toMatch(/-mx-4/);
+  });
+
   it("formats filled mini-sheet quotité as whole percents (before stays blank)", () => {
     renderWithIntl(<BenefitBands />);
 

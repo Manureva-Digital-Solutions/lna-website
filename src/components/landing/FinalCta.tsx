@@ -22,7 +22,7 @@ export function FinalCta() {
   return (
     <Section
       data-final-cta
-      className="bg-background pt-16! pb-16! md:pt-20! md:pb-24!"
+      className="bg-background pt-10! pb-10! md:pt-20! md:pb-24!"
     >
       <Container>
         <div className="grid grid-cols-1 items-end gap-0 min-[1056px]:grid-cols-[repeat(16,minmax(0,1fr))] min-[1056px]:gap-x-8">
