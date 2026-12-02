@@ -136,7 +136,7 @@ export function Header() {
             <Image
               src="/brand/logo.svg"
               alt="LNA"
-              width={88}
+              width={87}
               height={28}
               className="h-7 w-auto max-[1055px]:h-6 dark:hidden"
               priority
@@ -144,7 +144,7 @@ export function Header() {
             <Image
               src="/brand/logo-white.svg"
               alt="LNA"
-              width={88}
+              width={87}
               height={28}
               className="hidden h-7 w-auto max-[1055px]:h-6 dark:block"
               priority
