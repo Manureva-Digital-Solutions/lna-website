@@ -44,7 +44,7 @@ export function BenefitBands() {
   const tHero = useTranslations("home.hero");
 
   return (
-    <Section className="pt-10 pb-10 md:pt-24 md:pb-24">
+    <Section>
       <Container>
         <AnimateIn>
           {/* .h2 .sect-h — 42/50 · mb 48 */}

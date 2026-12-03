@@ -34,7 +34,7 @@ export default async function PricingPage({
   return (
     <>
       {/* Hero */}
-      <Section className="overflow-hidden pt-8 pb-6 md:pt-32 md:pb-12">
+      <Section className="overflow-hidden pt-10 pb-12 md:pt-16 md:pb-12">
         <Container className="text-center">
           <AnimateIn>
             <h1 className="text-hero text-foreground text-balance">

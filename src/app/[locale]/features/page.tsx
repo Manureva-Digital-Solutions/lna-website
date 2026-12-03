@@ -88,8 +88,8 @@ export default async function FeaturesPage({
 
   return (
     <>
-      {/* Hero — tighter on mobile only; desktop rhythm unchanged */}
-      <Section className="overflow-hidden pt-8 pb-8 md:pt-32 md:pb-24">
+      {/* LNAW-151 — interior hero: pt 4rem / pb 3rem under fixed header */}
+      <Section className="overflow-hidden pt-10 pb-12 md:pt-16 md:pb-12">
         <Container className="text-center">
           <AnimateIn>
             <h1 className="text-hero text-foreground mx-auto max-w-4xl text-balance">
@@ -159,7 +159,7 @@ export default async function FeaturesPage({
           <Section
             key={key}
             id={featureIds[key]}
-            className={`py-10 md:py-24 ${i % 2 === 1 ? "bg-gray-10" : ""}`}
+            className={`py-10 md:py-16 ${i % 2 === 1 ? "bg-gray-10" : ""}`}
           >
             <Container>
               <div
@@ -212,7 +212,7 @@ export default async function FeaturesPage({
       })}
 
       {/* User Management — distinct access mock (not library/dashboard) */}
-      <Section id="user-management" className="py-10 md:py-24">
+      <Section id="user-management" className="py-10 md:py-16">
         <Container>
           <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
             <AnimateIn className="min-w-0">
@@ -249,7 +249,7 @@ export default async function FeaturesPage({
       </Section>
 
       {/* Comparison Table */}
-      <Section className="bg-gray-10 border-border border-t py-10 md:py-24">
+      <Section className="bg-gray-10 border-border border-t py-10 md:py-16">
         <Container>
           <AnimateIn>
             <div className="mb-8 text-center md:mb-12">
@@ -308,7 +308,7 @@ export default async function FeaturesPage({
       </Section>
 
       {/* Final CTA — mobile pad tighter; desktop keeps full section rhythm */}
-      <Section className="bg-gray-10 border-border border-t py-10 md:py-24">
+      <Section className="bg-gray-10 border-border border-t py-10 md:py-16">
         <Container className="text-center">
           <AnimateIn>
             <h2 className="text-h2 text-foreground">{t("cta.heading")}</h2>

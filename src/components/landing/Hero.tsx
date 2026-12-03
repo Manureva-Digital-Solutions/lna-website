@@ -15,9 +15,10 @@ export function Hero() {
   return (
     <Section className="overflow-hidden pt-10 pb-12 md:pt-12 md:pb-16">
       <Container grid className="items-start gap-y-10">
-        <div className="col-span-4 flex flex-col gap-5 min-[672px]:col-span-8 min-[1056px]:col-span-5">
+        {/* LNAW-151 — widen title column to ~32–36rem (~512–576px). */}
+        <div className="col-span-4 flex max-w-[36rem] flex-col gap-5 min-[672px]:col-span-8 min-[1056px]:col-span-6">
           <AnimateIn>
-            <h1 className="text-hero text-foreground min-[1056px]:max-w-[460px]">
+            <h1 className="text-hero text-foreground">
               <span className="block">{t("heading")}</span>
               <span className="block">{t("headingHighlight")}</span>
             </h1>
@@ -58,7 +59,7 @@ export function Hero() {
 
         <AnimateIn
           delay={0.15}
-          className="col-span-4 w-full min-w-0 min-[672px]:col-span-8 min-[1056px]:col-span-11"
+          className="col-span-4 w-full min-w-0 min-[672px]:col-span-8 min-[1056px]:col-span-10"
         >
           <div className="bg-gray-10 w-full overflow-visible rounded-none p-3 pt-5 sm:p-4 sm:pt-6 md:p-5 md:pt-7">
             <HeroLoopVisual />
