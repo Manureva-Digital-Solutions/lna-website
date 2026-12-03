@@ -30,44 +30,41 @@ export function TrustSection() {
     >
       <Container>
         <AnimateIn>
-          <div className="grid grid-cols-1 items-start gap-8 min-[1056px]:grid-cols-[repeat(16,minmax(0,1fr))] min-[1056px]:gap-x-8">
-            <h2 className="text-h2 text-foreground min-[1056px]:col-span-5">
-              {t("heading")}
-            </h2>
-            <div className="min-w-0 min-[1056px]:col-span-10 min-[1056px]:col-start-7">
-              <div className="grid grid-cols-1 items-start gap-8 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] min-[900px]:gap-6">
-                <ul className="border-gray-30 border-b">
-                  {POINTS.map(({ key, Icon }) => (
-                    <li
-                      key={key}
-                      className="border-gray-30 grid grid-cols-[40px_1fr] items-center gap-0 border-t py-5 text-base leading-[24px] min-[673px]:grid-cols-[48px_1fr] min-[673px]:text-lg min-[673px]:leading-[26px]"
-                    >
-                      <span className="text-primary inline-flex size-5 items-center justify-center">
-                        <Icon />
-                      </span>
-                      <span className="text-foreground">{t(key)}</span>
-                    </li>
-                  ))}
-                </ul>
-                <ExportHistoryVisual />
-              </div>
-              <div className="mt-8 flex flex-wrap gap-8">
-                <Link
-                  href="/privacy"
-                  className="text-primary inline-flex items-center gap-2 text-base hover:underline"
+          {/* LNAW-152 — Light h2 needs ≥40rem / full band width (was squeezed in col-span-5). */}
+          <h2 className="text-h2 text-foreground mb-8 w-full min-w-0 min-[1056px]:mb-10 min-[1056px]:min-w-[40rem]">
+            {t("heading")}
+          </h2>
+          <div className="grid grid-cols-1 items-start gap-8 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] min-[900px]:gap-6">
+            <ul className="border-gray-30 border-b">
+              {POINTS.map(({ key, Icon }) => (
+                <li
+                  key={key}
+                  className="border-gray-30 grid grid-cols-[40px_1fr] items-center gap-0 border-t py-5 text-base leading-[24px] min-[673px]:grid-cols-[48px_1fr] min-[673px]:text-lg min-[673px]:leading-[26px]"
                 >
-                  {tFooter("privacyPolicy")}
-                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/terms"
-                  className="text-primary inline-flex items-center gap-2 text-base hover:underline"
-                >
-                  {tFooter("termsOfService")}
-                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
+                  <span className="text-primary inline-flex size-5 items-center justify-center">
+                    <Icon />
+                  </span>
+                  <span className="text-foreground">{t(key)}</span>
+                </li>
+              ))}
+            </ul>
+            <ExportHistoryVisual />
+          </div>
+          <div className="mt-8 flex flex-wrap gap-8">
+            <Link
+              href="/privacy"
+              className="text-primary inline-flex items-center gap-2 text-base hover:underline"
+            >
+              {tFooter("privacyPolicy")}
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/terms"
+              className="text-primary inline-flex items-center gap-2 text-base hover:underline"
+            >
+              {tFooter("termsOfService")}
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+            </Link>
           </div>
         </AnimateIn>
       </Container>

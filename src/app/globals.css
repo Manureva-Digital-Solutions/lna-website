@@ -92,16 +92,18 @@
   --container-max: 99rem; /* 1584px */
   --grid-gutter: 2rem; /* 32px */
 
-  /* Type scale */
+  /* Type scale (LNAW-83 tokens; LNAW-152 usage):
+     Marketing h3 → .text-tile (20/28, 400). Do not use .text-h3 for marketing.
+     .text-h3 / .text-article (28/36, 400) = editorial/article (e.g. /security). */
   --text-hero: 3.375rem; /* 54px */
   --text-hero--line-height: 4rem; /* 64px */
   --text-hero-mobile: 2.25rem; /* 36px */
   --text-hero-mobile--line-height: 2.75rem; /* 44px */
   --text-h2: 2.625rem; /* 42px */
   --text-h2--line-height: 3.125rem; /* 50px */
-  --text-h3: 1.75rem; /* 28px */
+  --text-h3: 1.75rem; /* 28px — article/editorial, not marketing h3 */
   --text-h3--line-height: 2.25rem; /* 36px */
-  --text-tile: 1.25rem; /* 20px */
+  --text-tile: 1.25rem; /* 20px — marketing h3 / tiles / steps */
   --text-tile--line-height: 1.75rem; /* 28px */
   --text-lead: 1.25rem; /* 20px */
   --text-lead--line-height: 1.75rem; /* 28px */
@@ -317,7 +319,8 @@
     font-weight: 300;
   }
 
-  .text-h3 {
+  .text-h3,
+  .text-article {
     font-size: var(--text-h3);
     line-height: var(--text-h3--line-height);
     font-weight: 400;

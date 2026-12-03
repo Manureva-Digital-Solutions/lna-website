@@ -90,6 +90,7 @@ export function LegalDocument({
             </AnimateIn>
 
             <AnimateIn delay={0.08}>
+              {/* LNAW-152 — article h2 28/36 weight 400 (not marketing scale). */}
               <article
                 data-legal-document
                 className="prose prose-neutral prose-headings:scroll-mt-28 prose-headings:font-normal prose-headings:text-foreground prose-h2:mt-12 prose-h2:mb-4 prose-h2:text-[1.75rem] prose-h2:leading-9 prose-h2:font-normal first:prose-h2:mt-0 prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-xl prose-h3:leading-7 prose-h3:font-normal prose-p:my-4 prose-p:text-base prose-p:leading-6 prose-p:text-gray-70 prose-li:my-1.5 prose-li:text-base prose-li:leading-6 prose-li:text-gray-70 prose-ul:my-4 prose-ol:my-4 prose-strong:font-semibold prose-strong:text-foreground prose-a:text-primary prose-a:font-normal prose-a:no-underline hover:prose-a:underline prose-hr:my-10 prose-hr:border-gray-20 prose-table:my-6 prose-table:w-full prose-table:border-collapse prose-table:text-sm prose-th:border prose-th:border-gray-20 prose-th:bg-gray-10 prose-th:px-3 prose-th:py-2.5 prose-th:text-left prose-th:font-semibold prose-th:text-foreground prose-td:border prose-td:border-gray-20 prose-td:px-3 prose-td:py-2.5 prose-td:align-top prose-td:text-gray-70 prose-code:font-mono prose-code:text-[0.875em] prose-code:text-foreground prose-code:before:content-none prose-code:after:content-none max-w-none font-sans"

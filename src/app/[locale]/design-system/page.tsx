@@ -53,9 +53,13 @@ export default function DesignSystemPage() {
           <h2 className="text-h2 mb-6">Typography</h2>
           <div className="space-y-4">
             <p className="text-hero">Hero — Plex Sans 300 · 54/64</p>
-            <p className="text-h2">H2 — Plex Sans 300 · 42/50</p>
-            <p className="text-h3">H3 — Plex Sans 400 · 28/36</p>
-            <p className="text-tile">Tile / step — 20/28</p>
+            <p className="text-h2">H2 marketing — Plex Sans 300 · 42/50</p>
+            <p className="text-tile">
+              Marketing H3 / tile / step — Plex Sans 400 · 20/28
+            </p>
+            <p className="text-article">
+              Article H2 (e.g. /security) — Plex Sans 400 · 28/36
+            </p>
             <p className="text-lead">Lead — 20/28</p>
             <p className="text-body">Body — 16/24 Gray 70</p>
             <p className="font-semibold">
