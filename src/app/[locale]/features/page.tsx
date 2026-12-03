@@ -121,24 +121,25 @@ export default async function FeaturesPage({
               </LinkButton>
             </div>
           </AnimateIn>
-          {/* Anchor Nav */}
+          {/* LNAW-153 — typographic TOC (no boxed tags). */}
           <AnimateIn delay={0.3}>
             <nav
-              className="mt-8 flex flex-wrap justify-center gap-2"
+              data-features-toc
+              className="mt-8 flex flex-wrap justify-start gap-x-6 gap-y-3"
               aria-label={t("navLabel")}
             >
               {featureKeys.map((key) => (
                 <a
                   key={featureIds[key]}
                   href={`#${featureIds[key]}`}
-                  className="border-border text-muted-foreground hover:text-primary hover:bg-gray-10 rounded-none border px-3 py-1.5 text-sm transition-colors min-[480px]:px-4"
+                  className="text-foreground border-foreground/25 hover:border-foreground border-b pb-0.5 text-sm underline-offset-4 transition-colors hover:underline"
                 >
                   {t(`${key}.label`)}
                 </a>
               ))}
               <a
                 href="#user-management"
-                className="border-border text-muted-foreground hover:text-primary hover:bg-gray-10 rounded-none border px-3 py-1.5 text-sm transition-colors min-[480px]:px-4"
+                className="text-foreground border-foreground/25 hover:border-foreground border-b pb-0.5 text-sm underline-offset-4 transition-colors hover:underline"
               >
                 {t("userManagement.label")}
               </a>

@@ -272,7 +272,7 @@
       "bullet6": "Les données structurées sont prêtes à être mappées et exportées immédiatement — sans nettoyage ni reformatage"
     },
     "templateMapping": {
-      "label": "Modèles & Mapping",
+      "label": "Correspondance des modèles",
       "headline": "Votre modèle Excel. L'IA de LNA fait le matching.",
       "description": "Vous avez déjà construit vos modèles de reporting. LNA les respecte. Importez votre fichier Excel existant, et l'IA analyse sa structure et propose comment mapper les champs extraits vers vos colonnes — automatiquement. Ajustez une fois, enregistrez pour toujours.",
       "bullet1": "Importez n'importe quel modèle .xlsx comme format de sortie cible",
@@ -283,7 +283,7 @@
       "bullet6": "La bibliothèque de modèles permet à votre équipe de standardiser les flux entre départements et projets"
     },
     "exportAudit": {
-      "label": "Export & Audit",
+      "label": "Export et audit",
       "headline": "Exportez des données fiables — avec une traçabilité complète",
       "description": "Une extraction n'a de valeur que si le résultat est fiable. LNA vous offre une prévisualisation complète de chaque export avant téléchargement, des fichiers Excel respectant votre mise en page, et un journal de chaque action pour la traçabilité.",
       "bullet1": "L'export Excel préserve la mise en page de votre modèle, les largeurs de colonnes et la structure",
@@ -477,7 +477,7 @@
         "documentsStorage": "Documents & Stockage",
         "documentManagement": "Gestion documentaire",
         "dataExtraction": "Extraction de données",
-        "templateMapping": "Modèles & Mapping",
+        "templateMapping": "Correspondance des modèles",
         "export": "Export",
         "userManagement": "Gestion des utilisateurs",
         "support": "Support",
