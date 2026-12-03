@@ -23,14 +23,32 @@ import { cn } from "@/lib/utils";
 
 type CellValue = string | boolean;
 
-function CellContent({ value }: { value: CellValue }) {
+function CellContent({
+  value,
+  align = "center",
+}: {
+  value: CellValue;
+  align?: "center" | "start";
+}) {
+  const iconAlign = align === "center" ? "mx-auto" : "shrink-0";
   if (value === true) {
-    return <Check className="text-status-high mx-auto size-5" />;
+    return <Check className={cn("text-status-high size-5", iconAlign)} />;
   }
   if (value === false) {
-    return <Minus className="text-muted-foreground/40 mx-auto size-5" />;
+    return (
+      <Minus className={cn("text-muted-foreground/40 size-5", iconAlign)} />
+    );
   }
-  return <span className="text-sm font-medium">{value}</span>;
+  return (
+    <span
+      className={cn(
+        "text-sm font-medium text-pretty",
+        align === "center" && "text-center"
+      )}
+    >
+      {value}
+    </span>
+  );
 }
 
 /* ─── Main component ─────────────────────────────────────── */
@@ -513,8 +531,89 @@ export function PricingContent() {
             </h2>
           </AnimateIn>
           <AnimateIn delay={0.1} className="max-w-full min-w-0">
-            <div className="border-border max-w-full min-w-0 overflow-x-auto rounded-none border">
-              <table className="w-full min-w-[640px] text-sm">
+            {/* LNAW-155 — one plan stack below 672px (no clipped 5-col scroll). */}
+            <div
+              data-pricing-comparison-stacked
+              className="space-y-4 min-[672px]:hidden"
+            >
+              {(
+                [
+                  {
+                    key: "starter" as const,
+                    label: t("comparison.headerStarter"),
+                    highlight: false,
+                  },
+                  {
+                    key: "professional" as const,
+                    label: t("comparison.headerProfessional"),
+                    highlight: true,
+                  },
+                  {
+                    key: "high" as const,
+                    label: t("comparison.headerHigh"),
+                    highlight: false,
+                  },
+                  {
+                    key: "enterprise" as const,
+                    label: t("comparison.headerEnterprise"),
+                    highlight: false,
+                  },
+                ] as const
+              ).map((plan) => (
+                <div
+                  key={plan.key}
+                  className={cn(
+                    "border-border bg-background max-w-full min-w-0 border",
+                    plan.highlight && "border-primary"
+                  )}
+                >
+                  <h3
+                    className={cn(
+                      "border-border border-b px-3 py-2.5 text-sm font-semibold",
+                      plan.highlight && "bg-primary/5 text-primary"
+                    )}
+                  >
+                    {plan.label}
+                  </h3>
+                  <div className="divide-border divide-y">
+                    {comparisonData.map((cat) => (
+                      <div key={cat.category} className="px-3 py-3">
+                        <p className="text-muted-foreground mb-2 text-xs font-semibold tracking-wide uppercase">
+                          {cat.category}
+                        </p>
+                        <ul className="space-y-2">
+                          {cat.rows.map((row) => {
+                            const value =
+                              plan.key === "high"
+                                ? (row.high ?? row.professional)
+                                : row[plan.key];
+                            return (
+                              <li
+                                key={row.feature}
+                                className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 text-sm"
+                              >
+                                <span className="text-foreground min-w-0 text-pretty">
+                                  {row.feature}
+                                </span>
+                                <span className="flex justify-end">
+                                  <CellContent value={value} align="start" />
+                                </span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div
+              data-pricing-comparison-table
+              className="border-border hidden max-w-full min-w-0 overflow-x-auto rounded-none border min-[672px]:block"
+            >
+              <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-gray-10 border-border border-b">
                     <th className="px-4 py-3 text-left font-semibold">
