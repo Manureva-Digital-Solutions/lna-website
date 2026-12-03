@@ -72,9 +72,10 @@ export function BenefitBands() {
         <AnimateIn>
           <div className="mt-10 grid min-w-0 grid-cols-1 items-start gap-8 min-[1056px]:mt-24 min-[1056px]:grid-cols-[repeat(16,minmax(0,1fr))] min-[1056px]:gap-x-8 md:mt-16">
             <div className="flex min-w-0 flex-col min-[1056px]:col-span-5">
-              <h3 className="text-h3 text-foreground mb-4">
+              {/* LNAW-152 — section title is h2 42/50; marketing h3 stays text-tile 20/28. */}
+              <h2 className="text-h2 text-foreground mb-4">
                 {t("fields.heading")}
-              </h3>
+              </h2>
               <p className="text-body text-muted-foreground mb-4 max-w-[480px] max-[671px]:mb-3 min-[1056px]:mb-8">
                 {t("fields.body")}
               </p>
@@ -99,9 +100,9 @@ export function BenefitBands() {
               <ExportGate />
             </div>
             <div className="order-1 flex min-w-0 flex-col min-[1056px]:order-none min-[1056px]:col-span-6">
-              <h3 className="text-h3 text-foreground mb-4">
+              <h2 className="text-h2 text-foreground mb-4">
                 {t("validation.heading")}
-              </h3>
+              </h2>
               <p className="text-body text-muted-foreground max-w-[480px]">
                 {t("validation.body")}
               </p>
