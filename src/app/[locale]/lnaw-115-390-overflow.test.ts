@@ -66,15 +66,19 @@ describe("LNAW-115 390px overflow containment", () => {
     expect(truncates.every((cls) => cls.startsWith("max-sm:"))).toBe(true);
   });
 
-  it("contains pricing and features comparison scrollports", () => {
+  it("contains pricing and features comparison (LNAW-155 stacked under 672)", () => {
     const pricing = read("src/app/[locale]/pricing/pricing-content.tsx");
-    expectClasses(pricing, ["min-w-0", "max-w-full", "overflow-x-auto"]);
-    expect(pricing).toContain("min-w-[640px]");
+    expect(pricing).toContain("data-pricing-comparison-stacked");
+    expect(pricing).toContain("data-pricing-comparison-table");
+    expect(pricing).toMatch(/min-\[672px\]:hidden/);
+    expect(pricing).not.toContain("min-w-[640px]");
+    expectClasses(pricing, ["min-w-0", "max-w-full"]);
 
     const features = read("src/app/[locale]/features/page.tsx");
-    expectClasses(features, ["min-w-0", "max-w-full", "overflow-x-auto"]);
-    expect(features).toContain("min-w-[36rem]");
+    expect(features).toContain("data-features-comparison-stacked");
+    expect(features).toContain("data-features-comparison-table");
+    expect(features).not.toContain("min-w-[36rem]");
     expect(features).toMatch(/flex-col[\s\S]*min-\[480px\]:flex-row/);
-    expectClasses(features, ["h-auto", "w-full", "max-w-full"]);
+    expectClasses(features, ["h-auto", "w-full", "max-w-full", "min-w-0"]);
   });
 });

@@ -262,8 +262,54 @@ export default async function FeaturesPage({
             </div>
           </AnimateIn>
           <AnimateIn delay={0.1} className="max-w-full min-w-0">
-            <div className="max-w-full min-w-0 overflow-x-auto">
-              <table className="w-full min-w-[36rem] text-sm">
+            {/* LNAW-155 — stacked rows below 672px (no clipped 4-col scroll). */}
+            <div
+              data-features-comparison-stacked
+              className="space-y-3 min-[672px]:hidden"
+            >
+              {comparisonRowKeys.map((rowKey: ComparisonRowKey) => (
+                <div
+                  key={rowKey}
+                  className="border-border bg-background max-w-full min-w-0 border"
+                >
+                  <p className="border-border text-foreground border-b px-3 py-2.5 text-sm font-semibold">
+                    {t(`comparison.rows.${rowKey}.feature`)}
+                  </p>
+                  <dl className="divide-border divide-y text-sm">
+                    <div className="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-3 px-3 py-2.5">
+                      <dt className="text-muted-foreground">
+                        {t("comparison.headerManual")}
+                      </dt>
+                      <dd className="text-foreground min-w-0 text-pretty">
+                        {t(`comparison.rows.${rowKey}.manual`)}
+                      </dd>
+                    </div>
+                    <div className="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-3 px-3 py-2.5">
+                      <dt className="text-muted-foreground">
+                        {t("comparison.headerOcr")}
+                      </dt>
+                      <dd className="text-foreground min-w-0 text-pretty">
+                        {t(`comparison.rows.${rowKey}.ocr`)}
+                      </dd>
+                    </div>
+                    <div className="bg-primary/5 grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-3 px-3 py-2.5">
+                      <dt className="text-primary font-semibold">
+                        {t("comparison.headerLna")}
+                      </dt>
+                      <dd className="text-foreground min-w-0 font-medium text-pretty">
+                        {t(`comparison.rows.${rowKey}.lna`)}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              ))}
+            </div>
+
+            <div
+              data-features-comparison-table
+              className="hidden max-w-full min-w-0 overflow-x-auto min-[672px]:block"
+            >
+              <table className="w-full text-sm">
                 <thead>
                   <tr className="border-border border-b">
                     <th className="p-3 text-left font-semibold">
