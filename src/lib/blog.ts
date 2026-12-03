@@ -2,8 +2,17 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import readingTime from "reading-time";
+import en from "../../messages/en.json";
+import fr from "../../messages/fr.json";
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
+
+/** LNAW-154 — localize reading-time (package always emits English "N min read"). */
+export function formatReadingTime(minutes: number, locale = "en"): string {
+  const rounded = Math.max(1, Math.ceil(minutes));
+  const template = locale === "fr" ? fr.blog.readingTime : en.blog.readingTime;
+  return template.replace("{minutes}", String(rounded));
+}
 
 export interface BlogPost {
   slug: string;
@@ -72,7 +81,7 @@ export function getPostBySlug(slug: string, locale = "en"): BlogPost | null {
     image: data.image,
     articleImage: data.articleImage,
     ogImage: data.ogImage,
-    readingTime: stats.text,
+    readingTime: formatReadingTime(stats.minutes, locale),
     content,
   };
 }

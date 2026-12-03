@@ -277,9 +277,9 @@
       "description": "Vous avez déjà construit vos modèles de reporting. LNA les respecte. Importez votre fichier Excel existant, et l'IA analyse sa structure et propose comment mapper les champs extraits vers vos colonnes — automatiquement. Ajustez une fois, enregistrez pour toujours.",
       "bullet1": "Importez n'importe quel modèle .xlsx comme format de sortie cible",
       "bullet2": "L'analyse de structure par IA lit votre modèle et comprend l'intention de chaque colonne",
-      "bullet3": "Les propositions d'auto-mapping suggèrent les correspondances champ-colonne — acceptez-les en un clic",
-      "bullet4": "Éditeur de mapping visuel par glisser-déposer pour les corrections manuelles sans code",
-      "bullet5": "Enregistrez les configurations de mapping comme modèles réutilisables pour les types de documents récurrents",
+      "bullet3": "Les propositions de correspondance automatique suggèrent les associations champ-colonne — acceptez-les en un clic",
+      "bullet4": "Éditeur de correspondance visuelle par glisser-déposer pour les corrections manuelles sans code",
+      "bullet5": "Enregistrez les configurations de correspondance comme modèles réutilisables pour les types de documents récurrents",
       "bullet6": "La bibliothèque de modèles permet à votre équipe de standardiser les flux entre départements et projets"
     },
     "exportAudit": {
@@ -420,7 +420,7 @@
           "f4": "Tout le contenu de Starter, plus :",
           "f5": "Bibliothèque de modèles — enregistrez et partagez les configurations",
           "f6": "Export par lots",
-          "f7": "Support prioritaire par email et chat"
+          "f7": "Support prioritaire par e-mail et messagerie"
         }
       },
       "high": {
@@ -499,8 +499,8 @@
         "batchProcessing": "Traitement par lots",
         "errorRecovery": "Récupération d'erreurs & relance",
         "excelTemplate": "Import de modèle Excel",
-        "autoMapping": "Auto-mapping par IA",
-        "visualEditor": "Éditeur de mapping visuel",
+        "autoMapping": "Correspondance automatique par IA",
+        "visualEditor": "Éditeur de correspondance visuelle",
         "templateLibrary": "Bibliothèque de modèles (enregistrer & partager)",
         "formatPreserving": "Export Excel préservant le format",
         "exportPreview": "Prévisualisation d'export",
@@ -685,7 +685,8 @@
     "emptyState": "Aucun article pour le moment. Revenez bientôt !",
     "rssLink": "S'abonner via RSS",
     "backToBlog": "Retour au Blog",
-    "backToAll": "Retour à tous les articles"
+    "backToAll": "Retour à tous les articles",
+    "readingTime": "{minutes} min de lecture"
   },
   "privacy": {
     "heading": "Politique de confidentialité",

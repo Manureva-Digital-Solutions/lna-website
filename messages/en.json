@@ -685,7 +685,8 @@
     "emptyState": "No posts yet. Check back soon!",
     "rssLink": "Subscribe via RSS",
     "backToBlog": "Back to Blog",
-    "backToAll": "Back to all posts"
+    "backToAll": "Back to all posts",
+    "readingTime": "{minutes} min read"
   },
   "privacy": {
     "heading": "Privacy Policy",
