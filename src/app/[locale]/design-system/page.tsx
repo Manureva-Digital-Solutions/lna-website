@@ -30,7 +30,7 @@ export default function DesignSystemPage() {
         </Container>
       </Section>
 
-      <Section className="py-10 md:py-24">
+      <Section className="py-10 md:py-16">
         <Container>
           <h2 className="text-h2 mb-6">Colors</h2>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-5">
@@ -48,7 +48,7 @@ export default function DesignSystemPage() {
         </Container>
       </Section>
 
-      <Section className="bg-gray-10 py-10 md:py-24">
+      <Section className="bg-gray-10 py-10 md:py-16">
         <Container>
           <h2 className="text-h2 mb-6">Typography</h2>
           <div className="space-y-4">
@@ -70,7 +70,7 @@ export default function DesignSystemPage() {
         </Container>
       </Section>
 
-      <Section className="py-10 md:py-24">
+      <Section className="py-10 md:py-16">
         <Container>
           <h2 className="text-h2 mb-6">Buttons</h2>
           <div className="flex flex-wrap items-center gap-4">
@@ -87,7 +87,7 @@ export default function DesignSystemPage() {
         </Container>
       </Section>
 
-      <Section className="bg-gray-10 py-10 md:py-24">
+      <Section className="bg-gray-10 py-10 md:py-16">
         <Container>
           <h2 className="text-h2 mb-6">Badges · Inputs · Cards</h2>
           <div className="mb-8 flex flex-wrap items-center gap-4">

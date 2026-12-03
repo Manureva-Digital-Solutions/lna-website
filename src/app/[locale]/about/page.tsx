@@ -48,7 +48,7 @@ export default async function AboutPage({
   return (
     <>
       {/* Hero */}
-      <Section className="overflow-hidden pt-8 pb-6 md:pt-32 md:pb-12">
+      <Section className="overflow-hidden pt-10 pb-12 md:pt-16 md:pb-12">
         <Container className="text-center">
           <AnimateIn>
             <h1 className="text-hero text-foreground text-balance">
@@ -64,7 +64,7 @@ export default async function AboutPage({
       </Section>
 
       {/* The Problem — LNAW-131: full-width section (copy + three-steps) */}
-      <Section className="py-10 md:py-24">
+      <Section className="py-10 md:py-16">
         <Container className="flex w-full flex-col gap-8 md:gap-12">
           <AnimateIn className="w-full">
             <div className="w-full">
@@ -94,7 +94,7 @@ export default async function AboutPage({
       </Section>
 
       {/* Mission & Vision */}
-      <Section className="bg-gray-10 border-border border-t py-10 md:py-24">
+      <Section className="bg-gray-10 border-border border-t py-10 md:py-16">
         <Container>
           <AnimateIn>
             <span className="text-primary text-xs font-semibold tracking-widest uppercase">
@@ -127,7 +127,7 @@ export default async function AboutPage({
       </Section>
 
       {/* Values */}
-      <Section className="py-10 md:py-24">
+      <Section className="py-10 md:py-16">
         <Container>
           <AnimateIn>
             <span className="text-primary text-xs font-semibold tracking-widest uppercase">
@@ -158,7 +158,7 @@ export default async function AboutPage({
       </Section>
 
       {/* Team */}
-      <Section className="bg-gray-10 border-border border-t py-10 md:py-24">
+      <Section className="bg-gray-10 border-border border-t py-10 md:py-16">
         <Container>
           <AnimateIn>
             <span className="text-primary text-xs font-semibold tracking-widest uppercase">
@@ -187,7 +187,7 @@ export default async function AboutPage({
       </Section>
 
       {/* The Company — Lemon Tree SAS */}
-      <Section className="py-10 md:py-24">
+      <Section className="py-10 md:py-16">
         <Container className="max-w-3xl">
           <AnimateIn>
             <span className="text-primary text-xs font-semibold tracking-widest uppercase">
@@ -218,7 +218,7 @@ export default async function AboutPage({
       </Section>
 
       {/* Final CTA */}
-      <Section className="bg-gray-10 border-border border-t py-10 md:py-24">
+      <Section className="bg-gray-10 border-border border-t py-10 md:py-16">
         <Container className="text-center">
           <AnimateIn>
             <h2 className="text-h2 text-foreground">{t("cta.heading")}</h2>

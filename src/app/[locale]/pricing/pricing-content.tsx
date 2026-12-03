@@ -575,7 +575,7 @@ export function PricingContent() {
       </Section>
 
       {/* ── FAQ Accordion ── */}
-      <Section className="py-10 md:py-24">
+      <Section className="py-10 md:py-16">
         <Container className="max-w-3xl">
           <AnimateIn>
             <h2 className="text-h2 text-foreground mb-8 text-center">
@@ -622,7 +622,7 @@ export function PricingContent() {
       </Section>
 
       {/* ── Final CTA ── */}
-      <Section className="bg-gray-10 border-border border-t py-10 md:py-24">
+      <Section className="bg-gray-10 border-border border-t py-10 md:py-16">
         <Container className="text-center">
           <AnimateIn>
             <h2 className="text-h2 text-foreground">{t("cta.heading")}</h2>

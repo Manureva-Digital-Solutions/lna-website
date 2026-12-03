@@ -37,7 +37,7 @@ export default async function ContactPage({
   return (
     <>
       {/* Hero */}
-      <Section className="overflow-hidden pt-8 pb-6 md:pt-32 md:pb-12">
+      <Section className="overflow-hidden pt-10 pb-12 md:pt-16 md:pb-12">
         <Container className="text-center">
           <AnimateIn>
             <h1 className="text-hero text-foreground text-balance">
@@ -53,7 +53,7 @@ export default async function ContactPage({
       </Section>
 
       {/* Form + Sidebar */}
-      <Section className="pt-6 pb-10 md:pt-12 md:pb-24">
+      <Section className="pt-6 pb-10 md:pt-12 md:pb-16">
         <Container>
           <div className="grid gap-8 lg:grid-cols-[1fr_380px] lg:gap-12">
             {/* Demo Request Form */}
