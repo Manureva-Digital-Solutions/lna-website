@@ -383,7 +383,10 @@ export function PricingContent() {
                 </button>
               </div>
               {annual && (
-                <span className="bg-primary/10 text-primary border-border inline-flex items-center gap-1 rounded-none border px-3 py-1 text-xs font-normal">
+                <span
+                  data-billing-savings
+                  className="bg-gray-10 text-primary border-gray-20 inline-flex items-center gap-1 rounded-none border px-3 py-1 text-xs font-normal"
+                >
                   <Sparkles className="size-3" />
                   {t("billing.savings")}
                 </span>
@@ -399,8 +402,8 @@ export function PricingContent() {
         </Container>
       </Section>
 
-      {/* ── Tier Cards ── */}
-      <Section className="pt-6 pb-10 md:pt-12 md:pb-24">
+      {/* ── Tier Cards ── LNAW-153: keep comparison close (24–40px well, not md:pb-24). */}
+      <Section data-pricing-tiers className="py-6 md:py-8">
         <Container>
           <div className="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {tiers.map((tier, i) => {
@@ -485,7 +488,7 @@ export function PricingContent() {
       </Section>
 
       {/* ── Trust Signals ── */}
-      <Section className="py-6 md:py-12">
+      <Section className="py-4 md:py-5">
         <Container>
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm">
             {trustSignals.map(({ icon: Icon, text }) => (
@@ -502,7 +505,7 @@ export function PricingContent() {
       </Section>
 
       {/* ── Comparison Table ── */}
-      <Section className="py-10 md:py-24">
+      <Section data-pricing-comparison className="py-6 md:py-8">
         <Container>
           <AnimateIn>
             <h2 className="text-h2 text-foreground mb-8 text-center">

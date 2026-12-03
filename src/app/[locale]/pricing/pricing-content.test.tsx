@@ -8,6 +8,26 @@ import en from "../../../../messages/en.json";
 import fr from "../../../../messages/fr.json";
 
 describe("PricingContent CTAs", () => {
+  it("uses Carbon tokens on the annual savings badge (LNAW-153)", () => {
+    const { container } = renderWithIntl(<PricingContent />);
+    const badge = container.querySelector("[data-billing-savings]");
+    expect(badge).toBeTruthy();
+    expect(badge?.className).toContain("bg-gray-10");
+    expect(badge?.className).toContain("text-primary");
+    expect(badge?.className).toContain("border-gray-20");
+    expect(badge?.className).not.toContain("bg-primary/10");
+  });
+
+  it("keeps cards close to the comparison table (LNAW-153)", () => {
+    const { container } = renderWithIntl(<PricingContent />);
+    const tiers = container.querySelector("[data-pricing-tiers]");
+    const comparison = container.querySelector("[data-pricing-comparison]");
+    expect(tiers?.className).toMatch(/\bmd:py-8\b/);
+    expect(tiers?.className).not.toMatch(/\bmd:py-24\b/);
+    expect(comparison?.className).toMatch(/\bmd:py-8\b/);
+    expect(comparison?.className).not.toMatch(/\bmd:py-24\b/);
+  });
+
   it("renders comparison category rows without unkeyed fragments", () => {
     const { container } = renderWithIntl(<PricingContent />);
     const categoryCells = container.querySelectorAll("tbody td[colspan='5']");
