@@ -150,6 +150,25 @@ describe("HeroLoopVisual (LNAW-121)", () => {
     ).toBeInTheDocument();
   });
 
+  it("stacks file + download full-width below sm so the CTA arrow is not clipped @390", () => {
+    const { container } = renderWithIntl(<HeroLoopVisual />, { locale: "fr" });
+    const status = container.querySelector(
+      "[data-hero-loop-status]"
+    ) as HTMLElement;
+    const download = container.querySelector(
+      "[data-hero-download]"
+    ) as HTMLElement;
+    expect(status).toBeTruthy();
+    expect(download).toBeTruthy();
+    expect(download.className).toMatch(/max-sm:col-span-2/);
+    expect(download.textContent).toContain(fr.home.hero.loop.downloadButton);
+    // File row also spans full width under the counters on narrow viewports.
+    const fileCell = [...status.children].find((el) =>
+      el.textContent?.includes(fr.home.hero.excel.filename)
+    ) as HTMLElement;
+    expect(fileCell.className).toMatch(/max-sm:col-span-2/);
+  });
+
   it("localizes FR chrome, PDF badge and download CTA", () => {
     renderWithIntl(<HeroLoopVisual />, { locale: "fr" });
     expect(

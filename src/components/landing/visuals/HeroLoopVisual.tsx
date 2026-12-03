@@ -631,7 +631,8 @@ export function HeroLoopVisual() {
             </div>
           </div>
 
-          {/* Summary / download bar — 24px+ gap below Excel */}
+          {/* Summary / download bar — 24px+ gap below Excel.
+              @390: stack file + download full-width so FR CTA/arrow are not clipped. */}
           <div
             data-hero-loop-status
             className="border-border bg-card mt-6 grid grid-cols-2 border sm:mt-8 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,0.9fr)_minmax(0,1.6fr)_auto]"
@@ -652,7 +653,7 @@ export function HeroLoopVisual() {
                 {fieldsFilled}
               </span>
             </div>
-            <div className="border-border flex min-w-0 flex-col justify-center px-3 py-2.5 max-sm:border-r sm:border-r">
+            <div className="border-border flex min-w-0 flex-col justify-center border-b px-3 py-2.5 max-sm:col-span-2 sm:border-r sm:border-b-0">
               <span className="text-muted-foreground text-[10px] leading-none">
                 {loop("fileLabel")}
               </span>
@@ -661,8 +662,9 @@ export function HeroLoopVisual() {
               </span>
             </div>
             <div
+              data-hero-download
               className={cn(
-                "bg-primary text-primary-foreground flex items-center justify-between gap-6 px-5 py-3 text-[13px] leading-none font-medium transition-opacity duration-300 motion-reduce:transition-none",
+                "bg-primary text-primary-foreground flex min-w-0 items-center justify-between gap-6 px-5 py-3 text-[13px] leading-none font-medium transition-opacity duration-300 motion-reduce:transition-none max-sm:col-span-2",
                 showDownload ? "opacity-100" : "opacity-0"
               )}
             >

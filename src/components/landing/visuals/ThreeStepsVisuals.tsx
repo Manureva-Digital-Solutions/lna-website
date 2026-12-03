@@ -508,7 +508,7 @@ function StepDownloadVisual({
         )}
       >
         <span>{downloadLabel}</span>
-        <ArrowRight className="size-3.5" aria-hidden="true" />
+        <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
       </div>
     </>
   );

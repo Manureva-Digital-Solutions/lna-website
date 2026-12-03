@@ -81,4 +81,44 @@ describe("UseCaseBeforeAfter (LNAW-127)", () => {
       JSON.stringify(en.home.useCases) + JSON.stringify(fr.home.useCases);
     expect(blob).not.toMatch(/confidence|fiabilité|\[REVIEW\]|à vérifier/i);
   });
+
+  it("keeps full condo sheet text and relaxes fixed row height below sm (@390)", () => {
+    const { container } = renderWithIntl(
+      <UseCaseBeforeAfter useCase="condo" />,
+      { locale: "fr" }
+    );
+    expect(
+      screen.getAllByText("Entretien parties communes").length
+    ).toBeGreaterThanOrEqual(2);
+    expect(
+      screen.getAllByText("Résidence des Pins").length
+    ).toBeGreaterThanOrEqual(1);
+    const grid = container.querySelector(
+      "[data-use-case-visual='condo'] .border-0"
+    ) as HTMLElement;
+    expect(grid.className).toMatch(/max-sm:\[&_tbody_tr\]:h-auto/);
+    expect(grid.className).toMatch(/sm:\[&_tbody_tr\]:h-\[28px\]/);
+  });
+
+  it("stacks panels below sm so FR Hospitalisation stays clear (@390)", () => {
+    const { container, unmount } = renderWithIntl(
+      <UseCaseBeforeAfter useCase="health" />,
+      { locale: "fr" }
+    );
+    const root = container.querySelector(
+      "[data-use-case-visual='health']"
+    ) as HTMLElement;
+    expect(root.className).toMatch(/grid-cols-1/);
+    expect(root.className).toMatch(/sm:grid-cols-2/);
+    expect(
+      screen.getAllByText(fr.home.useCases.health.rowHospital).length
+    ).toBeGreaterThanOrEqual(2);
+    // Amounts stay on one line (no mid-euro wrap into the next field).
+    const amounts = [...root.querySelectorAll("li span:last-child")];
+    for (const el of amounts) {
+      expect(el.className).toMatch(/whitespace-nowrap/);
+      expect(el.className).toMatch(/shrink-0/);
+    }
+    unmount();
+  });
 });

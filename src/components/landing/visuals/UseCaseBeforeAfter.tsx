@@ -105,7 +105,9 @@ export function UseCaseBeforeAfter({ useCase }: { useCase: UseCaseKey }) {
       data-use-case-visual={useCase}
       role="img"
       aria-label={t("visualLabel")}
-      className="mt-5 grid min-h-[148px] min-w-0 grid-cols-2 items-stretch gap-2"
+      // @390: stack panels so FR labels (Hospitalisation) and amounts stay readable;
+      // sm+: keep side-by-side mini before/after.
+      className="mt-5 grid min-w-0 grid-cols-1 items-start gap-2 max-sm:gap-2 sm:min-h-[148px] sm:grid-cols-2 sm:items-stretch sm:gap-2"
     >
       <DocExcerpt
         badge={t("docBadge")}
@@ -113,7 +115,7 @@ export function UseCaseBeforeAfter({ useCase }: { useCase: UseCaseKey }) {
         file={sheet.docFile}
         fields={sheet.docFields}
       />
-      <div className="border-border flex h-full min-h-0 min-w-0 flex-col border">
+      <div className="border-border flex min-w-0 flex-col border max-sm:w-full max-sm:self-stretch sm:h-full sm:min-h-0">
         <ExcelGrid
           columns={sheet.columns}
           rows={sheet.rows}
@@ -124,7 +126,7 @@ export function UseCaseBeforeAfter({ useCase }: { useCase: UseCaseKey }) {
           rowLabelClassName="!text-[10px] font-normal"
           valueClassName="font-mono text-[10px]"
           headerClassName="bg-primary"
-          className="h-full min-h-0 min-w-0 flex-1 overflow-hidden border-0 text-[10px] [&_table]:h-full [&_tbody_tr]:h-[28px] [&_td]:px-1 [&_th]:px-1"
+          className="min-w-0 overflow-hidden border-0 text-[10px] max-sm:h-auto sm:h-full sm:min-h-0 sm:flex-1 max-sm:[&_table]:h-auto sm:[&_table]:h-full max-sm:[&_tbody_tr]:h-auto sm:[&_tbody_tr]:h-[28px] [&_td]:px-1.5 max-sm:[&_td]:px-2 [&_th]:px-1.5 max-sm:[&_th]:px-2 max-sm:[&_thead_th]:whitespace-normal"
         />
       </div>
     </div>
@@ -143,8 +145,8 @@ function DocExcerpt({
   fields: ReadonlyArray<{ label: string; value: string }>;
 }) {
   return (
-    <div className="border-border bg-background flex h-full min-h-0 min-w-0 flex-col border p-2">
-      {/* Stack title + badge — side-by-side overlaps on ~390px half-cards */}
+    <div className="border-border bg-background flex min-w-0 flex-col border p-2 max-sm:h-auto sm:h-full sm:min-h-0">
+      {/* Stack title + badge — side-by-side overlaps on narrow half-cards */}
       <div className="flex min-w-0 flex-col gap-1">
         <p className="text-foreground min-w-0 text-[10px] leading-tight font-semibold text-pretty">
           {title}
@@ -153,25 +155,28 @@ function DocExcerpt({
           {badge}
         </span>
       </div>
-      <ul className="mt-2 grid min-h-0 flex-1 grid-rows-3 gap-1">
+      <ul className="mt-2 flex min-h-0 flex-col gap-1 max-sm:flex-none sm:min-h-0 sm:flex-1 sm:justify-between">
         {fields.map((field) => (
           <li
             key={field.label}
-            className="border-primary/40 bg-primary/5 flex min-h-[28px] min-w-0 items-center justify-between gap-1.5 border px-1.5 py-1"
+            className="border-primary/40 bg-primary/5 flex min-h-[32px] min-w-0 items-center justify-between gap-2 border px-2 py-1.5 max-sm:min-h-[36px]"
           >
-            <span className="text-muted-foreground shrink-0 text-[9px] leading-none">
+            <span className="text-muted-foreground min-w-0 flex-1 text-[9px] leading-tight break-words">
               {field.label}
             </span>
             <span
               title={field.value}
-              className="text-foreground min-w-0 truncate text-right font-mono text-[10px] leading-none font-semibold tabular-nums"
+              className="text-foreground shrink-0 text-right font-mono text-[10px] leading-none font-semibold whitespace-nowrap tabular-nums"
             >
               {field.value}
             </span>
           </li>
         ))}
       </ul>
-      <p className="text-muted-foreground mt-2 truncate font-mono text-[8px] leading-none">
+      <p
+        title={file}
+        className="text-muted-foreground mt-2 truncate font-mono text-[8px] leading-none"
+      >
         {file}
       </p>
     </div>

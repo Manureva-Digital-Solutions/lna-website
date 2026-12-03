@@ -37,4 +37,26 @@ describe("ExcelGrid", () => {
     expect((cols[2] as HTMLElement).style.width).toBe(`${70 / 3}%`);
     expect((cols[3] as HTMLElement).style.width).toBe(`${70 / 3}%`);
   });
+
+  it("lets compact value cells wrap below sm so long condo text stays visible @390", () => {
+    const { container } = render(
+      <ExcelGrid
+        columns={["Poste", "Résidence des Pins"]}
+        rows={[
+          {
+            label: "Poste",
+            values: ["Entretien parties communes"],
+          },
+        ]}
+        caption="charges.xlsx"
+        compact
+        hideCaption
+      />
+    );
+    expect(screen.getByText("Entretien parties communes")).toBeInTheDocument();
+    expect(screen.getByText("Résidence des Pins")).toBeInTheDocument();
+    const valueTd = container.querySelector("tbody td") as HTMLElement;
+    expect(valueTd.className).toMatch(/whitespace-normal/);
+    expect(valueTd.className).toMatch(/sm:whitespace-nowrap/);
+  });
 });

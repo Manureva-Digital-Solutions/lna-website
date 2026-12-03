@@ -89,10 +89,10 @@ export function ExcelGrid({
   const valueCell = cn(
     "border-gray-30 border align-middle text-right",
     compactAlways
-      ? // Keep amounts on one line; shrink type instead of mid-digit wraps.
-        "h-auto max-w-0 px-1 py-1.5 text-[10px] leading-none whitespace-nowrap sm:px-2 sm:text-[12.5px]"
+      ? // Desktop: keep amounts on one line. @390: wrap long text (e.g. condo item).
+        "h-auto max-w-0 px-1 py-1.5 text-[10px] leading-tight break-normal hyphens-none whitespace-normal sm:px-2 sm:text-[12.5px] sm:leading-none sm:whitespace-nowrap"
       : compactNarrow
-        ? "h-[30px] px-2 whitespace-nowrap max-sm:h-auto max-sm:max-w-0 max-sm:px-1 max-sm:py-1.5 max-sm:text-[10px] max-sm:leading-none"
+        ? "h-[30px] px-2 whitespace-nowrap max-sm:h-auto max-sm:max-w-0 max-sm:px-1 max-sm:py-1.5 max-sm:text-[10px] max-sm:leading-tight max-sm:break-normal max-sm:hyphens-none max-sm:whitespace-normal"
         : "h-[30px] px-2 whitespace-nowrap"
   );
 
