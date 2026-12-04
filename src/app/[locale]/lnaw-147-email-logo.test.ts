@@ -46,7 +46,8 @@ describe("LNAW-147 Repère email logo", () => {
       join(root, "src/lib/transactional-email.ts"),
       "utf8"
     );
-    expect(shell).toMatch(/https:\/\/lnaflow\.com\/brand\/logo-email\.png/);
+    expect(shell).toMatch(/logo-email\.png/);
+    expect(shell).toMatch(/emailLogoUrl/);
     expect(shell).toMatch(/width="160"/);
     expect(shell).toMatch(/height="39"/);
   });

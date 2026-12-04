@@ -6,6 +6,9 @@
  * (logo from the public brand assets, Lemon Tree SAS legal line).
  */
 
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
 import { escapeHtml } from "@/lib/mailer";
@@ -13,6 +16,22 @@ import { escapeHtml } from "@/lib/mailer";
 const catalogs = { en, fr } as const;
 
 export type EmailLocale = keyof typeof catalogs;
+
+/** Absolute path to the shared transactional logo (Repère lockup, LNAW-147). */
+export const EMAIL_LOGO_PATH = join(
+  process.cwd(),
+  "public/brand/logo-email.png"
+);
+
+/**
+ * LNAW-93 — cache-bust so clients/CDN do not keep serving the pre-Repère
+ * document-arrow PNG after deploy (prod was still 3555-byte Nov 2026 asset).
+ */
+export function emailLogoUrl(): string {
+  const bytes = readFileSync(EMAIL_LOGO_PATH);
+  const v = createHash("sha256").update(bytes).digest("hex").slice(0, 10);
+  return `https://lnaflow.com/brand/logo-email.png?v=${v}`;
+}
 
 export function resolveEmailLocale(locale: unknown): EmailLocale {
   return locale === "en" ? "en" : "fr";
@@ -29,6 +48,7 @@ function interpolate(template: string, vars: Record<string, string>): string {
  *  Catalog strings are trusted; only visitor-controlled values are escaped. */
 export function emailShell(bodyHtml: string, locale: EmailLocale): string {
   const brand = catalogs[locale].emails.brand;
+  const logoSrc = emailLogoUrl();
 
   return `
     <div style="margin:0;padding:24px 12px;background:#f1f5f9;">
@@ -37,7 +57,7 @@ export function emailShell(bodyHtml: string, locale: EmailLocale): string {
         <tr>
           <td style="padding:24px 28px 4px 28px;">
             <a href="https://lnaflow.com" style="text-decoration:none;">
-              <img src="https://lnaflow.com/brand/logo-email.png" width="160" height="39" alt="LNA"
+              <img src="${logoSrc}" width="160" height="39" alt="LNA"
                    style="display:block;width:160px;height:auto;border:0;outline:none;text-decoration:none;">
             </a>
             <p style="margin:8px 0 0 0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:12px;color:#94a3b8;">
