@@ -113,8 +113,8 @@ describe("ThreeStepsVisuals (LNAW-123)", () => {
     const template = container.querySelector('[data-step="template"]');
     const documents = container.querySelector('[data-step="documents"]');
     const download = container.querySelector('[data-step="download"]');
-    expect(template?.className).toMatch(/border-\[#e5e7eb\]/);
-    expect(documents?.className).toMatch(/border-\[#e5e7eb\]/);
+    expect(template?.className).toMatch(/border-gray-20/);
+    expect(documents?.className).toMatch(/border-gray-20/);
     expect(download?.className).toMatch(/border-primary/);
     expect(download?.getAttribute("data-active")).toBe("true");
   });

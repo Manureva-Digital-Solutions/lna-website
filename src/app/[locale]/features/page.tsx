@@ -292,7 +292,7 @@ export default async function FeaturesPage({
                         {t(`comparison.rows.${rowKey}.ocr`)}
                       </dd>
                     </div>
-                    <div className="bg-primary/5 grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-3 px-3 py-2.5">
+                    <div className="bg-gray-10 grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-3 px-3 py-2.5">
                       <dt className="text-primary font-semibold">
                         {t("comparison.headerLna")}
                       </dt>
@@ -321,7 +321,7 @@ export default async function FeaturesPage({
                     <th className="text-muted-foreground p-3 text-center font-medium">
                       {t("comparison.headerOcr")}
                     </th>
-                    <th className="text-primary bg-primary/5 p-3 text-center font-semibold">
+                    <th className="text-primary bg-gray-10 p-3 text-center font-semibold">
                       {t("comparison.headerLna")}
                     </th>
                   </tr>
@@ -338,7 +338,7 @@ export default async function FeaturesPage({
                       <td className="text-muted-foreground p-3 text-center">
                         {t(`comparison.rows.${rowKey}.ocr`)}
                       </td>
-                      <td className="bg-primary/5 p-3 text-center font-medium">
+                      <td className="bg-gray-10 p-3 text-center font-medium">
                         {t(`comparison.rows.${rowKey}.lna`)}
                       </td>
                     </tr>

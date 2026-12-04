@@ -128,7 +128,7 @@ export default function DesignSystemPage() {
             {Array.from({ length: 16 }, (_, i) => (
               <div
                 key={i}
-                className="bg-primary/10 text-primary col-span-1 flex h-10 items-center justify-center text-xs"
+                className="bg-gray-10 text-primary col-span-1 flex h-10 items-center justify-center text-xs"
               >
                 {i + 1}
               </div>
