@@ -570,7 +570,7 @@ export function PricingContent() {
                   <h3
                     className={cn(
                       "border-border border-b px-3 py-2.5 text-sm font-semibold",
-                      plan.highlight && "bg-primary/5 text-primary"
+                      plan.highlight && "bg-gray-10 text-primary"
                     )}
                   >
                     {plan.label}
@@ -622,7 +622,7 @@ export function PricingContent() {
                     <th className="px-4 py-3 text-center font-semibold">
                       {t("comparison.headerStarter")}
                     </th>
-                    <th className="border-primary bg-primary/5 px-4 py-3 text-center font-semibold">
+                    <th className="border-primary bg-gray-10 px-4 py-3 text-center font-semibold">
                       {t("comparison.headerProfessional")}
                     </th>
                     <th className="px-4 py-3 text-center font-semibold">
@@ -653,7 +653,7 @@ export function PricingContent() {
                           <td className="px-4 py-2.5 text-center">
                             <CellContent value={row.starter} />
                           </td>
-                          <td className="border-primary/10 bg-primary/[0.02] px-4 py-2.5 text-center">
+                          <td className="border-primary bg-gray-10 px-4 py-2.5 text-center">
                             <CellContent value={row.professional} />
                           </td>
                           <td className="px-4 py-2.5 text-center">

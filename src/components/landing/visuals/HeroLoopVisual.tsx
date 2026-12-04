@@ -380,7 +380,7 @@ export function HeroLoopVisual() {
               </div>
             </div>
 
-            <div className="mx-3.5 mt-3 h-0.5 bg-[#111827] sm:mx-4" />
+            <div className="mx-3.5 mt-3 h-0.5 bg-gray-100 sm:mx-4" />
 
             <div className="flex flex-1 flex-col px-3.5 sm:px-4">
               <p className="text-foreground mt-3 text-[12px] leading-snug font-semibold sm:text-[13px]">
@@ -413,7 +413,7 @@ export function HeroLoopVisual() {
                       i > 0 &&
                         (anyFieldShown ? "border-primary" : "border-border/70"),
                       field.show
-                        ? "text-foreground bg-[#e8eef7]"
+                        ? "text-foreground bg-gray-10"
                         : "bg-card text-muted-foreground"
                     )}
                   >
@@ -584,7 +584,7 @@ export function HeroLoopVisual() {
                               className={cn(
                                 "border-border border-r border-b px-1 py-0.5 text-right transition-colors duration-300 motion-reduce:transition-none",
                                 highlight &&
-                                  "outline-primary bg-[#e8eef7] outline-2 -outline-offset-2"
+                                  "outline-primary bg-gray-10 outline-2 -outline-offset-2"
                               )}
                             >
                               <span

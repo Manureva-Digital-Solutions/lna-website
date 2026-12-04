@@ -157,7 +157,7 @@ function DocExcerpt({
         {fields.map((field) => (
           <li
             key={field.label}
-            className="border-primary/40 bg-primary/5 flex min-h-[28px] min-w-0 items-center justify-between gap-1.5 border px-1.5 py-1"
+            className="border-primary bg-gray-10 flex min-h-[28px] min-w-0 items-center justify-between gap-1.5 border px-1.5 py-1"
           >
             <span className="text-muted-foreground shrink-0 text-[9px] leading-none">
               {field.label}

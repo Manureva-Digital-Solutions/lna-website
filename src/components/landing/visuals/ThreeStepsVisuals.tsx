@@ -21,13 +21,13 @@ const STEPS = ["template", "documents", "download"] as const;
 
 type StepKey = (typeof STEPS)[number];
 
-/** Preview card fill from design markup (near Carbon gray-10). */
-const PREVIEW_BG = "bg-[#f5f5f5]";
-/** Steps 01–02 top rule from design markup. */
-const STEP_RULE_MUTED = "border-[#e5e7eb]";
-/** Deep navy for how-it-works table headers + download CTA (matches step-02 pills). */
-const DEEP_NAVY_BG = "bg-[#19376d]";
-const DEEP_NAVY_BORDER = "border-[#19376d]";
+/** LNAW-156 — Carbon gray-10 / gray-20 / primary (no off-charte hex). */
+const PREVIEW_BG = "bg-gray-10";
+/** Steps 01–02 top rule. */
+const STEP_RULE_MUTED = "border-gray-20";
+/** Primary navy for how-it-works table headers + download CTA. */
+const DEEP_NAVY_BG = "bg-primary";
+const DEEP_NAVY_BORDER = "border-primary";
 
 function ExcelFileGlyph({ className }: { className?: string }) {
   return (
