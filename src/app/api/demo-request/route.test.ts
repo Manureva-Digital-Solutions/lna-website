@@ -115,7 +115,9 @@ describe("POST /api/demo-request", () => {
     expect(ack.subject).toBe(en.emails.demoAcknowledgement.subject);
     expect(ack.html).toContain("Hi Ada Broker,");
     expect(ack.html).toMatch(/within 24 hours/i);
-    expect(ack.html).toContain("https://lnaflow.com/brand/logo-email.png");
+    expect(ack.html).toMatch(
+      /https:\/\/lnaflow\.com\/brand\/logo-email\.png\?v=[a-f0-9]{10}/
+    );
     expect(ack.html).toContain("Lemon Tree SAS");
   });
 

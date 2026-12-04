@@ -3,6 +3,7 @@ import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
 import {
   demoAcknowledgementEmail,
+  emailLogoUrl,
   emailShell,
   newsletterConfirmationEmail,
   resolveEmailLocale,
@@ -33,7 +34,10 @@ describe("transactional-email", () => {
 
   it("builds a branded shell with LNA logo and Lemon Tree legal line", () => {
     const html = emailShell("<p>Body</p>", "en");
-    expect(html).toContain("https://lnaflow.com/brand/logo-email.png");
+    expect(html).toContain(emailLogoUrl());
+    expect(html).toMatch(
+      /https:\/\/lnaflow\.com\/brand\/logo-email\.png\?v=[a-f0-9]{10}/
+    );
     expect(html).toContain("Lemon Tree SAS");
     expect(html).toContain(en.emails.brand.tagline);
     expect(html).toContain("Body");
@@ -49,7 +53,7 @@ describe("transactional-email", () => {
     expect(html).toContain(en.emails.demoAcknowledgement.heading);
     expect(html).toMatch(/within 24 hours/i);
     expect(html).toContain(en.emails.demoAcknowledgement.signoff);
-    expect(html).toContain("https://lnaflow.com/brand/logo-email.png");
+    expect(html).toContain(emailLogoUrl());
   });
 
   it("builds the demo acknowledgement in FR", () => {
@@ -76,5 +80,7 @@ describe("transactional-email", () => {
     expect(frMail.subject).toBe(fr.emails.newsletterConfirmation.subject);
     expect(enMail.html).toContain(en.emails.newsletterConfirmation.heading);
     expect(frMail.html).toContain(fr.emails.newsletterConfirmation.heading);
+    expect(enMail.html).toContain(emailLogoUrl());
+    expect(frMail.html).toContain(emailLogoUrl());
   });
 });
