@@ -112,6 +112,10 @@ function getServerSnapshot(): string {
   return "unknown";
 }
 
+/**
+ * LNAW-12 — CNIL bar: compact full-width strip (56–64 px), never a floating
+ * card over hero/CTAs. Text actions only; refuse (Essentiels) as easy as accept.
+ */
 export function CookieConsent() {
   const t = useTranslations("common");
   const consent = useSyncExternalStore(
@@ -143,18 +147,39 @@ export function CookieConsent() {
   if (!visible) return null;
 
   return (
-    <div className="bg-card border-border fixed right-0 bottom-0 left-0 z-50 border-t p-4 shadow-none sm:right-auto sm:bottom-4 sm:left-4 sm:max-w-sm sm:rounded-none sm:border">
-      <p className="text-sm font-semibold">{t("cookieConsent.heading")}</p>
-      <p className="text-muted-foreground mt-1 text-xs">
-        {t("cookieConsent.description")}
-      </p>
-      <div className="mt-3 flex gap-2">
-        <Button size="sm" onClick={() => accept("all")}>
-          {t("cookieConsent.acceptAll")}
-        </Button>
-        <Button variant="outline" size="sm" onClick={() => accept("essential")}>
-          {t("cookieConsent.essentialOnly")}
-        </Button>
+    <div
+      id="cookie-consent-banner"
+      data-cookie-consent
+      role="region"
+      aria-label={t("cookieConsent.ariaLabel")}
+      className="border-gray-20 text-foreground fixed inset-x-0 bottom-0 z-50 border-t bg-white"
+    >
+      <div className="mx-auto flex h-14 max-h-16 w-full items-center gap-3 px-4 sm:px-6">
+        <p className="text-foreground min-w-0 flex-1 truncate text-sm leading-5">
+          {t("cookieConsent.message")}
+        </p>
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <Button
+            type="button"
+            variant="ghost"
+            size="xs"
+            data-cookie-consent-accept
+            className="text-primary h-8 shrink-0 px-2 sm:px-3"
+            onClick={() => accept("all")}
+          >
+            {t("cookieConsent.acceptAll")}
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="xs"
+            data-cookie-consent-essential
+            className="text-foreground h-8 shrink-0 px-2 sm:px-3"
+            onClick={() => accept("essential")}
+          >
+            {t("cookieConsent.essentialOnly")}
+          </Button>
+        </div>
       </div>
     </div>
   );
