@@ -9,7 +9,7 @@ const root = process.cwd();
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 
 describe("LNAW-12 Plausible + CNIL cookie consent", () => {
-  it("ships Plausible loader gated on full consent with lnaflow.com domain", () => {
+  it("ships Plausible loader gated on full consent; domain from env or lnaflow SITE_URL", () => {
     expect(
       existsSync(
         join(root, "src/components/integrations/PlausibleAnalytics.tsx")
@@ -19,6 +19,8 @@ describe("LNAW-12 Plausible + CNIL cookie consent", () => {
       "src/components/integrations/PlausibleAnalytics.tsx"
     );
     expect(plausible).toMatch(/NEXT_PUBLIC_PLAUSIBLE_DOMAIN/);
+    expect(plausible).toMatch(/NEXT_PUBLIC_SITE_URL/);
+    expect(plausible).toMatch(/resolvePlausibleDomain/);
     expect(plausible).toMatch(/consent !== "all"/);
     expect(plausible).toMatch(/lnaflow\.com/);
     expect(plausible).toMatch(/plausible\.io\/js\/script\.js/);
@@ -42,15 +44,16 @@ describe("LNAW-12 Plausible + CNIL cookie consent", () => {
     expect(consent).toMatch(/data-cookie-consent/);
     expect(consent).toMatch(/id="cookie-consent-banner"/);
     expect(consent).toMatch(/border-gray-20/);
-    expect(consent).toMatch(/h-14/);
-    expect(consent).toMatch(/max-h-16/);
+    expect(consent).toMatch(/min-h-14/);
     expect(consent).toMatch(/inset-x-0 bottom-0/);
+    // 390px: message must wrap (no truncate) so the bar text is not cut off.
+    expect(consent).not.toMatch(/\btruncate\b/);
     expect(consent).not.toMatch(/sm:max-w-sm/);
     expect(consent).not.toMatch(/sm:bottom-4/);
     expect(consent).not.toMatch(/sm:left-4/);
 
-    // Gilbert 03-Dec visual review: short text actions « S’abonner » / « Essentiels ».
-    expect(fr.common.cookieConsent.acceptAll).toBe("S’abonner");
+    // Gilbert #89: accept must read « Accepter », not « S’abonner ».
+    expect(fr.common.cookieConsent.acceptAll).toBe("Accepter");
     expect(fr.common.cookieConsent.essentialOnly).toBe("Essentiels");
     expect(en.common.cookieConsent.acceptAll).toBe("Accept");
     expect(en.common.cookieConsent.essentialOnly).toBe("Essential");
@@ -75,9 +78,10 @@ describe("LNAW-12 Plausible + CNIL cookie consent", () => {
     expect(pricing).toMatch(/ANALYTICS_EVENTS\.pricingCta/);
   });
 
-  it("replaces GA env with Plausible in .env.example", () => {
+  it("replaces GA env with Plausible in .env.example (domain commented out)", () => {
     const env = read(".env.example");
-    expect(env).toMatch(/NEXT_PUBLIC_PLAUSIBLE_DOMAIN=lnaflow\.com/);
+    expect(env).toMatch(/#\s*NEXT_PUBLIC_PLAUSIBLE_DOMAIN=/);
+    expect(env).not.toMatch(/^NEXT_PUBLIC_PLAUSIBLE_DOMAIN=/m);
     expect(env).not.toMatch(/NEXT_PUBLIC_GA_MEASUREMENT_ID/);
   });
 });
