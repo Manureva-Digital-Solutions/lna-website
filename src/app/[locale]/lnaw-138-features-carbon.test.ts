@@ -30,19 +30,18 @@ describe("LNAW-138 Features Carbon mocks", () => {
     }
   });
 
-  it("wires locale PNG paths for all five slots; access is distinct", () => {
+  it("wires ProductLoop for all five slots; access is distinct (LNAW-140)", () => {
     const page = read("src/app/[locale]/features/page.tsx");
-    expect(page).toMatch(/featureScreenshotSrc/);
-    expect(page).toMatch(/screenshot-\$\{slug\}\.png/);
+    expect(page).toMatch(/ProductLoop/);
+    expect(page).toMatch(/productLoopSources/);
     expect(page).toMatch(/documentManagement:\s*"library"/);
     expect(page).toMatch(/dataExtraction:\s*"extraction"/);
     expect(page).toMatch(/templateMapping:\s*"mapping"/);
     expect(page).toMatch(/exportAudit:\s*"export"/);
-    expect(page).toMatch(/featureScreenshotSrc\(locale,\s*"access"\)/);
+    expect(page).toMatch(/productLoopSources\(locale,\s*"access"\)/);
     expect(page).toMatch(/min-w-0/);
     expect(page).toMatch(/width=\{1600\}/);
     expect(page).toMatch(/height=\{1000\}/);
-    expect(page).toMatch(/sizes="/);
     expect(page).not.toMatch(/screenshot-dashboard/);
     expect(page).not.toMatch(/VideoEmbed|youtube\.com|dQw4w9WgXcQ/);
   });
