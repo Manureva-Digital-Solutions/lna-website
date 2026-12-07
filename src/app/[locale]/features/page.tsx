@@ -3,11 +3,11 @@ import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
+import { ProductLoop } from "@/components/media/ProductLoop";
 import {
-  ProductLoop,
   productLoopSources,
   type ProductLoopId,
-} from "@/components/media/ProductLoop";
+} from "@/components/media/product-loop-sources";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { pageAlternates, pageShareMeta } from "@/lib/seo";
 

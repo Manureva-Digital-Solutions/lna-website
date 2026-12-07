@@ -9,10 +9,8 @@ import { BeforeAfterExcel } from "@/components/landing/visuals/BeforeAfterExcel"
 import { RoleClassification } from "@/components/landing/visuals/RoleClassification";
 import { FilledComparisonSheet } from "@/components/landing/visuals/FilledComparisonSheet";
 import { ExportGate } from "@/components/landing/visuals/ExportGate";
-import {
-  ProductLoop,
-  productLoopSources,
-} from "@/components/media/ProductLoop";
+import { ProductLoop } from "@/components/media/ProductLoop";
+import { productLoopSources } from "@/components/media/product-loop-sources";
 import { appUrls } from "@/lib/app-urls";
 
 /**
