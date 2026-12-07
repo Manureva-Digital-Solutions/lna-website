@@ -42,7 +42,7 @@ jobs:
     environment: staging
     steps:
       - name: Pull, build and reload on the server
-        uses: appleboy/ssh-action@v1.2.0
+        uses: appleboy/ssh-action@7eaf76671a0d7eec5d98ee897acda4f968735a17 # v1.2.0
         env:
           DEPLOY_BASIC_AUTH: ${{ secrets.STAGING_BASIC_AUTH }}
           PUBLIC_BEHIND_BASIC_AUTH: "1"
