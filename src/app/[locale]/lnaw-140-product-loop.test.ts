@@ -8,8 +8,10 @@ const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 const MAX_BYTES = 2.5 * 1024 * 1024;
 
 /**
- * LNAW-140 — ProductLoop + six FR/EN loops, wired into Features mocks and
- * the home « Ce que vous obtenez » frame (BenefitBands).
+ * LNAW-140 — ProductLoop + six FR/EN loops, wired into Features mocks.
+ * Home BenefitBands keeps HTML tiles (BeforeAfterExcel / RoleClassification);
+ * the frame-ce-que-vous-obtenez pack ships but is not mounted there (avoids
+ * duplicating the same story as a static loop above the tiles).
  */
 describe("LNAW-140 product loop assets and guards", () => {
   it("ships mp4, webm, gif, and poster for all six loops in FR and EN", () => {
@@ -69,11 +71,13 @@ describe("LNAW-140 product loop assets and guards", () => {
     expect(page).not.toMatch(/youtube\.com|dQw4w9WgXcQ/);
   });
 
-  it("wires the home BenefitBands frame to frame-ce-que-vous-obtenez", () => {
+  it("keeps BenefitBands on HTML tiles (no ProductLoop frame duplicate)", () => {
     const bands = read("src/components/landing/BenefitBands.tsx");
-    expect(bands).toMatch(/ProductLoop/);
-    expect(bands).toMatch(/frame-ce-que-vous-obtenez/);
-    expect(bands).toMatch(/data-home-product-frame/);
+    expect(bands).toMatch(/BeforeAfterExcel/);
+    expect(bands).toMatch(/RoleClassification/);
+    expect(bands).not.toMatch(
+      /ProductLoop|frame-ce-que-vous-obtenez|data-home-product-frame/
+    );
     expect(bands).not.toMatch(/VideoEmbed|youtube\.com/);
   });
 });
