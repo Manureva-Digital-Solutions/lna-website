@@ -127,6 +127,7 @@ describe("checkRateLimit", () => {
 
     expect(checkRateLimit("newsletter", request, NOW).ok).toBe(false);
     expect(checkRateLimit("demo-request", request, NOW).ok).toBe(true);
+    expect(checkRateLimit("contact", request, NOW).ok).toBe(true);
   });
 
   it("keeps a separate bucket per IP", () => {
