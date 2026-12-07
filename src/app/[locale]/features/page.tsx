@@ -1,9 +1,13 @@
-import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
+import {
+  ProductLoop,
+  productLoopSources,
+  type ProductLoopId,
+} from "@/components/media/ProductLoop";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { pageAlternates, pageShareMeta } from "@/lib/seo";
 
@@ -37,19 +41,13 @@ function featureIndexLabel(index: number) {
   return String(index + 1).padStart(2, "0");
 }
 
-/** LNAW-138 — Carbon mocks per locale (slots 3–7). Static SVG first; loops later (LNAW-140). */
-const featureScreenshotSlugs: Record<FeatureKey, string> = {
+/** LNAW-138/140 — Carbon product loops (slots 3–7) via ProductLoop. */
+const featureLoopIds: Record<FeatureKey, ProductLoopId> = {
   documentManagement: "library",
   dataExtraction: "extraction",
   templateMapping: "mapping",
   exportAudit: "export",
 };
-
-function featureScreenshotSrc(locale: string, slug: string) {
-  const folder = locale === "fr" ? "fr" : "en";
-  // Prefer PNG: SVG-as-<img> skips @font-face and fallback fonts collide.
-  return `/illustrations/screenshots/${folder}/screenshot-${slug}.png`;
-}
 
 const featureIds: Record<FeatureKey, string> = {
   documentManagement: "document-management",
@@ -193,16 +191,11 @@ export default async function FeaturesPage({
                   delay={0.2}
                   className={`min-w-0 overflow-hidden ${i % 2 === 1 ? "lg:order-1" : ""}`}
                 >
-                  <Image
-                    src={featureScreenshotSrc(
-                      locale,
-                      featureScreenshotSlugs[key]
-                    )}
+                  <ProductLoop
+                    {...productLoopSources(locale, featureLoopIds[key])}
                     alt={t(`${key}.headline`)}
                     width={1600}
                     height={1000}
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="border-border h-auto w-full max-w-full rounded-none border shadow-none"
                   />
                 </AnimateIn>
               </div>
@@ -235,13 +228,11 @@ export default async function FeaturesPage({
               </ul>
             </AnimateIn>
             <AnimateIn delay={0.2} className="min-w-0 overflow-hidden">
-              <Image
-                src={featureScreenshotSrc(locale, "access")}
+              <ProductLoop
+                {...productLoopSources(locale, "access")}
                 alt={t("userManagement.headline")}
                 width={1600}
                 height={1000}
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="border-border h-auto w-full max-w-full rounded-none border shadow-none"
               />
             </AnimateIn>
           </div>

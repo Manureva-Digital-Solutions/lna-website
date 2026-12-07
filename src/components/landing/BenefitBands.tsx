@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -9,6 +9,10 @@ import { BeforeAfterExcel } from "@/components/landing/visuals/BeforeAfterExcel"
 import { RoleClassification } from "@/components/landing/visuals/RoleClassification";
 import { FilledComparisonSheet } from "@/components/landing/visuals/FilledComparisonSheet";
 import { ExportGate } from "@/components/landing/visuals/ExportGate";
+import {
+  ProductLoop,
+  productLoopSources,
+} from "@/components/media/ProductLoop";
 import { appUrls } from "@/lib/app-urls";
 
 /**
@@ -42,6 +46,7 @@ function FeatureTile({
 export function BenefitBands() {
   const t = useTranslations("home.bands");
   const tHero = useTranslations("home.hero");
+  const locale = useLocale();
 
   return (
     <Section>
@@ -51,6 +56,21 @@ export function BenefitBands() {
           <h2 className="text-h2 text-foreground mb-8 md:mb-12">
             {t("heading")}
           </h2>
+        </AnimateIn>
+
+        {/* LNAW-140 / LNAW-139 — section frame loop (not a 6th Features slot). */}
+        <AnimateIn>
+          <div
+            data-home-product-frame
+            className="border-border mb-8 max-w-full min-w-0 overflow-hidden border md:mb-12"
+          >
+            <ProductLoop
+              {...productLoopSources(locale, "frame-ce-que-vous-obtenez")}
+              alt={t("heading")}
+              width={1600}
+              height={1000}
+            />
+          </div>
         </AnimateIn>
 
         <AnimateIn>
