@@ -954,6 +954,10 @@
       "acceptAll": "Accept All",
       "essentialOnly": "Essential Only"
     },
+    "productLoop": {
+      "pause": "Pause animation",
+      "play": "Play animation"
+    },
     "requestDemo": "Request a Demo"
   },
   "demoForm": {

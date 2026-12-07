@@ -1,11 +1,10 @@
-/** Six product loops shipped under public/animations/{fr,en}/ (LNAW-140). */
+/** Five Features product loops under public/animations/{fr,en}/ (LNAW-140). */
 export const PRODUCT_LOOP_IDS = [
   "library",
   "extraction",
   "mapping",
   "export",
   "access",
-  "frame-ce-que-vous-obtenez",
 ] as const;
 
 export type ProductLoopId = (typeof PRODUCT_LOOP_IDS)[number];

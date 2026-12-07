@@ -8,13 +8,13 @@ const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 const MAX_BYTES = 2.5 * 1024 * 1024;
 
 /**
- * LNAW-140 — ProductLoop + six FR/EN loops, wired into Features mocks.
- * Home BenefitBands keeps HTML tiles (BeforeAfterExcel / RoleClassification);
- * the frame-ce-que-vous-obtenez pack ships but is not mounted there (avoids
- * duplicating the same story as a static loop above the tiles).
+ * LNAW-140 — ProductLoop + five FR/EN Features loops.
+ * Home BenefitBands keeps HTML tiles (no frame-ce-que-vous-obtenez assets).
  */
 describe("LNAW-140 product loop assets and guards", () => {
-  it("ships mp4, webm, gif, and poster for all six loops in FR and EN", () => {
+  it("ships mp4, webm, gif, and poster for five Features loops in FR and EN", () => {
+    expect(PRODUCT_LOOP_IDS).toHaveLength(5);
+    expect(PRODUCT_LOOP_IDS).not.toContain("frame-ce-que-vous-obtenez");
     for (const locale of ["fr", "en"] as const) {
       for (const loop of PRODUCT_LOOP_IDS) {
         const dir = join(root, "public/animations", locale);
@@ -34,10 +34,20 @@ describe("LNAW-140 product loop assets and guards", () => {
           }
         }
       }
+      expect(
+        existsSync(
+          join(
+            root,
+            "public/animations",
+            locale,
+            "frame-ce-que-vous-obtenez-poster.png"
+          )
+        )
+      ).toBe(false);
     }
   });
 
-  it("defines ProductLoop separately from VideoEmbed", () => {
+  it("defines ProductLoop separately from VideoEmbed with pause + SSR poster", () => {
     const loop = read("src/components/media/ProductLoop.tsx");
     const embed = read("src/components/media/VideoEmbed.tsx");
     expect(loop).toMatch(/export function ProductLoop/);
@@ -45,6 +55,9 @@ describe("LNAW-140 product loop assets and guards", () => {
     expect(loop).toMatch(/autoPlay/);
     expect(loop).toMatch(/playsInline/);
     expect(loop).toMatch(/useReducedMotion/);
+    expect(loop).toMatch(/useHasMounted/);
+    expect(loop).toMatch(/!mounted \|\| prefersReduced === true/);
+    expect(loop).toMatch(/data-product-loop-pause/);
     expect(loop).toMatch(/type=\"video\/webm\"/);
     expect(loop).toMatch(/type=\"video\/mp4\"/);
     expect(loop).toMatch(/poster/);

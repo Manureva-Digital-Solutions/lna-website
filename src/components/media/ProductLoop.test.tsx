@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, fireEvent } from "@testing-library/react";
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import {
   ProductLoop,
@@ -9,6 +9,7 @@ import { renderWithIntl } from "@/test/render";
 
 const reducedMotionState = { current: false as boolean | null };
 const videoSupportState = { current: true };
+const mountedState = { current: true };
 
 vi.mock("framer-motion", async () => {
   const actual =
@@ -19,6 +20,10 @@ vi.mock("framer-motion", async () => {
   };
 });
 
+vi.mock("@/lib/use-has-mounted", () => ({
+  useHasMounted: () => mountedState.current,
+}));
+
 vi.mock("@/components/media/detect-video-support", () => ({
   detectVideoSupport: () => videoSupportState.current,
 }));
@@ -27,31 +32,29 @@ describe("ProductLoop (LNAW-140)", () => {
   beforeEach(() => {
     reducedMotionState.current = false;
     videoSupportState.current = true;
+    mountedState.current = true;
   });
 
   afterEach(() => {
     vi.clearAllMocks();
   });
 
-  it("is not VideoEmbed and builds locale animation paths for all six loops", () => {
+  it("is not VideoEmbed and builds locale animation paths for five Features loops", () => {
     expect(PRODUCT_LOOP_IDS).toEqual([
       "library",
       "extraction",
       "mapping",
       "export",
       "access",
-      "frame-ce-que-vous-obtenez",
     ]);
     const en = productLoopSources("en", "library");
     expect(en.webmSrc).toBe("/animations/en/library.webm");
     expect(en.mp4Src).toBe("/animations/en/library.mp4");
     expect(en.posterSrc).toBe("/animations/en/library-poster.png");
     expect(en.gifSrc).toBe("/animations/en/library.gif");
-    const fr = productLoopSources("fr", "frame-ce-que-vous-obtenez");
-    expect(fr.webmSrc).toBe("/animations/fr/frame-ce-que-vous-obtenez.webm");
   });
 
-  it("renders muted looping autoplay video with WebM then MP4 and poster", () => {
+  it("renders muted looping autoplay video with WebM then MP4, poster, and pause", () => {
     const { container } = renderWithIntl(
       <ProductLoop
         {...productLoopSources("en", "extraction")}
@@ -76,6 +79,24 @@ describe("ProductLoop (LNAW-140)", () => {
     expect(sources[0]).toHaveAttribute("type", "video/webm");
     expect(sources[1]).toHaveAttribute("src", "/animations/en/extraction.mp4");
     expect(sources[1]).toHaveAttribute("type", "video/mp4");
+
+    const pause = screen.getByRole("button", { name: /Pause animation/i });
+    expect(pause).toHaveAttribute("data-product-loop-pause");
+    expect(pause).toHaveAttribute("aria-pressed", "false");
+  });
+
+  it("renders poster on the server / before hydration (no video start)", () => {
+    mountedState.current = false;
+    renderWithIntl(
+      <ProductLoop
+        {...productLoopSources("en", "library")}
+        alt="Library still"
+      />
+    );
+    const img = screen.getByAltText("Library still");
+    expect(img).toHaveAttribute("data-product-loop", "still");
+    expect(document.querySelector('[data-product-loop="video"]')).toBeNull();
+    expect(document.querySelector("[data-product-loop-pause]")).toBeNull();
   });
 
   it("shows a static poster when prefers-reduced-motion is set", () => {
@@ -109,5 +130,11 @@ describe("ProductLoop (LNAW-140)", () => {
     expect(img).toHaveAttribute("src", "/animations/en/export.gif");
     expect(img).toHaveAttribute("data-product-loop", "gif");
     expect(document.querySelector('[data-product-loop="video"]')).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: /Pause animation/i }));
+    expect(screen.getByAltText("Export gif fallback")).toHaveAttribute(
+      "src",
+      "/animations/en/export-poster.png"
+    );
   });
 });
