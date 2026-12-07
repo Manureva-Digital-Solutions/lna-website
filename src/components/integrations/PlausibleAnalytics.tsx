@@ -10,11 +10,14 @@ import { captureUtmFromLocation } from "@/lib/analytics";
 
 /**
  * LNAW-12 — Plausible Cloud (EU). Script loads only after full cookie consent.
- * Set NEXT_PUBLIC_PLAUSIBLE_DOMAIN to the site domain Gilbert configures
- * (e.g. lnaflow.com). Optional NEXT_PUBLIC_PLAUSIBLE_SCRIPT_SRC overrides
- * the default https://plausible.io/js/script.js.
+ * Domain confirmed by Gilbert (07-Dec): lnaflow.com.
+ * Optional NEXT_PUBLIC_PLAUSIBLE_DOMAIN overrides the default; optional
+ * NEXT_PUBLIC_PLAUSIBLE_SCRIPT_SRC overrides https://plausible.io/js/script.js.
+ *
+ * NEXT_PUBLIC_* is inlined at `next build` — changing env requires a rebuild.
  */
-const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN?.trim();
+const PLAUSIBLE_DOMAIN =
+  process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN?.trim() || "lnaflow.com";
 const PLAUSIBLE_SCRIPT_SRC =
   process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_SRC?.trim() ||
   "https://plausible.io/js/script.js";
@@ -48,13 +51,13 @@ export function PlausibleAnalytics() {
     captureUtmFromLocation();
   }, []);
 
-  if (!PLAUSIBLE_DOMAIN) return null;
   if (consent !== "all") return null;
 
   return (
     <Script
       defer
       data-domain={PLAUSIBLE_DOMAIN}
+      data-plausible-status="loading"
       src={PLAUSIBLE_SCRIPT_SRC}
       strategy="afterInteractive"
     />

@@ -949,10 +949,12 @@
   "common": {
     "skipToContent": "Skip to content",
     "cookieConsent": {
+      "ariaLabel": "Cookie consent",
       "heading": "We value your privacy",
       "description": "We use cookies to enhance your experience and analyze site usage. You can accept all cookies or choose essential-only.",
-      "acceptAll": "Accept All",
-      "essentialOnly": "Essential Only"
+      "message": "Analytics cookies (Plausible): accept or keep essentials only.",
+      "acceptAll": "Accept",
+      "essentialOnly": "Essential"
     },
     "requestDemo": "Request a Demo"
   },
