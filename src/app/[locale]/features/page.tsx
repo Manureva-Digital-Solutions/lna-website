@@ -87,7 +87,7 @@ export default async function FeaturesPage({
   return (
     <>
       {/* LNAW-151 — interior hero: pt 4rem / pb 3rem under fixed header */}
-      <Section className="overflow-hidden pt-10 pb-12 md:pt-16 md:pb-12">
+      <Section className="overflow-hidden pt-10 pb-6 md:pt-16 md:pb-6">
         <Container className="text-center">
           <AnimateIn>
             <h1 className="text-hero text-foreground mx-auto max-w-4xl text-balance">
@@ -100,7 +100,7 @@ export default async function FeaturesPage({
             </p>
           </AnimateIn>
           <AnimateIn delay={0.2}>
-            <div className="mt-6 flex flex-col items-stretch justify-center gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center">
+            <div className="mt-6 flex w-full flex-col items-stretch justify-center gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center">
               <LinkButton
                 size="lg"
                 className="w-full px-6 min-[480px]:w-auto"
@@ -123,21 +123,21 @@ export default async function FeaturesPage({
           <AnimateIn delay={0.3}>
             <nav
               data-features-toc
-              className="mt-8 flex flex-wrap justify-start gap-x-6 gap-y-3"
+              className="mt-12 mb-0 flex flex-wrap justify-center gap-x-6 gap-y-3"
               aria-label={t("navLabel")}
             >
               {featureKeys.map((key) => (
                 <a
                   key={featureIds[key]}
                   href={`#${featureIds[key]}`}
-                  className="text-foreground border-foreground/25 hover:border-foreground border-b pb-0.5 text-sm underline-offset-4 transition-colors hover:underline"
+                  className="text-foreground border-foreground/25 hover:border-foreground border-b pb-0.5 text-sm no-underline transition-colors"
                 >
                   {t(`${key}.label`)}
                 </a>
               ))}
               <a
                 href="#user-management"
-                className="text-foreground border-foreground/25 hover:border-foreground border-b pb-0.5 text-sm underline-offset-4 transition-colors hover:underline"
+                className="text-foreground border-foreground/25 hover:border-foreground border-b pb-0.5 text-sm no-underline transition-colors"
               >
                 {t("userManagement.label")}
               </a>
