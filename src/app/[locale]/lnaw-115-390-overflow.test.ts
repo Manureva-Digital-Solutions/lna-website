@@ -79,6 +79,9 @@ describe("LNAW-115 390px overflow containment", () => {
     expect(features).toContain("data-features-comparison-table");
     expect(features).not.toContain("min-w-[36rem]");
     expect(features).toMatch(/flex-col[\s\S]*min-\[480px\]:flex-row/);
-    expectClasses(features, ["h-auto", "w-full", "max-w-full", "min-w-0"]);
+    // Grid cells stay min-w-0; media sizing lives on ProductLoop (LNAW-140).
+    expectClasses(features, ["min-w-0", "ProductLoop"]);
+    const loop = read("src/components/media/ProductLoop.tsx");
+    expectClasses(loop, ["h-auto", "w-full", "max-w-full"]);
   });
 });
