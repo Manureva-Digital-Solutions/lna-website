@@ -1,5 +1,6 @@
 /**
- * Process-local rate limiter for the public form routes (demo-request, newsletter).
+ * Process-local rate limiter for the public form routes
+ * (demo-request, newsletter, contact — LNAW-120 / LNAW-132).
  *
  * WHY IN MEMORY: the vitrine runs as ONE Node process — a single named pm2
  * process (`lna-vitrine`) in production and a single systemd unit on staging —
@@ -38,7 +39,7 @@
 
 import { NextResponse } from "next/server";
 
-export type RateLimitScope = "demo-request" | "newsletter";
+export type RateLimitScope = "demo-request" | "newsletter" | "contact";
 
 export const DEFAULT_RATE_LIMIT_MAX = 5;
 export const DEFAULT_RATE_LIMIT_WINDOW_MS = 60_000;

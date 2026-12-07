@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server";
 import { mailConfigured, escapeHtml, sendMail } from "@/lib/mailer";
+import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  // LNAW-132 — reuse the shared LNAW-120 limiter (same bucket contract as
+  // demo-request / newsletter). Throttle before body parse and SMTP.
+  const limit = checkRateLimit("contact", request);
+  if (!limit.ok) return rateLimitResponse(limit.retryAfterSeconds);
+
   try {
     const body = await request.json();
     const { name, email, reason, message } = body;
