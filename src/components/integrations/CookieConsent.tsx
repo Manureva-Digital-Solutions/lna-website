@@ -154,8 +154,8 @@ export function CookieConsent() {
       aria-label={t("cookieConsent.ariaLabel")}
       className="border-gray-20 text-foreground fixed inset-x-0 bottom-0 z-50 border-t bg-white"
     >
-      <div className="mx-auto flex h-14 max-h-16 w-full items-center gap-3 px-4 sm:px-6">
-        <p className="text-foreground min-w-0 flex-1 truncate text-sm leading-5">
+      <div className="mx-auto flex min-h-14 w-full items-center gap-3 px-4 py-2 sm:px-6">
+        <p className="text-foreground min-w-0 flex-1 text-sm leading-5">
           {t("cookieConsent.message")}
         </p>
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
