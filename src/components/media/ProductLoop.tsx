@@ -5,41 +5,14 @@ import { useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useHasMounted } from "@/lib/use-has-mounted";
 import { detectVideoSupport } from "@/components/media/detect-video-support";
+import type { ProductLoopSources } from "@/components/media/product-loop-sources";
 
-/** Six product loops shipped under public/animations/{fr,en}/ (LNAW-140). */
-export const PRODUCT_LOOP_IDS = [
-  "library",
-  "extraction",
-  "mapping",
-  "export",
-  "access",
-  "frame-ce-que-vous-obtenez",
-] as const;
-
-export type ProductLoopId = (typeof PRODUCT_LOOP_IDS)[number];
-
-export type ProductLoopSources = {
-  webmSrc: string;
-  mp4Src: string;
-  posterSrc: string;
-  gifSrc: string;
-  /** Optional still for reduced-motion; defaults to poster. */
-  stillSrc?: string;
-};
-
-export function productLoopSources(
-  locale: string,
-  loop: ProductLoopId
-): ProductLoopSources {
-  const folder = locale === "fr" ? "fr" : "en";
-  const base = `/animations/${folder}/${loop}`;
-  return {
-    webmSrc: `${base}.webm`,
-    mp4Src: `${base}.mp4`,
-    posterSrc: `${base}-poster.png`,
-    gifSrc: `${base}.gif`,
-  };
-}
+export {
+  PRODUCT_LOOP_IDS,
+  productLoopSources,
+  type ProductLoopId,
+  type ProductLoopSources,
+} from "@/components/media/product-loop-sources";
 
 export type ProductLoopProps = ProductLoopSources & {
   alt: string;
