@@ -94,7 +94,8 @@
       "ctaPrimary": "Tester sur mes documents",
       "ctaNote": "Vous créez un compte, puis vous déposez vos premiers documents.",
       "visual": {
-        "description": "Animation : un devis d'assurance emprunteur à gauche ; le taux, le coût total et la quotité se surlignent un à un, rejoignent les cellules Excel correspondantes, puis les colonnes des autres émetteurs se remplissent ; les compteurs atteignent Documents lus 4/4 et Champs remplis 9 ; Télécharger Excel apparaît.",
+        "description": "Vidéo en boucle : trois devis PDF sont lus et reportés dans un tableau Excel comparatif.",
+        "videoAlt": "Démonstration illustrative : trois devis PDF lus et reportés dans un tableau Excel comparatif",
         "provenance": "Démo illustrative : émetteurs fictifs et valeurs d'exemple. Pas une extraction client réelle."
       },
       "loop": {

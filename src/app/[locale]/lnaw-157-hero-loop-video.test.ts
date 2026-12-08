@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+const root = process.cwd();
+const read = (rel: string) => readFileSync(join(root, rel), "utf8");
+
+/**
+ * LNAW-157 — homepage hero uses locale looping video (not HTML demo panel).
+ */
+describe("LNAW-157 hero loop video", () => {
+  it("wires Hero to HeroLoopVisual without the old gray HTML demo chrome padding", () => {
+    const hero = read("src/components/landing/Hero.tsx");
+    expect(hero).toMatch(/HeroLoopVisual/);
+    expect(hero).toMatch(/LNAW-157/);
+    expect(hero).not.toMatch(/pt-5 sm:p-4 sm:pt-6 md:p-5 md:pt-7/);
+  });
+
+  it("implements scripted play, pause control, and reduced-motion poster", () => {
+    const src = read("src/components/landing/visuals/HeroLoopVisual.tsx");
+    expect(src).toMatch(/heroLoopSources/);
+    expect(src).toMatch(/IntersectionObserver/);
+    expect(src).toMatch(/prefersReduced|useReducedMotion/);
+    expect(src).toMatch(/data-hero-loop-pause/);
+    expect(src).toMatch(/aria-hidden="true"/);
+    expect(src).toMatch(/aspect-\[938\/588\]/);
+    expect(src).not.toMatch(/\bautoPlay\b/);
+    expect(src).not.toMatch(/DEMO_FILLED|HERO_LOOP_PHASE_MS|ExcelGrid/);
+  });
+
+  it("ships FR/EN media under 5 MB each", () => {
+    const max = 5 * 1024 * 1024;
+    for (const lang of ["fr", "en"] as const) {
+      for (const ext of ["webm", "mp4"] as const) {
+        const rel = `public/media/lna-hero-loop-v3-${lang}.${ext}`;
+        expect(existsSync(join(root, rel)), rel).toBe(true);
+        expect(statSync(join(root, rel)).size, rel).toBeLessThan(max);
+      }
+      const poster = `public/media/lna-hero-loop-v3-${lang}-poster.png`;
+      expect(existsSync(join(root, poster)), poster).toBe(true);
+    }
+  });
+});

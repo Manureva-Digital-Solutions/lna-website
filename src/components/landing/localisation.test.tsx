@@ -1,5 +1,5 @@
-import { screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, screen, within } from "@testing-library/react";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { Hero } from "@/components/landing/Hero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { UseCases } from "@/components/landing/UseCases";
@@ -8,6 +8,11 @@ import { Footer } from "@/components/layout/footer";
 import { renderWithIntl } from "@/test/render";
 import en from "../../../messages/en.json";
 import fr from "../../../messages/fr.json";
+
+beforeAll(() => {
+  HTMLMediaElement.prototype.play = vi.fn(() => Promise.resolve());
+  HTMLMediaElement.prototype.pause = vi.fn();
+});
 
 vi.mock("next/image", () => ({
   default: ({
@@ -103,34 +108,30 @@ describe("LNAW-95 localisation", () => {
     ).toBeInTheDocument();
   });
 
-  it("formats hero Excel rates and costs for EN vs FR (LNA-252)", () => {
-    const { unmount } = renderWithIntl(<HeroLoopVisual />);
-    expect(screen.getAllByText("0.34%").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText("€4,218.00").length).toBeGreaterThanOrEqual(1);
-    expect(screen.queryByText(/0,34/)).not.toBeInTheDocument();
+  it("serves locale hero loop media for EN vs FR (LNAW-157)", async () => {
+    const { container: enRoot, unmount } = renderWithIntl(<HeroLoopVisual />);
+    await act(async () => {});
+    expect(enRoot.querySelector("source")?.getAttribute("src")).toContain(
+      "lna-hero-loop-v3-en"
+    );
+    expect(en.home.hero.excel.filename).toBe("comparison-adp.xlsx");
     unmount();
 
-    renderWithIntl(<HeroLoopVisual />, { locale: "fr" });
-    // Intl may use narrow NBSP between number and %
-    expect(screen.getAllByText(/0,34\s*%/).length).toBeGreaterThanOrEqual(1);
-    expect(
-      screen.getAllByText(/4[\s\u00a0]218,00\s*€/).length
-    ).toBeGreaterThanOrEqual(1);
-    expect(screen.queryByText("0.34%")).not.toBeInTheDocument();
-    expect(screen.queryByText("€4,218.00")).not.toBeInTheDocument();
+    const { container: frRoot } = renderWithIntl(<HeroLoopVisual />, {
+      locale: "fr",
+    });
+    await act(async () => {});
+    expect(frRoot.querySelector("source")?.getAttribute("src")).toContain(
+      "lna-hero-loop-v3-fr"
+    );
+    expect(fr.home.hero.excel.filename).toBe("comparatif-adp.xlsx");
+    expect(fr.home.hero.visual.videoAlt).toMatch(/Démonstration illustrative/);
   });
 
-  it("keeps FR ribbon chrome off the EN hero sheet", () => {
-    renderWithIntl(<HeroLoopVisual />);
-    expect(
-      screen.getAllByText(en.home.hero.excel.tabFile).length
-    ).toBeGreaterThanOrEqual(1);
-    expect(
-      screen.queryByText(fr.home.hero.excel.tabFile)
-    ).not.toBeInTheDocument();
-    expect(screen.getByText(en.home.hero.excel.sheet)).toBeInTheDocument();
-    expect(
-      screen.queryByText(fr.home.hero.excel.sheet)
-    ).not.toBeInTheDocument();
+  it("keeps FR Excel ribbon chrome strings off EN message packs", () => {
+    expect(en.home.hero.excel.tabFile).toBe("File");
+    expect(fr.home.hero.excel.tabFile).toBe("Fichier");
+    expect(en.home.hero.excel.sheet).toBe("Sheet1");
+    expect(fr.home.hero.excel.sheet).toBe("Feuil1");
   });
 });
