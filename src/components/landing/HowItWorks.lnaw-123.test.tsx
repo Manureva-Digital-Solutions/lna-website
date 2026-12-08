@@ -13,8 +13,8 @@ vi.mock("framer-motion", async () => {
   };
 });
 
-describe("HowItWorks LNAW-123 wiring", () => {
-  it("renders the section heading and three-steps visuals", () => {
+describe("HowItWorks LNAW-159 wiring", () => {
+  it("renders the section heading, SEO step copy, and P1 steps loop", () => {
     Object.defineProperty(window, "matchMedia", {
       writable: true,
       value: (query: string) => ({
@@ -37,10 +37,20 @@ describe("HowItWorks LNAW-123 wiring", () => {
       })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("img", { name: en.home.howItWorks.visual.description })
+      screen.getByRole("heading", {
+        level: 3,
+        name: en.home.howItWorks.template.label,
+      })
     ).toBeInTheDocument();
     expect(
-      document.querySelector("#steps [data-three-steps-visuals]")
-    ).not.toBeNull();
+      screen.getByText(en.home.howItWorks.template.description)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: en.home.howItWorks.visual.videoAlt })
+    ).toBeInTheDocument();
+    expect(document.querySelector("#steps [data-steps-loop]")).not.toBeNull();
+    expect(
+      screen.getByText(en.home.hero.visual.provenance)
+    ).toBeInTheDocument();
   });
 });

@@ -18,12 +18,12 @@ describe("LNAW-89 / LNAW-90 About QA", () => {
   });
 });
 
-/** LNAW-131 — About uses the three-steps product visual, not the old diagrams. */
+/** LNAW-131 / LNAW-159 — About uses the P1 steps loop, not the old diagrams. */
 describe("LNAW-131 About three-steps visual", () => {
-  it("renders ThreeStepsVisuals in static completed state with locale alt text", () => {
-    expect(aboutPage).toMatch(/ThreeStepsVisuals/);
-    expect(aboutPage).toMatch(/staticComplete/);
+  it("renders StepsLoopVisual with locale alt text", () => {
+    expect(aboutPage).toMatch(/StepsLoopVisual/);
     expect(aboutPage).toMatch(/problem\.imageAlt/);
+    expect(aboutPage).not.toMatch(/ThreeStepsVisuals/);
     expect(aboutPage).not.toMatch(/workflow-diagram/);
     expect(en.about.problem.imageAlt).toMatch(/Excel/i);
     expect(fr.about.problem.imageAlt).toMatch(/Excel/i);

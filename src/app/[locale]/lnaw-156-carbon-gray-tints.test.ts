@@ -22,8 +22,9 @@ describe("LNAW-156 Carbon gray tints", () => {
     "src/app/[locale]/pricing/pricing-content.tsx",
     "src/app/[locale]/about/page.tsx",
     "src/app/[locale]/design-system/page.tsx",
-    "src/components/landing/visuals/ThreeStepsVisuals.tsx",
+    "src/components/landing/visuals/StepsLoopVisual.tsx",
     "src/components/landing/visuals/HeroLoopVisual.tsx",
+    "src/components/landing/HowItWorks.tsx",
     "src/components/landing/visuals/UseCaseBeforeAfter.tsx",
     "src/components/landing/Hero.tsx",
     "src/components/landing/BenefitBands.tsx",
@@ -38,13 +39,13 @@ describe("LNAW-156 Carbon gray tints", () => {
     }
   });
 
-  it("uses Carbon tokens for three-steps preview chrome", () => {
-    const steps = read("src/components/landing/visuals/ThreeStepsVisuals.tsx");
-    expect(steps).toMatch(/LNAW-156/);
-    expect(steps).toContain('PREVIEW_BG = "bg-gray-10"');
-    expect(steps).toContain('STEP_RULE_MUTED = "border-gray-20"');
-    expect(steps).toContain('DEEP_NAVY_BG = "bg-primary"');
-    expect(steps).toContain('DEEP_NAVY_BORDER = "border-primary"');
+  it("uses Carbon tokens for steps section chrome (LNAW-159)", () => {
+    const how = read("src/components/landing/HowItWorks.tsx");
+    expect(how).toContain("border-gray-20");
+    expect(how).toContain("border-primary");
+    const loop = read("src/components/landing/visuals/StepsLoopVisual.tsx");
+    expect(loop).toContain("bg-gray-10");
+    expect(loop).toContain("border-gray-30");
   });
 
   it("keeps pricing savings badge on solid Carbon grays (LNAW-153)", () => {

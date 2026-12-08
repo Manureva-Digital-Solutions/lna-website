@@ -5,7 +5,7 @@ import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
-import { ThreeStepsVisuals } from "@/components/landing/visuals/ThreeStepsVisuals";
+import { StepsLoopVisual } from "@/components/landing/visuals/StepsLoopVisual";
 import { pageAlternates, pageShareMeta } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -63,7 +63,7 @@ export default async function AboutPage({
         </Container>
       </Section>
 
-      {/* The Problem — LNAW-131: full-width section (copy + three-steps) */}
+      {/* The Problem — LNAW-131/159: full-width section (copy + P1 steps loop) */}
       <Section className="py-10 md:py-16">
         <Container className="flex w-full flex-col gap-8 md:gap-12">
           <AnimateIn className="w-full">
@@ -83,12 +83,7 @@ export default async function AboutPage({
             </div>
           </AnimateIn>
           <AnimateIn delay={0.15} className="w-full">
-            <div className="min-h-[28rem] w-full min-[1056px]:min-h-[24rem]">
-              <ThreeStepsVisuals
-                staticComplete
-                ariaLabel={t("problem.imageAlt")}
-              />
-            </div>
+            <StepsLoopVisual ariaLabel={t("problem.imageAlt")} />
           </AnimateIn>
         </Container>
       </Section>
