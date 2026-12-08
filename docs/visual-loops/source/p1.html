@@ -1,0 +1,139 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="lib.css">
+<style>
+#stage{background:#fff}
+.rule{height:2px;background:var(--g20)}
+.slabel{font-size:17px;display:flex;gap:12px;align-items:baseline;margin-top:12px}
+.slabel .n{font-family:PlexMono;font-size:13px;color:var(--g60)}
+.panel{background:var(--g10)}
+.zone{border:2px dashed var(--g30);background:#fff}
+.status{font-size:13px;color:var(--navy);font-weight:600}
+.cap{font-size:12px;color:var(--g70)}
+table.mini{border-collapse:collapse;width:100%;table-layout:fixed;background:#fff}
+#stage table.sh td.num{font-size:11.5px}
+table.mini td{border:1px solid var(--g20);height:32px;padding:0 8px;font-size:12.5px;white-space:nowrap;overflow:hidden}
+table.mini tr:first-child td{background:var(--navy);color:#fff;font-weight:600;border-color:#2a4b84}
+</style></head><body><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+const W = MOBILE ? 480 : 1360, H = MOBILE ? 500 : 430, DUR = 12;
+window.W = W; window.H = H; window.DUR = DUR;
+const S = document.getElementById('stage'); set(S, { width: W + 'px', height: H + 'px' });
+const PW = MOBILE ? 480 : 432, GAP = 32, TOPP = MOBILE ? 64 : 58, PH = H - TOPP;
+const labels = [T('Choisir un modèle', 'Choose a template'), T('Déposer les documents', 'Drop documents'), T('Télécharger votre Excel', 'Download your Excel')];
+const P = [], rules = [], heads = [];
+for (let i = 0; i < 3; i++) {
+  const x = MOBILE ? 0 : i * (PW + GAP);
+  const g = box(S, x, 0, PW, H, '');
+  const r = box(g, 0, 0, PW, 2, 'rule');
+  const lab = box(g, 0, 6, PW, 40, '', `<div class="slabel"><span class="n">0${i + 1}</span><span>${labels[i]}</span></div>`);
+  const p = box(g, 0, TOPP, PW, PH, 'panel');
+  p.style.overflow = 'hidden';
+  P.push({ g, p }); rules.push(r); heads.push(lab);
+}
+if (MOBILE) { // dots indicator
+  window.dots = [0, 1, 2].map((i) => box(S, W - 80 + i * 22, 22, 14, 3, '', '', ));
+  dots.forEach((d) => d.style.background = 'var(--g30)');
+}
+// ---- Panel 1
+const p1 = P[0].p;
+const zone = box(p1, 24, 24, PW - 48, 96, 'zone');
+const xchip = box(p1, 0, 0, null, null, 'chip', '<span class="fi xli">XLS</span>comparatif-adp.xlsx');
+const st1 = box(p1, 0, 0, null, null, 'status', '✓ ' + T('Modèle chargé', 'Template loaded'));
+const cap1 = box(p1, 24, 148, PW - 48, 20, 'cap', T('Votre modèle, tel que vous l’avez déposé', 'Your template, as you uploaded it'));
+const t1 = box(p1, 24, 174, PW - 48, null, '');
+function miniTable(parent, filled) {
+  const tb = document.createElement('table'); tb.className = 'mini'; parent.appendChild(tb);
+  const cols = [0.28, 0.24, 0.24, 0.24]; const cg = document.createElement('colgroup');
+  cols.forEach(c => { const col = document.createElement('col'); col.style.width = c * 100 + '%'; cg.appendChild(col); }); tb.appendChild(cg);
+  const head = [T('Garantie', 'Guarantee'), ...ISS.map(s => s.split(' ')[0])];
+  const r0 = tb.insertRow(); head.forEach((h, i) => { const td = r0.insertCell(); td.textContent = h; if (i) td.style.textAlign = 'right'; });
+  const out = [];
+  ROWS().forEach((r, ri) => { const tr = tb.insertRow(); const l = tr.insertCell(); l.textContent = r; l.style.fontWeight = 600; const row = [];
+    for (let c = 0; c < 3; c++) { const td = tr.insertCell(); td.className = 'num'; td.style.textAlign = 'right'; td.style.fontFamily = 'PlexMono'; td.style.position = 'relative'; td.innerHTML = '<span class="tick" style="left:6px;position:absolute">✓</span><span class="val"></span>'; row.push(td); }
+    out.push(row); });
+  return out;
+}
+miniTable(t1);
+// ---- Panel 2
+const p2 = P[1].p;
+const docs = [['devis-lumina-2026.pdf', T('Devis assurance emprunteur', 'Loan insurance quote')], ['devis-atelier-2026.pdf', T('Devis assurance emprunteur', 'Loan insurance quote')], ['devis-rive-2026.pdf', T('Devis assurance emprunteur', 'Loan insurance quote')], ['amortissement-pret.pdf', T('Tableau d’amortissement', 'Amortisation schedule')]];
+const D = docs.map((d, i) => {
+  const c = box(p2, 24, 24 + i * 62, PW - 48, 40, 'chip', `<span class="fi pdfi">PDF</span><span class="nm" style="font-size:12.5px">${d[0]}</span><span class="role">${d[1]}</span>`);
+  const b = box(p2, 24, 24 + i * 62 + 44, PW - 48, 3, 'bar', '<i></i>');
+  return { c, b, role: c.querySelector('.role') };
+});
+const tot = box(p2, 24, 292, PW - 48, 3, 'bar', '<i></i>');
+const totl = box(p2, 24, 304, PW - 48, 24, '', '');
+set(totl, { fontSize: '14px' });
+// ---- Panel 3
+const p3 = P[2].p;
+box(p3, 24, 24, PW - 48, 20, 'cap', T('Le même fichier, rempli', 'The same file, filled in'));
+const xw = excel(p3, 24, 50, PW - 48, { fx: false, rowH: 36, cols: [0.24, 0.253, 0.253, 0.254], head: [T('Garantie', 'Guarantee'), 'Lumina', 'Atelier', 'Rive'] });
+const fchip = box(p3, 24, 244, PW - 48, 40, 'chip', '<span class="fi xli">XLS</span>comparatif-adp.xlsx<span class="role" style="background:var(--ok)">' + T('9 champs remplis', '9 fields filled') + '</span>');
+const btn = box(p3, 24, 298, PW - 48, 48, 'btn', `<span class="bl">${T('Télécharger Excel', 'Download Excel')}</span><span style="margin-left:auto">↓</span>`);
+const cur = cursor(S);
+const V = VALS();
+
+window.render = function (t) {
+  const fade = 1 - prog(t, DUR - 0.5, DUR);
+  const act = t < 2.6 ? 0 : t < 6.2 ? 1 : 2;
+  rules.forEach((r, i) => r.style.background = (i === act && fade > 0.5) ? 'var(--navy)' : 'var(--g20)');
+  if (MOBILE) {
+    // show one panel at a time with a short slide
+    const tr = [prog(t, 2.4, 2.9), prog(t, 6.0, 6.5)];
+    P.forEach((o, i) => {
+      let off = i === 0 ? -eio(tr[0]) : i === 1 ? (1 - eio(tr[0])) - eio(tr[1]) : (1 - eio(tr[1]));
+      if (t > DUR - 0.5) { off = i === 2 ? -prog(t, DUR - 0.5, DUR) * 0 : off; }
+      o.g.style.left = off * W + 'px';
+    });
+    if (t > DUR - 0.5) { const k = eio(prog(t, DUR - 0.5, DUR)); P[2].g.style.left = -k * W + 'px'; P[0].g.style.left = (1 - k) * W + 'px'; P[0].g.style.visibility = 'visible'; }
+    dots.forEach((d, i) => d.style.background = i === act ? 'var(--navy)' : 'var(--g30)');
+  }
+  // panel 1
+  const drop = eo(prog(t, 0.5, 1.3));
+  const cw = 226; const zx = 24 + (PW - 48 - cw) / 2;
+  set(xchip, { left: zx + 'px', top: lerp(-60, 36, drop) + 'px', width: cw + 'px', opacity: fade * clamp(drop * 3) });
+  const ok = prog(t, 1.35, 1.6);
+  zone.style.borderStyle = ok > 0 ? 'solid' : 'dashed';
+  zone.style.borderColor = ok > 0 ? 'var(--navy)' : 'var(--g30)';
+  if (fade < 1) { zone.style.borderStyle = fade < .5 ? 'dashed' : zone.style.borderStyle; zone.style.borderColor = fade < .5 ? 'var(--g30)' : zone.style.borderColor; }
+  set(st1, { left: zx + 'px', top: '86px', opacity: ok * fade });
+  set(xchip, { top: lerp(-60, 30, drop) + 'px' });
+  const tIn = prog(t, 1.7, 2.2);
+  cap1.style.opacity = tIn * fade; t1.style.opacity = tIn * fade; t1.style.transform = `translateY(${(1 - eo(tIn)) * 10}px)`;
+  // panel 2
+  D.forEach((d, i) => {
+    const t0 = 2.9 + i * 0.35;
+    const a = eo(prog(t, t0, t0 + 0.45));
+    set(d.c, { opacity: a * fade, transform: `translateY(${(1 - a) * -24}px)` });
+    const rd = prog(t, t0 + 0.4, t0 + 1.3);
+    d.b.style.opacity = (rd > 0 && rd < 1 ? 1 : rd >= 1 ? 0 : 0) * fade;
+    d.b.firstChild.style.width = rd * 100 + '%';
+    const r = prog(t, t0 + 1.3, t0 + 1.5);
+    set(d.role, { opacity: r * fade, transform: `scale(${0.9 + 0.1 * r})` });
+  });
+  const tp = prog(t, 3.3, 5.6);
+  tot.style.opacity = clamp(prog(t, 3.0, 3.3)) * fade; tot.firstChild.style.width = tp * 100 + '%';
+  const nread = Math.round(clamp((t - 4.2) / 0.35 + 1, 0, 4)) * (t > 4.2 ? 1 : 0);
+  totl.innerHTML = `<b class="mono">${Math.min(4, D.filter((d, i) => t >= 2.9 + i * 0.35 + 1.3).length)}</b> / 4 ${T('documents lus', 'documents read')}`;
+  totl.style.opacity = clamp(prog(t, 3.0, 3.3)) * fade;
+  // panel 3
+  xw.root.style.opacity = clamp(prog(t, 6.0, 6.4)) * fade;
+  const order = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) order.push([r, c]);
+  order.forEach(([r, c], k) => {
+    const tk = 6.5 + k * 0.24;
+    fillCell(xw.cells[r][c], V[r][c], t >= tk && fade > 0.02, t >= tk && t < tk + 0.24, t >= tk + 0.1);
+  });
+  xw.tbl.style.opacity = 1;
+  const fin = prog(t, 8.8, 9.1);
+  fchip.style.opacity = fin * fade;
+  btn.style.opacity = clamp(prog(t, 6.0, 6.4)) * fade;
+  const press = t > 9.9 && t < 10.15;
+  btn.style.background = press ? 'var(--g100)' : t >= 10.15 ? 'var(--ok)' : 'var(--navy)';
+  btn.querySelector('.bl').textContent = t >= 10.15 ? '✓ ' + T('Téléchargé', 'Downloaded') : T('Télécharger Excel', 'Download Excel');
+  // cursor travels to the button
+  const bx = (MOBILE ? 0 : 2 * (PW + GAP)) + PW / 2 + 40, by = TOPP + 318;
+  const m = eio(prog(t, 9.0, 9.8));
+  set(cur, { left: lerp(bx + 120, bx, m) + 'px', top: lerp(by + 140, by, m) + 'px', opacity: clamp(prog(t, 9.0, 9.2)) * fade });
+};
+</script></body></html>

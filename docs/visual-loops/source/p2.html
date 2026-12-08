@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="lib.css">
+<style>
+.htitle{font-size:17px;font-weight:600}
+.cnt{font-size:12px;color:var(--g70);text-align:right}
+.cnt b{font-family:PlexMono;font-size:15px;color:var(--g100);margin-left:6px}
+.pill{background:var(--g100);color:#fff;font-family:PlexMono;font-size:12px;padding:4px 8px;white-space:nowrap}
+.err{color:var(--red)!important}
+td.bad{outline:2px solid var(--red);outline-offset:-2px;background:#fff1f1}
+.scan{background:linear-gradient(180deg,rgba(20,54,111,0) 0%,rgba(20,54,111,.18) 70%,rgba(20,54,111,.6) 100%);height:40px}
+</style></head><body><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+const W = MOBILE ? 480 : 920, H = MOBILE ? 940 : 500, DUR = 12;
+window.W = W; window.H = H; window.DUR = DUR;
+const S = document.getElementById('stage'); set(S, { width: W + 'px', height: H + 'px' });
+const HW = MOBILE ? 448 : 428;
+const pos = MOBILE ? [[16, 16], [16, 486]] : [[16, 16], [476, 16]];
+if (!MOBILE) box(S, 459, 16, 1, H - 32, '', '').style.background = 'var(--g30)';
+else box(S, 16, 469, W - 32, 1, '', '').style.background = 'var(--g30)';
+const V = VALS();
+function half(x, y, title, cntLabel, navy) {
+  const g = box(S, x, y, HW, 460, '');
+  const tt = box(g, 0, 0, 260, 24, 'htitle', title); if (navy) tt.style.color = 'var(--navy)';
+  const cnt = box(g, HW - 180, 0, 180, 24, 'cnt', cntLabel + '<b>0 / 9</b>');
+  const back = [];
+  if (navy) { for (let i = 2; i >= 1; i--) back.push(box(g, 8 * i, 40 - 6 * i, HW - 16, 170, 'pdf', '')); }
+  const pdf = box(g, 0, 40, HW - 2, 172, 'pdf', `<div style="display:flex;justify-content:space-between"><div><div class="iss">Lumina Cover</div><div class="sub">${T('Assurance emprunteur · Devis n° LC-2026-0418', 'Loan insurance · Quote no. LC-2026-0418')}</div></div><span class="tag">${T('Devis assurance emprunteur', 'Loan insurance quote')}</span></div><div class="rule"></div>`);
+  const kvs = [[T('Taux annuel de l’assurance', 'Annual insurance rate'), V[0][0]], [T('Coût total de l’assurance', 'Total insurance cost'), V[1][0]], [T('Quotité assurée', 'Cover ratio'), V[2][0]]].map(([k, v]) => el(pdf, 'kv', `${k}<b>${v}</b>`));
+  pdf.style.boxShadow = 'none';
+  const xw = excel(g, 0, 232, HW, { rowH: 32, cols: [0.25, 0.25, 0.25, 0.25], head: [T('Garantie', 'Guarantee'), 'Lumina', 'Atelier', 'Rive'] });
+  return { g, cnt, pdf, kvs, xw, back };
+}
+const L = half(...pos[0], T('Aujourd’hui : à la main', 'Today: by hand'), T('Valeurs saisies', 'Values entered'), false);
+const R = half(...pos[1], T('Avec LNA', 'With LNA'), T('Valeurs remplies', 'Values filled'), true);
+const scan = box(R.pdf, 0, 0, HW - 2, 40, 'scan', '');
+const cur = cursor(S);
+const pill = box(S, 0, 0, null, null, 'pill', '');
+const badge = box(R.g, 0, 0, null, null, 'pill', '');
+const typo = box(S, 0, 0, null, null, 'pill', T('Erreur de saisie', 'Typo')); typo.style.background = 'var(--red)';
+function abs(elm) { const r = elm.getBoundingClientRect(), s = S.getBoundingClientRect(); return [r.left - s.left, r.top - s.top, r.width, r.height]; }
+
+window.render = function (t) {
+  const fade = 1 - prog(t, DUR - 0.5, DUR);
+  // ---------- left: manual copy-paste
+  const starts = [0.6, 4.0, 7.4];
+  let cx = W * 0.3, cy = H * 0.75, pillTxt = '', pillOn = 0, entered = 0;
+  L.kvs.forEach(k => k.classList.remove('hl'));
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { const td = L.xw.cells[r][c]; fillCell(td, '', false, false, false); td.classList.remove('bad'); td.querySelector('.val').classList.remove('err'); }
+  L.xw.fx.v.textContent = ''; L.xw.fx.ref.textContent = 'B2'; typo.style.opacity = 0;
+  starts.forEach((s, k) => {
+    const kv = abs(L.kvs[k]); const td = abs(L.xw.cells[k][0]);
+    const px = kv[0] + kv[2] - 40, py = kv[1] + kv[3] / 2;
+    const tx = td[0] + td[2] / 2, ty = td[1] + td[3] / 2;
+    if (t >= s) {
+      const prev = k === 0 ? [W * 0.3, H * 0.75] : (() => { const p = abs(L.xw.cells[k - 1][0]); return [p[0] + p[2] / 2, p[1] + p[3] / 2]; })();
+      const a = eio(prog(t, s, s + 0.7)); cx = lerp(prev[0], px, a); cy = lerp(prev[1], py, a);
+      if (t >= s + 0.7) L.kvs[k].classList.toggle('hl', t < s + 2.4);
+      if (t >= s + 1.0 && t < s + 1.5) { pillTxt = 'Ctrl+C'; pillOn = 1; }
+      if (t >= s + 1.4) { const b = eio(prog(t, s + 1.4, s + 2.3)); cx = lerp(px, tx, b); cy = lerp(py, ty, b); }
+      if (t >= s + 2.3) { L.xw.cells[k][0].classList.add('sel'); L.xw.fx.ref.textContent = 'B' + (k + 2); }
+      if (t >= s + 2.3 && t < s + 2.8) { pillTxt = 'Ctrl+V'; pillOn = 1; }
+      if (t >= s + 2.6) {
+        const wrong = k === 2;
+        const txt = wrong ? pct(10) : V[k][0];
+        fillCell(L.xw.cells[k][0], txt, fade > 0.02, t < s + 3.3, false);
+        L.xw.fx.v.textContent = txt; entered = k + 1;
+        if (wrong && t >= s + 3.0) { L.xw.cells[k][0].classList.remove('sel'); L.xw.cells[k][0].classList.add('bad'); L.xw.cells[k][0].querySelector('.val').classList.add('err'); typo.style.opacity = fade; const q = abs(L.xw.cells[k][0]); set(typo, { left: q[0] + q[2] + 8 + 'px', top: q[1] + 5 + 'px' }); }
+      }
+    }
+  });
+  set(cur, { left: cx + 'px', top: cy + 'px', opacity: clamp(prog(t, 0.3, 0.6)) * fade });
+  set(pill, { left: cx + 16 + 'px', top: cy + 18 + 'px', opacity: pillOn * fade });
+  pill.textContent = pillTxt;
+  L.cnt.querySelector('b').textContent = entered + ' / 9';
+  L.g.style.opacity = 1;
+  // ---------- right: LNA
+  const ap = eo(prog(t, 0.6, 1.1));
+  [R.pdf, ...R.back].forEach(p => { p.style.opacity = ap * fade; });
+  R.pdf.style.transform = `translateY(${(1 - ap) * -16}px)`;
+  const sc = prog(t, 1.2, 2.2);
+  set(scan, { top: lerp(-40, 172, sc) + 'px', opacity: (sc > 0 && sc < 1) ? 1 : 0 });
+  R.kvs.forEach((k, i) => k.classList.toggle('hl', t > 1.4 + i * 0.25 && t < 4.6 && fade > 0.5));
+  let filled = 0;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    const tk = 2.3 + (r * 3 + c) * 0.22;
+    const on = t >= tk && fade > 0.02; if (t >= tk) filled++;
+    fillCell(R.xw.cells[r][c], V[r][c], on, t >= tk && t < tk + 0.22, t >= tk + 0.08);
+    if (t >= tk) { R.xw.fx.ref.textContent = String.fromCharCode(66 + c) + (r + 2); R.xw.fx.v.textContent = V[r][c]; }
+  }
+  if (t < 2.3) { R.xw.fx.v.textContent = ''; R.xw.fx.ref.textContent = 'B2'; }
+  R.cnt.querySelector('b').textContent = filled + ' / 9';
+  R.cnt.querySelector('b').style.color = filled === 9 ? 'var(--ok)' : 'var(--g100)';
+  // badge under the sheet
+  const bd = prog(t, 4.5, 4.8);
+  badge.textContent = '✓ ' + T('9 champs remplis, en une fois', '9 fields filled in one pass');
+  set(badge, { left: '0px', top: '430px', opacity: bd * fade, background: 'var(--ok)' });
+  [L.cnt, R.cnt].forEach(c => c.style.opacity = fade < 1 ? fade : 1);
+};
+</script></body></html>

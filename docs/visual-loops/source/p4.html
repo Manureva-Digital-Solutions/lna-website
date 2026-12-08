@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="lib.css">
+<style>
+.ttl{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-bottom:1px solid var(--g20)}
+.logo{width:26px;height:26px;background:#005d5d;color:#fff;font-weight:600;font-size:11px;display:grid;place-items:center}
+.ttl .n{font-size:14px;font-weight:600;color:#005d5d}
+.ttl .s{font-size:11px;color:var(--g60);margin-left:auto}
+table.sh td.f .val{font-style:normal}
+tr.frow td{background:#fafafa}
+tr.frow td.lab{font-style:italic;color:#005d5d}
+td.green{background:var(--ok-l)!important;color:#0e6027}
+.sbar{height:22px;border-top:1px solid var(--g20);font-size:10.5px;color:var(--g60);display:flex;align-items:center;padding:0 10px;gap:8px}
+.sbar .tab{border:1px solid var(--g20);padding:1px 8px;background:#fff;color:#005d5d;font-weight:600}
+</style></head><body><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+const W = 640, H = 300, DUR = 8;
+window.W = W; window.H = H; window.DUR = DUR;
+const S = document.getElementById('stage'); set(S, { width: W + 'px', height: H + 'px' });
+const rows = [T('Taux annuel', 'Annual rate'), T('Coût total', 'Total cost'), T('Quotité', 'Cover ratio'), T('Écart avec le moins cher', 'Gap to cheapest')];
+const xw = excel(S, 16, 10, 608, { file: 'comparatif-adp.xlsx', rows, headColor: '#005d5d', cols: [0.28, 0.24, 0.24, 0.24], rowH: 30 });
+const ttl = document.createElement('div'); ttl.className = 'ttl';
+ttl.innerHTML = `<span class="logo">CV</span><span class="n">${T('Comparatif ADP — Dossier Fabre', 'Loan insurance comparison — Fabre file')}</span><span class="s">Courtage Vasseur</span>`;
+xw.root.insertBefore(ttl, xw.tbl);
+const sb = el(xw.root, 'sbar', `<span class="tab">${T('Comparatif', 'Comparison')}</span><span style="margin-left:auto">${T('Prêt', 'Ready')}</span>`);
+const tr = xw.tbl.rows[4]; tr.className = 'frow';
+const V = VALS();
+const GAPS = COST.map(c => c - Math.min(...COST));
+window.render = function (t) {
+  const fade = 1 - prog(t, DUR - 0.5, DUR);
+  let ref = 'B4', fxv = '', isF = false;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    const tk = 0.5 + (r * 3 + c) * 0.24;
+    fillCell(xw.cells[r][c], V[r][c], t >= tk && fade > 0.02, t >= tk && t < tk + 0.24, t >= tk + 0.08);
+    if (t >= tk) { ref = String.fromCharCode(66 + c) + (r + 4); fxv = V[r][c]; }
+  }
+  for (let c = 0; c < 3; c++) {
+    const tk = 3.0 + c * 0.3;
+    const td = xw.cells[3][c];
+    const on = t >= tk && fade > 0.02;
+    td.querySelector('.val').textContent = money(on ? GAPS[c] : 0);
+    td.querySelector('.val').style.color = on ? 'var(--g100)' : 'var(--g50)';
+    td.querySelector('.tick').style.opacity = 0;
+    td.classList.toggle('sel', t >= tk && (c === 2 ? t < 3.9 : t < tk + 0.3));
+    if (t >= tk) { const L = String.fromCharCode(66 + c); ref = L + '7'; fxv = `=${L}5-MIN($B$5:$D$5)`; isF = true; }
+  }
+  const g = t >= 4.0 && fade > 0.5;
+  xw.cells[1][1].classList.toggle('green', g);
+  xw.cells[3][1].classList.toggle('green', g);
+  if (t >= 4.0) { ref = 'C7'; fxv = '=C5-MIN($B$5:$D$5)'; isF = true; xw.cells[3][1].classList.toggle('sel', fade > 0.5); }
+  if (fade < 1) { ref = 'B4'; fxv = ''; }
+  xw.fx.ref.textContent = ref; xw.fx.v.textContent = fxv;
+  xw.fx.v.style.color = isF ? '#005d5d' : 'var(--g100)';
+};
+</script></body></html>
