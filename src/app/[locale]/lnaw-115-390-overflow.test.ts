@@ -35,14 +35,16 @@ describe("LNAW-115 390px overflow containment", () => {
     expect(read("src/components/landing/visuals/BeforeAfterExcel.tsx")).toMatch(
       /compact="narrow"/
     );
-    const threeSteps = read(
-      "src/components/landing/visuals/ThreeStepsVisuals.tsx"
-    );
-    expect(threeSteps).toMatch(/compact="narrow"/);
-    expect(threeSteps).toMatch(/tHero\("visual\.provenance"\)/);
-    expect(threeSteps).toMatch(
+    const howItWorks = read("src/components/landing/HowItWorks.tsx");
+    expect(howItWorks).toMatch(/tHero\("visual\.provenance"\)/);
+    expect(howItWorks).toMatch(
       /text-pretty break-words[\s\S]{0,40}tHero\("visual\.provenance"\)/
     );
+    const stepsLoop = read(
+      "src/components/landing/visuals/StepsLoopVisual.tsx"
+    );
+    expect(stepsLoop).toMatch(/aspect-\[480\/500\]/);
+    expect(stepsLoop).toMatch(/min-\[672px\]:aspect-\[1360\/430\]/);
 
     const grid = read("src/components/landing/visuals/ExcelGrid.tsx");
     expect(grid).toMatch(/compact\?: boolean \| "narrow"/);

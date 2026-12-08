@@ -184,6 +184,7 @@
       },
       "visual": {
         "description": "Animation : un modèle Excel est déposé et chargé, quatre PDF d'exemple sont classés avec leur type de document, puis le tableau comparatif se remplit et Télécharger Excel est pressé.",
+        "videoAlt": "Démonstration illustrative : un modèle Excel vide est déposé, quatre PDF d'exemple sont étiquetés, puis le fichier rempli est téléchargé",
         "dropHint": "Zone de dépôt du modèle Excel"
       }
     },

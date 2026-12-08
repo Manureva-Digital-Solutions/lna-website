@@ -184,6 +184,7 @@
       },
       "visual": {
         "description": "Animation: an Excel template drops in and loads, four sample PDFs are sorted with document-type tags, then the comparison sheet fills and Download Excel is pressed.",
+        "videoAlt": "Illustrative demo: blank Excel template drops in, four sample PDFs are labelled, then the filled file is downloaded",
         "dropHint": "Excel template drop zone"
       }
     },
