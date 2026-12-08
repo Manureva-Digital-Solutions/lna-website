@@ -61,9 +61,10 @@ export function Hero() {
           delay={0.15}
           className="col-span-4 w-full min-w-0 min-[672px]:col-span-8 min-[1056px]:col-span-10"
         >
-          <div className="bg-gray-10 w-full overflow-visible rounded-none p-3 pt-5 sm:p-4 sm:pt-6 md:p-5 md:pt-7">
+          {/* LNAW-157 — fixed-ratio video panel; no HTML demo chrome. */}
+          <div className="w-full min-w-0">
             <HeroLoopVisual />
-            <p className="text-muted-foreground mt-4 max-w-[62ch] text-[11px] leading-4">
+            <p className="text-muted-foreground mt-3 max-w-[62ch] text-[11px] leading-4">
               {t("visual.provenance")}
             </p>
           </div>

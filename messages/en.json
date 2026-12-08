@@ -94,7 +94,8 @@
       "ctaPrimary": "Try it on my documents",
       "ctaNote": "Create an account, then drop in your first documents.",
       "visual": {
-        "description": "Animation: a loan-insurance quote PDF on the left; rate, total cost and cover ratio highlight one by one, flow into the matching Excel cells, then the other issuers’ columns fill; counters reach Documents read 4/4 and Fields filled 9; Download Excel appears.",
+        "description": "Looping video: three PDF quotes are read and filled into a comparison Excel sheet.",
+        "videoAlt": "Illustrative demo: three PDF quotes read and filled into a comparison Excel sheet",
         "provenance": "Illustrative demo: fictional issuers and sample values. Not a real client extraction."
       },
       "loop": {

@@ -1,4 +1,5 @@
-import { act, screen, within } from "@testing-library/react";
+import { act, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
@@ -6,14 +7,15 @@ import type { ReactElement } from "react";
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import {
   HeroLoopVisual,
-  HERO_LOOP_PHASE_MS,
+  heroLoopSources,
 } from "@/components/landing/visuals/HeroLoopVisual";
-import { DEMO_ISSUERS } from "@/components/landing/visuals/demo-sheet-data";
 import { renderWithIntl } from "@/test/render";
 import en from "../../../../messages/en.json";
 import fr from "../../../../messages/fr.json";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 
-const reducedMotionState = { current: true as boolean | null };
+const reducedMotionState = { current: false as boolean | null };
 
 vi.mock("framer-motion", async () => {
   const actual =
@@ -24,10 +26,12 @@ vi.mock("framer-motion", async () => {
   };
 });
 
-/** Same provider renderWithIntl uses, exposed for SSR/hydration assertions. */
-function withIntl(ui: ReactElement) {
+function withIntl(ui: ReactElement, locale: "en" | "fr" = "en") {
   return (
-    <NextIntlClientProvider locale="en" messages={en}>
+    <NextIntlClientProvider
+      locale={locale}
+      messages={locale === "fr" ? fr : en}
+    >
       {ui}
     </NextIntlClientProvider>
   );
@@ -63,381 +67,145 @@ function stubIntersectionObserver(intersecting = true) {
   vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
 }
 
-/** jsdom has no matchMedia: the hero only measures connectors on wide screens. */
-function stubMatchMedia(matches: boolean) {
-  vi.stubGlobal("matchMedia", (query: string) => {
-    const list = {
-      matches,
-      media: query,
-      onchange: null,
-      addListener: () => {},
-      removeListener: () => {},
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      dispatchEvent: () => false,
-    };
-    return list as unknown as MediaQueryList;
-  });
-}
-
-const REDUCED_MOTION_TRANSITION = "motion-reduce:transition-none";
-
-/**
- * Nodes that used to keep a 300ms transition after the reduced-motion jump:
- * PDF field rows + their values, Excel cells + their values, the connector
- * paths and the download CTA.
- */
-function transitionTargets(root: ParentNode) {
-  return Array.from(
-    root.querySelectorAll(
-      [
-        "[data-pdf-field]",
-        "[data-pdf-field] > span:last-child",
-        "[data-hero-cell]",
-        "[data-hero-cell] > span",
-        "[data-hero-loop] svg > g",
-      ].join(", ")
-    )
-  );
-}
-
-function transitionClasses(node: Element) {
-  return (node.getAttribute("class") ?? "")
-    .split(/\s+/)
-    .filter(
-      (token) => token.includes("transition") || token.includes("duration")
-    )
-    .sort()
-    .join(" ");
-}
-
-function transitionSignature(root: ParentNode) {
-  return transitionTargets(root).map(
-    (node) => `${node.tagName}|${transitionClasses(node)}`
-  );
-}
-
-describe("HeroLoopVisual (LNAW-121)", () => {
-  let hydrationRoot: Root | undefined;
-  let hydrationContainer: HTMLDivElement | undefined;
-
+describe("HeroLoopVisual (LNAW-157)", () => {
   beforeEach(() => {
-    reducedMotionState.current = true;
+    reducedMotionState.current = false;
     stubIntersectionObserver(true);
-    Object.defineProperty(document, "visibilityState", {
-      configurable: true,
-      get: () => "visible",
+    HTMLMediaElement.prototype.play = vi.fn(function play(
+      this: HTMLMediaElement
+    ) {
+      this.dispatchEvent(new Event("play"));
+      return Promise.resolve();
+    });
+    HTMLMediaElement.prototype.pause = vi.fn(function pause(
+      this: HTMLMediaElement
+    ) {
+      this.dispatchEvent(new Event("pause"));
     });
   });
 
-  afterEach(async () => {
-    if (hydrationRoot) {
-      const root = hydrationRoot;
-      hydrationRoot = undefined;
-      await act(async () => root.unmount());
-    }
-    hydrationContainer?.remove();
-    hydrationContainer = undefined;
-    vi.restoreAllMocks();
-    vi.useRealTimers();
+  afterEach(() => {
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 
-  it("exposes role=img with the transformation aria-label", () => {
-    renderWithIntl(<HeroLoopVisual />);
-    expect(
-      screen.getByRole("img", { name: en.home.hero.visual.description })
-    ).toBeInTheDocument();
+  it("exposes locale FR/EN media packs under /media", () => {
+    expect(heroLoopSources("fr")).toEqual({
+      webmSrc: "/media/lna-hero-loop-v3-fr.webm",
+      mp4Src: "/media/lna-hero-loop-v3-fr.mp4",
+      posterSrc: "/media/lna-hero-loop-v3-fr-poster.png",
+    });
+    expect(heroLoopSources("en").webmSrc).toBe(
+      "/media/lna-hero-loop-v3-en.webm"
+    );
+    const root = process.cwd();
+    for (const lang of ["fr", "en"] as const) {
+      for (const ext of ["webm", "mp4"] as const) {
+        expect(
+          existsSync(
+            join(root, "public/media", `lna-hero-loop-v3-${lang}.${ext}`)
+          )
+        ).toBe(true);
+      }
+      expect(
+        existsSync(
+          join(root, "public/media", `lna-hero-loop-v3-${lang}-poster.png`)
+        )
+      ).toBe(true);
+    }
   });
 
-  it("localizes FR chrome, PDF badge and download CTA", () => {
-    renderWithIntl(<HeroLoopVisual />, { locale: "fr" });
-    expect(
-      screen.getByRole("img", { name: fr.home.hero.visual.description })
-    ).toBeInTheDocument();
-    expect(screen.getByText(fr.home.hero.loop.pdfBadge)).toBeInTheDocument();
-    expect(
-      screen.getAllByText(fr.home.hero.loop.pdfIssuer).length
-    ).toBeGreaterThanOrEqual(1);
-    expect(
-      screen.getByText(fr.home.hero.loop.downloadButton)
-    ).toBeInTheDocument();
-    expect(
-      screen.getAllByText(fr.home.hero.excel.filename).length
-    ).toBeGreaterThanOrEqual(1);
-    expect(
-      screen.getByText(fr.home.hero.loop.documentsReadLabel)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(fr.home.hero.loop.fieldsFilledLabel)
-    ).toBeInTheDocument();
-    expect(screen.getByText(fr.home.hero.excel.formulaRef)).toBeInTheDocument();
-    expect(screen.getByText(fr.home.hero.excel.formulaFx)).toBeInTheDocument();
-    expect(screen.getByText(fr.home.hero.loop.pdfQuoteRef)).toBeInTheDocument();
-    expect(screen.getByText(fr.home.hero.excel.sheet)).toBeInTheDocument();
-    expect(screen.getByText(fr.home.hero.excel.ready)).toBeInTheDocument();
-    expect(screen.getByText(fr.home.hero.loop.pdfDocNote)).toBeInTheDocument();
-    expect(screen.getByText("devis-lumina-2026.pdf")).toBeInTheDocument();
+  it("renders muted looping video with webm then mp4 and fixed aspect ratio", async () => {
+    const { container } = renderWithIntl(<HeroLoopVisual />);
+    await act(async () => {});
+    const figure = container.querySelector("[data-hero-loop]");
+    expect(figure).toHaveClass("aspect-[938/588]");
+    const video = container.querySelector(
+      "[data-hero-loop-video]"
+    ) as HTMLVideoElement;
+    expect(video).toBeTruthy();
+    expect(video.muted).toBe(true);
+    expect(video.loop).toBe(true);
+    expect(video.getAttribute("playsinline")).not.toBeNull();
+    expect(video.getAttribute("aria-hidden")).toBe("true");
+    expect(video.getAttribute("autoplay")).toBeNull();
+    const sources = [...video.querySelectorAll("source")].map((s) =>
+      s.getAttribute("src")
+    );
+    expect(sources[0]).toMatch(/\.webm$/);
+    expect(sources[1]).toMatch(/\.mp4$/);
   });
 
-  it("formats rates and costs for EN vs FR (LNA-252)", () => {
-    const { unmount } = renderWithIntl(<HeroLoopVisual />);
-    expect(screen.getAllByText("0.34%").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText("€4,218.00").length).toBeGreaterThanOrEqual(1);
-    expect(screen.queryByText(/0,34/)).not.toBeInTheDocument();
+  it("serves FR packs on /fr and EN packs on /en", async () => {
+    const { container: enRoot, unmount } = renderWithIntl(<HeroLoopVisual />);
+    await act(async () => {});
+    expect(enRoot.querySelector("source")?.getAttribute("src")).toContain(
+      "-en."
+    );
     unmount();
 
-    renderWithIntl(<HeroLoopVisual />, { locale: "fr" });
-    expect(screen.getAllByText(/0,34\s*%/).length).toBeGreaterThanOrEqual(1);
-    expect(
-      screen.getAllByText(/4[\s\u00a0]218,00\s*€/).length
-    ).toBeGreaterThanOrEqual(1);
-    expect(screen.queryByText("0.34%")).not.toBeInTheDocument();
-    expect(screen.queryByText("€4,218.00")).not.toBeInTheDocument();
-  });
-
-  it("renders the motion-allowed opening frame on the server, even with reduced motion (LNAW-119)", () => {
-    reducedMotionState.current = true;
-
-    const html = renderToString(withIntl(<HeroLoopVisual />));
-    const doc = new DOMParser().parseFromString(html, "text/html");
-
-    expect(
-      doc.querySelector("[data-hero-loop]")!.getAttribute("data-hero-phase")
-    ).toBe("0");
-
-    const rateCell = doc.querySelector('[data-hero-cell="rate-0"] span');
-    expect(rateCell).not.toBeNull();
-    expect(rateCell!.className).toContain("opacity-0");
-    expect(rateCell!.className).not.toContain("opacity-100");
-
-    expect(doc.querySelector("[data-hero-loop-status]")!.textContent).toContain(
-      "0 / 4"
-    );
-  });
-
-  it("hydrates without a mismatch, then jumps to the final frame with reduced motion (LNAW-119)", async () => {
-    reducedMotionState.current = true;
-
-    const element = withIntl(<HeroLoopVisual />);
-    const container = document.createElement("div");
-    hydrationContainer = container;
-    container.innerHTML = renderToString(element);
-    document.body.appendChild(container);
-
-    // Server markup is the opening frame, whatever the motion preference.
-    expect(container.querySelector("[data-hero-loop]")).toHaveAttribute(
-      "data-hero-phase",
-      "0"
-    );
-
-    const errors: string[] = [];
-    const errorSpy = vi
-      .spyOn(console, "error")
-      .mockImplementation((...args: unknown[]) => {
-        errors.push(args.map((arg) => String(arg)).join(" "));
-      });
-
-    await act(async () => {
-      hydrationRoot = hydrateRoot(container, element);
+    const { container: frRoot } = renderWithIntl(<HeroLoopVisual />, {
+      locale: "fr",
     });
-
-    const hero = () =>
-      container.querySelector("[data-hero-loop]") as HTMLElement;
-
-    expect(errors.filter((msg) => /hydrat|did not match/i.test(msg))).toEqual(
-      []
+    await act(async () => {});
+    expect(frRoot.querySelector("source")?.getAttribute("src")).toContain(
+      "-fr."
     );
-    // After mount the reduced-motion branch applies: final filled sheet.
-    expect(hero()).toHaveAttribute("data-hero-phase", "5");
-    expect(screen.getByText("4 / 4")).toBeInTheDocument();
     expect(
-      screen.getByText(en.home.hero.loop.downloadButton)
+      screen.getByAltText(fr.home.hero.visual.videoAlt)
     ).toBeInTheDocument();
-
-    errorSpy.mockRestore();
   });
 
-  it("shows the final filled sheet without review/confidence cues when reduced-motion", () => {
-    const { container } = renderWithIntl(<HeroLoopVisual />);
-    const root = container.querySelector("[data-hero-loop]") as HTMLElement;
-    expect(root).toBeTruthy();
-    expect(root).toHaveAttribute("data-hero-phase", "5");
-
-    for (const issuer of DEMO_ISSUERS) {
-      expect(within(root).getAllByText(issuer).length).toBeGreaterThanOrEqual(
-        1
-      );
-    }
-    expect(screen.getAllByText("0.34%").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText("€4,218.00").length).toBeGreaterThanOrEqual(1);
-    expect(
-      screen.getByText(en.home.hero.loop.downloadButton)
-    ).toBeInTheDocument();
-    expect(screen.getByText("4 / 4")).toBeInTheDocument();
-    expect(
-      within(container.querySelector("[data-hero-loop-status]")!).getByText("9")
-    ).toBeInTheDocument();
-
-    expect(root.textContent).not.toMatch(/\[REVIEW\]|confidence|fiabilité/i);
-    expect(container.querySelector(".bg-status-low")).toBeNull();
-    expect(container.querySelector(".text-status-low")).toBeNull();
-  });
-
-  it("keeps provenance-compatible fictional issuers only", () => {
+  it("shows a 32px pause control with keyboard-accessible label", async () => {
+    const user = userEvent.setup();
     renderWithIntl(<HeroLoopVisual />);
+    await act(async () => {});
+    const btn = screen.getByRole("button", {
+      name: en.common.productLoop.pause,
+    });
+    expect(btn).toHaveClass("size-8");
+    expect(btn).toHaveAttribute("data-hero-loop-pause");
+    await user.click(btn);
     expect(
-      screen.queryByText(/Generali|MetLife|Malakoff/i)
-    ).not.toBeInTheDocument();
+      screen.getByRole("button", { name: en.common.productLoop.play })
+    ).toHaveAttribute("aria-pressed", "true");
   });
 
-  it("advances through phases with timers when reduced-motion is off", () => {
-    reducedMotionState.current = false;
-    vi.useFakeTimers();
-
+  it("renders poster only when prefers-reduced-motion is set", async () => {
+    reducedMotionState.current = true;
     const { container } = renderWithIntl(<HeroLoopVisual />);
-    const root = () =>
-      container.querySelector("[data-hero-loop]") as HTMLElement;
-    const rateCell = () =>
-      container.querySelector('[data-hero-cell="rate-0"] span');
-
-    expect(root()).toHaveAttribute("data-hero-phase", "0");
-    expect(rateCell()).toHaveClass("opacity-0");
-
-    act(() => {
-      vi.advanceTimersByTime(HERO_LOOP_PHASE_MS.rate);
-    });
-    expect(root()).toHaveAttribute("data-hero-phase", "1");
-    expect(rateCell()).toHaveClass("opacity-100");
-
-    act(() => {
-      vi.advanceTimersByTime(HERO_LOOP_PHASE_MS.cost - HERO_LOOP_PHASE_MS.rate);
-    });
-    expect(root()).toHaveAttribute("data-hero-phase", "2");
-
-    act(() => {
-      vi.advanceTimersByTime(
-        HERO_LOOP_PHASE_MS.quota - HERO_LOOP_PHASE_MS.cost
-      );
-    });
-    expect(root()).toHaveAttribute("data-hero-phase", "3");
-
-    act(() => {
-      vi.advanceTimersByTime(
-        HERO_LOOP_PHASE_MS.others - HERO_LOOP_PHASE_MS.quota
-      );
-    });
-    expect(root()).toHaveAttribute("data-hero-phase", "4");
-    expect(screen.getByText("4 / 4")).toBeInTheDocument();
-
-    act(() => {
-      vi.advanceTimersByTime(
-        HERO_LOOP_PHASE_MS.download - HERO_LOOP_PHASE_MS.others
-      );
-    });
-    expect(root()).toHaveAttribute("data-hero-phase", "5");
-    expect(
-      screen.getByText(en.home.hero.loop.downloadButton)
-    ).toBeInTheDocument();
+    await act(async () => {});
+    expect(container.querySelector("[data-hero-loop-video]")).toBeNull();
+    expect(container.querySelector("[data-hero-loop-pause]")).toBeNull();
+    const poster = container.querySelector(
+      "[data-hero-loop-poster]"
+    ) as HTMLImageElement;
+    expect(poster).toBeTruthy();
+    expect(poster.alt).toBe(en.home.hero.visual.videoAlt);
   });
 
-  it("drops the 300ms cell transitions when the user prefers reduced motion (LNAW-134)", () => {
-    reducedMotionState.current = true;
-    stubMatchMedia(true);
-
-    const { container } = renderWithIntl(<HeroLoopVisual />);
-    const downloadCta = screen
-      .getByText(en.home.hero.loop.downloadButton)
-      .closest("div") as HTMLElement;
-
-    const targets = [...transitionTargets(container), downloadCta];
-    // 3 PDF rows + 3 values + 9 Excel cells + 9 values + 3 connectors + CTA
-    expect(targets.length).toBe(28);
-
-    for (const node of targets) {
-      expect(node.getAttribute("class")).toContain(REDUCED_MOTION_TRANSITION);
-    }
-
-    // The connector paths are rendered and covered too.
-    expect(container.querySelectorAll("[data-hero-loop] svg > g").length).toBe(
-      3
-    );
-
-    // The motion-on animation is untouched: the 300ms transitions stay declared.
-    expect(container.querySelector('[data-hero-cell="rate-0"]')).toHaveClass(
-      "transition-colors",
-      "duration-300"
-    );
-    expect(
-      container.querySelector('[data-hero-cell="rate-0"] span')
-    ).toHaveClass("transition-opacity", "duration-300");
-    expect(container.querySelector("[data-pdf-field]")).toHaveClass(
-      "transition-[background-color,opacity]",
-      "duration-300"
-    );
-    expect(downloadCta).toHaveClass("transition-opacity", "duration-300");
-    expect(container.querySelector("[data-hero-loop] svg > g")).toHaveClass(
-      "transition-opacity",
-      "duration-300"
-    );
+  it("SSR markup keeps a fixed-ratio poster shell without autoplay", () => {
+    const html = renderToString(withIntl(<HeroLoopVisual />));
+    expect(html).toMatch(/aspect-\[938\/588\]/);
+    expect(html).toMatch(/data-hero-loop-poster/);
+    expect(html).not.toMatch(/<video/i);
+    expect(html).not.toMatch(/autoplay/i);
   });
 
-  it("keeps identical transition classes with reduced motion on or off (LNAW-134)", () => {
-    stubMatchMedia(true);
-
-    reducedMotionState.current = true;
-    const reduced = renderWithIntl(<HeroLoopVisual />);
-    const reducedSignature = transitionSignature(reduced.container);
-    reduced.unmount();
-
-    reducedMotionState.current = false;
-    const animated = renderWithIntl(<HeroLoopVisual />);
-    const animatedSignature = transitionSignature(animated.container);
-
-    // The utility is CSS-only, so both motion modes declare the same transitions
-    // and only `prefers-reduced-motion` decides whether they run.
-    expect(animatedSignature).toEqual(reducedSignature);
-    expect(reducedSignature.length).toBe(27);
-    expect(
-      reducedSignature.every((entry) =>
-        entry.includes(REDUCED_MOTION_TRANSITION)
-      )
-    ).toBe(true);
-  });
-
-  it("keeps the transition classes stable across hydration with reduced motion (LNAW-134)", async () => {
-    reducedMotionState.current = true;
-    // Narrow viewport: the connectors are desktop-only, so both the server
-    // markup and the hydrated tree render the same set of transition nodes.
-    stubMatchMedia(false);
-
-    const element = withIntl(<HeroLoopVisual />);
+  it("hydrates without replacing the fixed-ratio shell", async () => {
     const container = document.createElement("div");
-    hydrationContainer = container;
-    container.innerHTML = renderToString(element);
     document.body.appendChild(container);
-
-    const serverSignature = transitionSignature(container);
-    expect(serverSignature.length).toBe(24);
-
-    const errors: string[] = [];
-    const errorSpy = vi
-      .spyOn(console, "error")
-      .mockImplementation((...args: unknown[]) => {
-        errors.push(args.map((arg) => String(arg)).join(" "));
-      });
-
+    container.innerHTML = renderToString(withIntl(<HeroLoopVisual />));
+    let root: Root | undefined;
     await act(async () => {
-      hydrationRoot = hydrateRoot(container, element);
+      root = hydrateRoot(container, withIntl(<HeroLoopVisual />));
     });
-
-    expect(errors.filter((msg) => /hydrat|did not match/i.test(msg))).toEqual(
-      []
+    expect(container.querySelector("[data-hero-loop]")).toHaveClass(
+      "aspect-[938/588]"
     );
-    // The CSS-only `motion-reduce` utility never flips a class after mount, so
-    // the hydrated frame matches the server markup.
-    expect(transitionSignature(container)).toEqual(serverSignature);
-
-    errorSpy.mockRestore();
+    await act(async () => {
+      root?.unmount();
+    });
+    container.remove();
   });
 });
