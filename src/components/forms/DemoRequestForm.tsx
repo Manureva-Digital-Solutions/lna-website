@@ -33,18 +33,55 @@ export function DemoRequestForm({ onClose, isModal }: DemoRequestFormProps) {
   // labels come from messages/en.json + messages/fr.json (ICP roles).
   const roles = Object.entries(t.raw("roles") as Record<string, string>);
 
+  function validateField(
+    field: keyof FormErrors,
+    value: string
+  ): string | undefined {
+    const trimmed = value.trim();
+    switch (field) {
+      case "name":
+        return trimmed ? undefined : t("errors.nameRequired");
+      case "email":
+        if (!trimmed) return t("errors.emailRequired");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+          return t("errors.emailInvalid");
+        }
+        return undefined;
+      case "company":
+        return trimmed ? undefined : t("errors.companyRequired");
+      case "role":
+        return trimmed ? undefined : t("errors.roleRequired");
+      default:
+        return undefined;
+    }
+  }
+
   function validate(form: FormData): FormErrors {
     const errs: FormErrors = {};
-    if (!form.get("name")) errs.name = t("errors.nameRequired");
-    const email = form.get("email") as string;
-    if (!email) {
-      errs.email = t("errors.emailRequired");
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      errs.email = t("errors.emailInvalid");
-    }
-    if (!form.get("company")) errs.company = t("errors.companyRequired");
-    if (!form.get("role")) errs.role = t("errors.roleRequired");
+    const nameErr = validateField("name", String(form.get("name") ?? ""));
+    if (nameErr) errs.name = nameErr;
+    const emailErr = validateField("email", String(form.get("email") ?? ""));
+    if (emailErr) errs.email = emailErr;
+    const companyErr = validateField(
+      "company",
+      String(form.get("company") ?? "")
+    );
+    if (companyErr) errs.company = companyErr;
+    const roleErr = validateField("role", String(form.get("role") ?? ""));
+    if (roleErr) errs.role = roleErr;
     return errs;
+  }
+
+  /** LNAW-158 — clear a field error as soon as its value becomes valid. */
+  function handleFieldChange(field: keyof FormErrors, value: string) {
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      const message = validateField(field, value);
+      if (message) next[field] = message;
+      else delete next[field];
+      return next;
+    });
   }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -187,9 +224,13 @@ export function DemoRequestForm({ onClose, isModal }: DemoRequestFormProps) {
             type="text"
             placeholder={t("namePlaceholder")}
             className={inputClassName}
+            aria-invalid={Boolean(errors.name)}
+            onChange={(e) => handleFieldChange("name", e.target.value)}
           />
           {errors.name && (
-            <p className="text-destructive mt-1 text-xs">{errors.name}</p>
+            <p className="text-destructive mt-1 text-xs" role="alert">
+              {errors.name}
+            </p>
           )}
         </div>
 
@@ -207,9 +248,13 @@ export function DemoRequestForm({ onClose, isModal }: DemoRequestFormProps) {
             type="email"
             placeholder={t("emailPlaceholder")}
             className={inputClassName}
+            aria-invalid={Boolean(errors.email)}
+            onChange={(e) => handleFieldChange("email", e.target.value)}
           />
           {errors.email && (
-            <p className="text-destructive mt-1 text-xs">{errors.email}</p>
+            <p className="text-destructive mt-1 text-xs" role="alert">
+              {errors.email}
+            </p>
           )}
         </div>
 
@@ -227,9 +272,13 @@ export function DemoRequestForm({ onClose, isModal }: DemoRequestFormProps) {
             type="text"
             placeholder={t("companyPlaceholder")}
             className={inputClassName}
+            aria-invalid={Boolean(errors.company)}
+            onChange={(e) => handleFieldChange("company", e.target.value)}
           />
           {errors.company && (
-            <p className="text-destructive mt-1 text-xs">{errors.company}</p>
+            <p className="text-destructive mt-1 text-xs" role="alert">
+              {errors.company}
+            </p>
           )}
         </div>
 
@@ -246,6 +295,8 @@ export function DemoRequestForm({ onClose, isModal }: DemoRequestFormProps) {
             name="role"
             defaultValue=""
             className={inputClassName}
+            aria-invalid={Boolean(errors.role)}
+            onChange={(e) => handleFieldChange("role", e.target.value)}
           >
             <option value="" disabled>
               {t("rolePlaceholder")}
@@ -257,7 +308,9 @@ export function DemoRequestForm({ onClose, isModal }: DemoRequestFormProps) {
             ))}
           </select>
           {errors.role && (
-            <p className="text-destructive mt-1 text-xs">{errors.role}</p>
+            <p className="text-destructive mt-1 text-xs" role="alert">
+              {errors.role}
+            </p>
           )}
         </div>
 

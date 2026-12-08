@@ -252,4 +252,98 @@ describe("DemoRequestForm ICP roles", () => {
       ).toHaveValue(key);
     }
   });
+
+  it("clears each field error as soon as that field becomes valid (LNAW-158)", async () => {
+    const user = userEvent.setup();
+    renderWithIntl(<DemoRequestForm />);
+
+    await user.click(screen.getByRole("button", { name: en.demoForm.submit }));
+
+    expect(
+      await screen.findByText(en.demoForm.errors.nameRequired)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(en.demoForm.errors.emailRequired)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(en.demoForm.errors.companyRequired)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(en.demoForm.errors.roleRequired)
+    ).toBeInTheDocument();
+
+    await user.type(
+      screen.getByLabelText(new RegExp(en.demoForm.nameLabel)),
+      "Ada Broker"
+    );
+    expect(
+      screen.queryByText(en.demoForm.errors.nameRequired)
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText(en.demoForm.errors.emailRequired)
+    ).toBeInTheDocument();
+
+    await user.type(
+      screen.getByLabelText(new RegExp(en.demoForm.emailLabel)),
+      "not-an-email"
+    );
+    expect(
+      screen.getByText(en.demoForm.errors.emailInvalid)
+    ).toBeInTheDocument();
+
+    await user.clear(screen.getByLabelText(new RegExp(en.demoForm.emailLabel)));
+    await user.type(
+      screen.getByLabelText(new RegExp(en.demoForm.emailLabel)),
+      "ada@cabinet.fr"
+    );
+    expect(
+      screen.queryByText(en.demoForm.errors.emailInvalid)
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(en.demoForm.errors.emailRequired)
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText(en.demoForm.errors.companyRequired)
+    ).toBeInTheDocument();
+
+    await user.type(
+      screen.getByLabelText(new RegExp(en.demoForm.companyLabel)),
+      "Cabinet Ada"
+    );
+    expect(
+      screen.queryByText(en.demoForm.errors.companyRequired)
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText(en.demoForm.errors.roleRequired)
+    ).toBeInTheDocument();
+
+    await user.selectOptions(
+      screen.getByLabelText(new RegExp(en.demoForm.roleLabel)),
+      "insuranceBroker"
+    );
+    expect(
+      screen.queryByText(en.demoForm.errors.roleRequired)
+    ).not.toBeInTheDocument();
+  });
+
+  it("clears FR field errors on valid input without resubmit (LNAW-158)", async () => {
+    const user = userEvent.setup();
+    renderWithIntl(<DemoRequestForm />, { locale: "fr" });
+
+    await user.click(screen.getByRole("button", { name: fr.demoForm.submit }));
+    expect(
+      await screen.findByText(fr.demoForm.errors.nameRequired)
+    ).toBeInTheDocument();
+
+    await user.type(
+      screen.getByLabelText(new RegExp(fr.demoForm.nameLabel)),
+      "Camille Marin"
+    );
+    expect(
+      screen.queryByText(fr.demoForm.errors.nameRequired)
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText(fr.demoForm.errors.emailRequired)
+    ).toBeInTheDocument();
+  });
 });
