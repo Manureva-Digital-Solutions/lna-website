@@ -11,26 +11,33 @@ import { useHasMounted } from "@/lib/use-has-mounted";
 export const HERO_LOOP_WIDTH = 1876;
 export const HERO_LOOP_HEIGHT = 1176;
 
+/** Matches site `min-[672px]` — mobile sources below this width. */
+export const HERO_LOOP_MOBILE_MEDIA = "(max-width: 671px)";
+
 export type HeroLoopSources = {
   webmSrc: string;
   mp4Src: string;
+  mobileWebmSrc: string;
+  mobileMp4Src: string;
   posterSrc: string;
 };
 
-/** LNAW-157 — locale packs under /media/lna-hero-loop-v3-{fr|en}.* */
+/** LNAW-157 — locale packs under /media/lna-hero-loop-v3-{fr|en}.* (+ -mobile). */
 export function heroLoopSources(locale: string): HeroLoopSources {
   const lang = locale === "fr" ? "fr" : "en";
   const base = `/media/lna-hero-loop-v3-${lang}`;
   return {
     webmSrc: `${base}.webm`,
     mp4Src: `${base}.mp4`,
+    mobileWebmSrc: `${base}-mobile.webm`,
+    mobileMp4Src: `${base}-mobile.mp4`,
     posterSrc: `${base}-poster.png`,
   };
 }
 
 /**
  * LNAW-157 — replace the HTML hero demo panel with a muted looping video.
- * Playback is scripted only when on-screen and motion is allowed.
+ * preload=none until in view; mobile media query picks lighter encodes.
  * WCAG 2.2.2 pause control (clip > 5 s). prefers-reduced-motion → poster only.
  */
 export function HeroLoopVisual() {
@@ -46,6 +53,8 @@ export function HeroLoopVisual() {
   const [inView, setInView] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const [playing, setPlaying] = useState(false);
+  /** Poster covers the panel until the first play after deferred load. */
+  const [awaitingFirstFrame, setAwaitingFirstFrame] = useState(true);
 
   // SSR + first paint: poster only (stable hydration). After mount, honour reduced motion.
   const showPosterOnly = !mounted || prefersReduced === true;
@@ -65,7 +74,10 @@ export function HeroLoopVisual() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video || showPosterOnly) return;
-    const onPlay = () => setPlaying(true);
+    const onPlay = () => {
+      setPlaying(true);
+      setAwaitingFirstFrame(false);
+    };
     const onPause = () => setPlaying(false);
     video.addEventListener("play", onPlay);
     video.addEventListener("pause", onPause);
@@ -84,6 +96,10 @@ export function HeroLoopVisual() {
     video.defaultMuted = true;
 
     if (inView && !userPaused) {
+      // preload="none" — only fetch bytes once the hero is on screen.
+      if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+        video.load();
+      }
       void video.play().catch(() => {
         /* autoplay blocked or media not ready — pause UI stays via events */
       });
@@ -110,6 +126,9 @@ export function HeroLoopVisual() {
       return;
     }
     setUserPaused(false);
+    if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+      video.load();
+    }
     void video.play().catch(() => {
       /* ignore */
     });
@@ -142,14 +161,37 @@ export function HeroLoopVisual() {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="none"
             poster={sources.posterSrc}
             aria-hidden="true"
             data-hero-loop-video
           >
+            {/* Mobile first — lighter encodes selected by viewport media query. */}
+            <source
+              src={sources.mobileWebmSrc}
+              type="video/webm"
+              media={HERO_LOOP_MOBILE_MEDIA}
+            />
+            <source
+              src={sources.mobileMp4Src}
+              type="video/mp4"
+              media={HERO_LOOP_MOBILE_MEDIA}
+            />
             <source src={sources.webmSrc} type="video/webm" />
             <source src={sources.mp4Src} type="video/mp4" />
           </video>
+          {awaitingFirstFrame ? (
+            // eslint-disable-next-line @next/next/no-img-element -- covers panel until deferred load plays
+            <img
+              className="pointer-events-none absolute inset-0 block size-full object-cover"
+              src={sources.posterSrc}
+              alt=""
+              width={HERO_LOOP_WIDTH}
+              height={HERO_LOOP_HEIGHT}
+              data-hero-loop-poster-pending
+              aria-hidden="true"
+            />
+          ) : null}
           {/* Fallback description for AT; visually covered by the video when playing. */}
           {/* eslint-disable-next-line @next/next/no-img-element -- a11y alt carrier */}
           <img

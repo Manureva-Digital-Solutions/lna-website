@@ -6,6 +6,7 @@ import { NextIntlClientProvider } from "next-intl";
 import type { ReactElement } from "react";
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import {
+  HERO_LOOP_MOBILE_MEDIA,
   HeroLoopVisual,
   heroLoopSources,
 } from "@/components/landing/visuals/HeroLoopVisual";
@@ -82,6 +83,7 @@ describe("HeroLoopVisual (LNAW-157)", () => {
     ) {
       this.dispatchEvent(new Event("pause"));
     });
+    HTMLMediaElement.prototype.load = vi.fn();
   });
 
   afterEach(() => {
@@ -89,14 +91,16 @@ describe("HeroLoopVisual (LNAW-157)", () => {
     vi.restoreAllMocks();
   });
 
-  it("exposes locale FR/EN media packs under /media", () => {
+  it("exposes locale FR/EN desktop + mobile media packs under /media", () => {
     expect(heroLoopSources("fr")).toEqual({
       webmSrc: "/media/lna-hero-loop-v3-fr.webm",
       mp4Src: "/media/lna-hero-loop-v3-fr.mp4",
+      mobileWebmSrc: "/media/lna-hero-loop-v3-fr-mobile.webm",
+      mobileMp4Src: "/media/lna-hero-loop-v3-fr-mobile.mp4",
       posterSrc: "/media/lna-hero-loop-v3-fr-poster.png",
     });
-    expect(heroLoopSources("en").webmSrc).toBe(
-      "/media/lna-hero-loop-v3-en.webm"
+    expect(heroLoopSources("en").mobileWebmSrc).toBe(
+      "/media/lna-hero-loop-v3-en-mobile.webm"
     );
     const root = process.cwd();
     for (const lang of ["fr", "en"] as const) {
@@ -104,6 +108,11 @@ describe("HeroLoopVisual (LNAW-157)", () => {
         expect(
           existsSync(
             join(root, "public/media", `lna-hero-loop-v3-${lang}.${ext}`)
+          )
+        ).toBe(true);
+        expect(
+          existsSync(
+            join(root, "public/media", `lna-hero-loop-v3-${lang}-mobile.${ext}`)
           )
         ).toBe(true);
       }
@@ -115,7 +124,7 @@ describe("HeroLoopVisual (LNAW-157)", () => {
     }
   });
 
-  it("renders muted looping video with webm then mp4 and fixed aspect ratio", async () => {
+  it("defers download (preload=none) and lists mobile then desktop sources", async () => {
     const { container } = renderWithIntl(<HeroLoopVisual />);
     await act(async () => {});
     const figure = container.querySelector("[data-hero-loop]");
@@ -129,18 +138,24 @@ describe("HeroLoopVisual (LNAW-157)", () => {
     expect(video.getAttribute("playsinline")).not.toBeNull();
     expect(video.getAttribute("aria-hidden")).toBe("true");
     expect(video.getAttribute("autoplay")).toBeNull();
-    const sources = [...video.querySelectorAll("source")].map((s) =>
-      s.getAttribute("src")
-    );
-    expect(sources[0]).toMatch(/\.webm$/);
-    expect(sources[1]).toMatch(/\.mp4$/);
+    expect(video.getAttribute("preload")).toBe("none");
+    const sourceEls = [...video.querySelectorAll("source")];
+    expect(sourceEls).toHaveLength(4);
+    expect(sourceEls[0].getAttribute("src")).toMatch(/-mobile\.webm$/);
+    expect(sourceEls[0].getAttribute("media")).toBe(HERO_LOOP_MOBILE_MEDIA);
+    expect(sourceEls[1].getAttribute("src")).toMatch(/-mobile\.mp4$/);
+    expect(sourceEls[1].getAttribute("media")).toBe(HERO_LOOP_MOBILE_MEDIA);
+    expect(sourceEls[2].getAttribute("src")).toMatch(/\.webm$/);
+    expect(sourceEls[2].getAttribute("media")).toBeNull();
+    expect(sourceEls[3].getAttribute("src")).toMatch(/\.mp4$/);
+    expect(HTMLMediaElement.prototype.load).toHaveBeenCalled();
   });
 
   it("serves FR packs on /fr and EN packs on /en", async () => {
     const { container: enRoot, unmount } = renderWithIntl(<HeroLoopVisual />);
     await act(async () => {});
     expect(enRoot.querySelector("source")?.getAttribute("src")).toContain(
-      "-en."
+      "lna-hero-loop-v3-en"
     );
     unmount();
 
@@ -149,7 +164,7 @@ describe("HeroLoopVisual (LNAW-157)", () => {
     });
     await act(async () => {});
     expect(frRoot.querySelector("source")?.getAttribute("src")).toContain(
-      "-fr."
+      "lna-hero-loop-v3-fr"
     );
     expect(
       screen.getByAltText(fr.home.hero.visual.videoAlt)
