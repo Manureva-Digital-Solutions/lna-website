@@ -25,7 +25,7 @@ describe("LNAW-124 homepage review/confidence cue removal", () => {
     );
     expect(fr.home.hero.description).not.toMatch(/fiabilité/i);
     expect(en.home.howItWorks.download.label).toBe("Download your Excel");
-    expect(fr.home.howItWorks.download.label).toBe("Téléchargez votre Excel");
+    expect(fr.home.howItWorks.download.label).toBe("Télécharger votre Excel");
   });
 
   it("renders EN hero, bands and steps without review/confidence cues", () => {
@@ -68,7 +68,7 @@ describe("LNAW-124 homepage review/confidence cue removal", () => {
       screen.getByRole("heading", { name: "Un Excel prêt à partager" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Téléchargez votre Excel" })
+      screen.getByRole("heading", { name: "Télécharger votre Excel" })
     ).toBeInTheDocument();
   });
 });
