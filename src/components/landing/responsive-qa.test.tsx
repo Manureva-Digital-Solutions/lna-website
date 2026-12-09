@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Hero } from "@/components/landing/Hero";
 import { FinalCta } from "@/components/landing/FinalCta";
-import { FilledComparisonSheet } from "@/components/landing/visuals/FilledComparisonSheet";
+import { BeforeAfterLoopVisual } from "@/components/landing/visuals/BeforeAfterLoopVisual";
 import { Header } from "@/components/layout/header";
 import { renderWithIntl } from "@/test/render";
 import en from "../../../messages/en.json";
@@ -10,6 +10,7 @@ import en from "../../../messages/en.json";
 /**
  * LNAW-82 — lock responsive contracts from frozen ≤672 / ticket AC.
  * LNAW-124 — confidence/review grid contracts removed with the grid itself.
+ * LNAW-160 — fields stage uses P2 before/after loop (not FilledComparisonSheet).
  */
 describe("LNAW-82 responsive contracts", () => {
   it("makes the hero primary CTA full width below 672px", () => {
@@ -31,11 +32,14 @@ describe("LNAW-82 responsive contracts", () => {
     expect(cta).toHaveClass("pl-4");
   });
 
-  it("keeps the filled comparison sheet usable below 672px without review cues", () => {
-    const { container } = renderWithIntl(<FilledComparisonSheet />);
+  it("keeps the fields before/after loop usable below 672px without review cues", () => {
+    const { container } = renderWithIntl(<BeforeAfterLoopVisual />);
     expect(
-      container.querySelector("[data-filled-comparison-sheet]")
+      container.querySelector("[data-before-after-loop]")
     ).toBeInTheDocument();
+    expect(container.querySelector("[data-before-after-loop]")).toHaveClass(
+      "aspect-[480/940]"
+    );
     expect(screen.queryByText(/\[REVIEW\]/)).not.toBeInTheDocument();
   });
 

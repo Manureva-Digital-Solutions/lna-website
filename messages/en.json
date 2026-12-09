@@ -155,6 +155,7 @@
         "heading": "Every field in its place",
         "body": "Amounts, dates, terms: every value from the PDF lands in the right column.",
         "tableCaption": "Filled comparison sheet: one row per guarantee, one column per issuer.",
+        "videoAlt": "Illustrative demo: today values are pasted cell by cell into Excel with a typo flagged, then with LNA the same nine cells fill in one pass",
         "provenance": "Same sample values and fictional issuers as the hero comparison sheet."
       },
       "validation": {

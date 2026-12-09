@@ -155,6 +155,7 @@
         "heading": "Chaque champ à sa place",
         "body": "Montants, dates, durées : chaque valeur du PDF arrive dans la bonne colonne.",
         "tableCaption": "Tableau comparatif rempli : une ligne par garantie, une colonne par émetteur.",
+        "videoAlt": "Démonstration illustrative : aujourd'hui les valeurs sont collées cellule par cellule dans Excel avec une erreur de saisie, puis avec LNA les neuf mêmes cellules se remplissent en une passe",
         "provenance": "Mêmes valeurs d'exemple et émetteurs fictifs que le tableau comparatif du hero."
       },
       "validation": {

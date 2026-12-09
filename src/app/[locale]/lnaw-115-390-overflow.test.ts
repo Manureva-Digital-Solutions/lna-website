@@ -29,12 +29,14 @@ describe("LNAW-115 390px overflow containment", () => {
   });
 
   it("scopes marketing Excel compact to narrow screens; keeps titles", () => {
-    expect(
-      read("src/components/landing/visuals/FilledComparisonSheet.tsx")
-    ).toMatch(/compact="narrow"/);
     expect(read("src/components/landing/visuals/BeforeAfterExcel.tsx")).toMatch(
       /compact="narrow"/
     );
+    const beforeAfterLoop = read(
+      "src/components/landing/visuals/BeforeAfterLoopVisual.tsx"
+    );
+    expect(beforeAfterLoop).toMatch(/aspect-\[480\/940\]/);
+    expect(beforeAfterLoop).toMatch(/min-\[672px\]:aspect-\[920\/500\]/);
     const howItWorks = read("src/components/landing/HowItWorks.tsx");
     expect(howItWorks).toMatch(/tHero\("visual\.provenance"\)/);
     expect(howItWorks).toMatch(

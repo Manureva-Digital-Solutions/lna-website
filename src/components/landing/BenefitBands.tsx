@@ -7,7 +7,7 @@ import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BeforeAfterExcel } from "@/components/landing/visuals/BeforeAfterExcel";
 import { RoleClassification } from "@/components/landing/visuals/RoleClassification";
-import { FilledComparisonSheet } from "@/components/landing/visuals/FilledComparisonSheet";
+import { BeforeAfterLoopVisual } from "@/components/landing/visuals/BeforeAfterLoopVisual";
 import { ExportGate } from "@/components/landing/visuals/ExportGate";
 import { appUrls } from "@/lib/app-urls";
 
@@ -88,8 +88,14 @@ export function BenefitBands() {
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
-            <div className="bg-gray-10 max-w-full min-w-0 overflow-x-auto p-2 max-[1056px]:mt-4 max-[671px]:mt-3 min-[1056px]:col-span-11 min-[1056px]:mt-0 min-[1313px]:p-12 sm:p-4 md:p-8">
-              <FilledComparisonSheet />
+            <div
+              data-fields-stage
+              className="bg-gray-10 flex max-w-full min-w-0 flex-col gap-3 overflow-x-auto p-2 max-[1056px]:mt-4 max-[671px]:mt-3 min-[1056px]:col-span-11 min-[1056px]:mt-0 min-[1313px]:p-12 sm:p-4 md:p-8"
+            >
+              <BeforeAfterLoopVisual />
+              <p className="text-muted-foreground w-full min-w-0 text-[11px] leading-4 text-pretty break-words">
+                {t("fields.provenance")}
+              </p>
             </div>
           </div>
         </AnimateIn>
