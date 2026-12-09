@@ -29,9 +29,9 @@ describe("LNAW-115 390px overflow containment", () => {
   });
 
   it("scopes marketing Excel compact to narrow screens; keeps titles", () => {
-    expect(read("src/components/landing/visuals/BeforeAfterExcel.tsx")).toMatch(
-      /compact="narrow"/
-    );
+    const tileLoop = read("src/components/landing/visuals/TileLoopVisual.tsx");
+    expect(tileLoop).toMatch(/aspect-\[32\/15\]/);
+    expect(tileLoop).toMatch(/object-contain/);
     const beforeAfterLoop = read(
       "src/components/landing/visuals/BeforeAfterLoopVisual.tsx"
     );

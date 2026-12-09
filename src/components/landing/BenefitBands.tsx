@@ -5,8 +5,10 @@ import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
-import { BeforeAfterExcel } from "@/components/landing/visuals/BeforeAfterExcel";
-import { RoleClassification } from "@/components/landing/visuals/RoleClassification";
+import {
+  MixedBatchLoopVisual,
+  YourTemplateLoopVisual,
+} from "@/components/landing/visuals/TileLoopVisual";
 import { BeforeAfterLoopVisual } from "@/components/landing/visuals/BeforeAfterLoopVisual";
 import { ExportGate } from "@/components/landing/visuals/ExportGate";
 import { appUrls } from "@/lib/app-urls";
@@ -14,21 +16,27 @@ import { appUrls } from "@/lib/app-urls";
 /**
  * LNAW-97 — frozen v4 from lna-v4-fr.html:
  * tiles2 → split (c1-5 | c6-16 stage) → split.rev (c1-10 stage | c11-16).
+ * LNAW-161 — tile visuals are P4/P3 loops (fixed 32/15, no crop).
  */
 function FeatureTile({
   heading,
   body,
   visual,
+  provenance,
 }: {
   heading: string;
   body: string;
   visual: ReactNode;
+  provenance: string;
 }) {
   return (
     <article className="bg-gray-10 flex h-full min-w-0 flex-col overflow-hidden rounded-none shadow-none">
-      {/* .tile .vis — 32px sides/top, height 330 */}
-      <div className="flex items-center px-2 pt-3 max-[672px]:h-auto max-sm:px-2 sm:px-4 sm:pt-4 md:h-[330px] md:px-8 md:pt-8">
-        <div className="w-full min-w-0 overflow-x-auto">{visual}</div>
+      {/* Fixed 32/15 video box + provenance (no fixed-height crop shell). */}
+      <div className="flex w-full min-w-0 flex-col gap-3 px-2 pt-3 sm:px-4 sm:pt-4 md:px-8 md:pt-8">
+        {visual}
+        <p className="text-muted-foreground w-full min-w-0 text-[11px] leading-4 text-pretty break-words">
+          {provenance}
+        </p>
       </div>
       {/* .tile .txt — 32px */}
       <div className="flex min-w-0 flex-col px-4 pt-6 pb-8 md:p-8">
@@ -53,18 +61,20 @@ export function BenefitBands() {
           </h2>
         </AnimateIn>
 
-        {/* HTML tiles (LNAW-97) — live BeforeAfterExcel + RoleClassification. */}
+        {/* LNAW-161 — P4 your-template + P3 mixed-batch loops. */}
         <AnimateIn>
           <div className="border-gray-20 bg-gray-20 grid grid-cols-1 gap-px border min-[1056px]:grid-cols-2 min-[1056px]:items-stretch">
             <FeatureTile
               heading={t("template.heading")}
               body={t("template.body")}
-              visual={<BeforeAfterExcel />}
+              visual={<YourTemplateLoopVisual />}
+              provenance={t("template.provenance")}
             />
             <FeatureTile
               heading={t("mixed.heading")}
               body={t("mixed.body")}
-              visual={<RoleClassification />}
+              visual={<MixedBatchLoopVisual />}
+              provenance={t("mixed.provenance")}
             />
           </div>
         </AnimateIn>

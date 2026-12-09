@@ -84,10 +84,11 @@ describe("LNAW-140 product loop assets and guards", () => {
     expect(page).not.toMatch(/youtube\.com|dQw4w9WgXcQ/);
   });
 
-  it("keeps BenefitBands on HTML tiles (no ProductLoop frame duplicate)", () => {
+  it("keeps BenefitBands on P3/P4 tile loops (no ProductLoop frame duplicate)", () => {
     const bands = read("src/components/landing/BenefitBands.tsx");
-    expect(bands).toMatch(/BeforeAfterExcel/);
-    expect(bands).toMatch(/RoleClassification/);
+    expect(bands).toMatch(/YourTemplateLoopVisual/);
+    expect(bands).toMatch(/MixedBatchLoopVisual/);
+    expect(bands).not.toMatch(/BeforeAfterExcel|RoleClassification/);
     expect(bands).not.toMatch(
       /ProductLoop|frame-ce-que-vous-obtenez|data-home-product-frame/
     );
