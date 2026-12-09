@@ -139,6 +139,7 @@
         "body": "You get back the file you dropped in, filled. LNA writes cell by cell into your template: formatting, calculated columns and formulas stay exactly as you built them.",
         "before": "Your template, as you dropped it in",
         "after": "The same file, filled",
+        "videoAlt": "Illustrative demo: a broker's branded Excel template fills in, the cheapest-offer gap formula recalculates, and conditional formatting highlights the best quote",
         "provenance": "Same illustrative sheet as the hero: empty template on the left, filled from the sample PDFs on the right."
       },
       "mixed": {
@@ -149,6 +150,7 @@
         "roleHealth": "Health cover quote",
         "roleContract": "Contract / terms",
         "roleOther": "Other",
+        "videoAlt": "Illustrative demo: six unsorted PDFs land in a pile, each is labelled by document type, and an unrelated invoice is set aside as Other",
         "provenance": "Sample filenames for the hero demo (Lumina Cover, Atelier Protect, Rive Prévoyance + amortisation). Fictional issuers only."
       },
       "fields": {

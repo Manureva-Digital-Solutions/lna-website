@@ -139,6 +139,7 @@
         "body": "Vous récupérez le fichier que vous avez déposé, rempli. LNA écrit cellule par cellule dans votre modèle : la mise en forme, les colonnes calculées et les formules restent celles que vous avez construites.",
         "before": "Votre modèle, tel que vous l'avez déposé",
         "after": "Le même fichier, rempli",
+        "videoAlt": "Démonstration illustrative : le modèle Excel d'un courtier se remplit, la formule d'écart avec le moins cher se recalcule, et la mise en forme conditionnelle met en vert la meilleure offre",
         "provenance": "Même feuille illustrative que le hero : modèle vide à gauche, rempli à partir des PDF d'exemple à droite."
       },
       "mixed": {
@@ -149,6 +150,7 @@
         "roleHealth": "Devis complémentaire santé",
         "roleContract": "Contrat / conditions générales",
         "roleOther": "Autre",
+        "videoAlt": "Démonstration illustrative : six PDF non triés arrivent en tas, chacun reçoit son type de document, et une facture hors sujet est mise de côté en Autre",
         "provenance": "Noms de fichiers d'exemple pour la démo du hero (Lumina Cover, Atelier Protect, Rive Prévoyance + amortissement). Émetteurs fictifs uniquement."
       },
       "fields": {

@@ -1,31 +1,48 @@
-import { screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { BenefitBands } from "@/components/landing/BenefitBands";
 import { renderWithIntl } from "@/test/render";
+import en from "../../../messages/en.json";
+
+vi.mock("framer-motion", async () => {
+  const actual =
+    await vi.importActual<typeof import("framer-motion")>("framer-motion");
+  return {
+    ...actual,
+    useReducedMotion: () => true,
+  };
+});
 
 describe("BenefitBands", () => {
-  it("renders both feature tiles with template and mixed-batch visuals", () => {
-    renderWithIntl(<BenefitBands />);
+  it("renders both feature tiles with P4/P3 loops and provenance", () => {
+    const { container } = renderWithIntl(<BenefitBands />);
 
     expect(
-      screen.getByRole("heading", { name: "Your Excel template, not ours" })
+      screen.getByRole("heading", { name: en.home.bands.template.heading })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Drop in the whole mixed batch" })
+      screen.getByRole("heading", { name: en.home.bands.mixed.heading })
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Your template, as you dropped it in")
-    ).toBeInTheDocument();
-    expect(screen.getByText("The same file, filled")).toBeInTheDocument();
-    expect(screen.getByText("devis-lumina-2026.pdf")).toBeInTheDocument();
-    expect(screen.getByText("devis-atelier-2026.pdf")).toBeInTheDocument();
-    expect(screen.getByText("devis-rive-2026.pdf")).toBeInTheDocument();
+      container.querySelector('[data-tile-loop="your-template"]')
+    ).not.toBeNull();
     expect(
-      screen.queryByText(/generali|metlife|malakoff/i)
-    ).not.toBeInTheDocument();
-    expect(screen.getAllByText("Loan insurance quote").length).toBeGreaterThan(
-      0
-    );
+      container.querySelector('[data-tile-loop="mixed-batch"]')
+    ).not.toBeNull();
+    expect(
+      screen.getByAltText(en.home.bands.template.videoAlt)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByAltText(en.home.bands.mixed.videoAlt)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(en.home.bands.template.provenance)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(en.home.bands.mixed.provenance)
+    ).toBeInTheDocument();
   });
 
   it("exposes Try it as a text link, not a ghost button", () => {
@@ -52,23 +69,14 @@ describe("BenefitBands", () => {
     ).not.toBeNull();
   });
 
-  it("formats filled mini-sheet quotité as whole percents (before stays blank)", () => {
-    renderWithIntl(<BenefitBands />);
-
-    const beforeCaption = screen.getByText(
-      "Your template, as you dropped it in"
+  it("uses P3/P4 tile loops instead of a cropped md:h-[330px] HTML stage", () => {
+    const src = readFileSync(
+      join(process.cwd(), "src/components/landing/BenefitBands.tsx"),
+      "utf8"
     );
-    const beforeSheet = beforeCaption.parentElement;
-    expect(beforeSheet).not.toBeNull();
-    expect(within(beforeSheet!).queryByText("100%")).not.toBeInTheDocument();
-    expect(within(beforeSheet!).queryByText("50%")).not.toBeInTheDocument();
-
-    const afterCaption = screen.getByText("The same file, filled");
-    const afterSheet = afterCaption.parentElement;
-    expect(afterSheet).not.toBeNull();
-    expect(within(afterSheet!).getAllByText("100%").length).toBeGreaterThan(0);
-    expect(within(afterSheet!).getAllByText("50%").length).toBeGreaterThan(0);
-    expect(within(afterSheet!).queryByText("100.00%")).not.toBeInTheDocument();
-    expect(within(afterSheet!).queryByText("50.00%")).not.toBeInTheDocument();
+    expect(src).toMatch(/YourTemplateLoopVisual/);
+    expect(src).toMatch(/MixedBatchLoopVisual/);
+    expect(src).not.toMatch(/md:h-\[330px\]/);
+    expect(src).not.toMatch(/BeforeAfterExcel|RoleClassification/);
   });
 });
