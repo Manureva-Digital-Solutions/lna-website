@@ -93,7 +93,7 @@ describe("LNAW-95 localisation", () => {
     expect(en.home.howItWorks.download.description).toBe(
       "Get your file, filled in and ready to use."
     );
-    expect(fr.home.howItWorks.download.label).toBe("Téléchargez votre Excel");
+    expect(fr.home.howItWorks.download.label).toBe("Télécharger votre Excel");
     expect(fr.home.howItWorks.download.description).toBe(
       "Récupérez votre fichier, rempli, prêt à l'emploi."
     );
