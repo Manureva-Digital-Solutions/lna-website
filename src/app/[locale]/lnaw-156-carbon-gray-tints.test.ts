@@ -23,6 +23,7 @@ describe("LNAW-156 Carbon gray tints", () => {
     "src/app/[locale]/about/page.tsx",
     "src/app/[locale]/design-system/page.tsx",
     "src/components/landing/visuals/StepsLoopVisual.tsx",
+    "src/components/landing/visuals/BeforeAfterLoopVisual.tsx",
     "src/components/landing/visuals/HeroLoopVisual.tsx",
     "src/components/landing/HowItWorks.tsx",
     "src/components/landing/visuals/UseCaseBeforeAfter.tsx",

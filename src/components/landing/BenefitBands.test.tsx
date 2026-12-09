@@ -39,9 +39,7 @@ describe("BenefitBands", () => {
 
   it("keeps fields and export stages aligned with tiles (no mobile -mx bleed)", () => {
     const { container } = renderWithIntl(<BenefitBands />);
-    const fieldsStage = container
-      .querySelector("[data-filled-comparison-sheet]")
-      ?.closest(".bg-gray-10");
+    const fieldsStage = container.querySelector("[data-fields-stage]");
     const exportStage = container
       .querySelector("[data-export-gate]")
       ?.closest(".bg-gray-10");
@@ -49,6 +47,9 @@ describe("BenefitBands", () => {
     expect(exportStage).toBeTruthy();
     expect(fieldsStage!.className).not.toMatch(/-mx-4/);
     expect(exportStage!.className).not.toMatch(/-mx-4/);
+    expect(
+      fieldsStage!.querySelector("[data-before-after-loop]")
+    ).not.toBeNull();
   });
 
   it("formats filled mini-sheet quotité as whole percents (before stays blank)", () => {
