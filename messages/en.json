@@ -10,7 +10,7 @@
     },
     "pricing": {
       "title": "LNA Pricing — Plans for Every Team Size",
-      "description": "Simple, transparent pricing for LNA's AI document processing platform. Starter from €39/mo. 14-day free trial on all plans, credit card required."
+      "description": "Simple, transparent pricing for LNA's AI document processing platform. Starter from €39/mo. 14-day free trial on all plans, no credit card required."
     },
     "about": {
       "title": "About LNA — Intelligent Document Processing by Lemon Tree SAS",
@@ -242,6 +242,10 @@
         "provenance": "Illustrative demo: fictional users and file names. Not a real client audit log."
       }
     },
+    "pricingTeaser": {
+      "line": "From €39/month · 14-day free trial, no credit card required",
+      "cta": "See pricing"
+    },
     "finalCta": {
       "heading": "Try it on my documents",
       "reassurance": "Create an account, drop in a template and two or three PDFs. You see the result before deciding anything.",
@@ -393,7 +397,7 @@
         "priceAnnual": "€32.50",
         "savings": "Save €78/year",
         "cta": "Start Free Trial",
-        "microcopy": "14-day free trial · Credit card required",
+        "microcopy": "14-day free trial · No credit card required",
         "features": {
           "f1": "Up to 500 documents/month",
           "f2": "3 user seats",
@@ -417,7 +421,7 @@
         "priceAnnual": "€82.50",
         "savings": "Save €198/year",
         "cta": "Start Free Trial",
-        "microcopy": "14-day free trial · Credit card required",
+        "microcopy": "14-day free trial · No credit card required",
         "features": {
           "f1": "Up to 5,000 documents/month",
           "f2": "15 user seats",
@@ -435,7 +439,7 @@
         "priceAnnual": "€207.50",
         "savings": "Save €498/year",
         "cta": "Start Free Trial",
-        "microcopy": "14-day free trial · Credit card required",
+        "microcopy": "14-day free trial · No credit card required",
         "features": {
           "f1": "Up to 20,000 documents/month",
           "f2": "50 user seats",
@@ -468,7 +472,7 @@
     },
     "trust": {
       "t1": "14-day free trial on all plans",
-      "t2": "Credit card required for the trial",
+      "t2": "No credit card required for the trial",
       "t3": "Cancel anytime"
     },
     "comparison": {
@@ -539,7 +543,7 @@
       "heading": "Frequently Asked Questions",
       "q1": {
         "question": "Is there a free trial?",
-        "answer": "Yes. All paid plans include a 14-day free trial. A credit card is required to start the trial. You get full access to all features in your chosen plan during the trial period — so you can evaluate everything before committing."
+        "answer": "Yes. All paid plans include a 14-day free trial. No credit card is required to start the trial. You get full access to all features in your chosen plan during the trial period — so you can evaluate everything before committing."
       },
       "q2": {
         "question": "How does billing work?",
@@ -862,7 +866,7 @@
       "b2": "All prices are in EUR and exclude tax. VAT is applied according to the customer's country (20% in France).",
       "b3": "Annual plans are billed in full at the start of the annual term",
       "b4": "We reserve the right to change pricing with 30 days' notice",
-      "b5": "All paid plans include a 14-day free trial, credit card required"
+      "b5": "All paid plans include a 14-day free trial, no credit card required"
     },
     "s7": {
       "intro": "You may cancel your subscription at any time from your account settings:",

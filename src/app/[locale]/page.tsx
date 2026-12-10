@@ -4,6 +4,7 @@ import { BenefitBands } from "@/components/landing/BenefitBands";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { UseCases } from "@/components/landing/UseCases";
 import { TrustSection } from "@/components/landing/TrustSection";
+import { PricingTeaser } from "@/components/landing/PricingTeaser";
 import { FinalCta } from "@/components/landing/FinalCta";
 
 export default async function HomePage({
@@ -21,6 +22,7 @@ export default async function HomePage({
       <BenefitBands />
       <UseCases />
       <TrustSection />
+      <PricingTeaser />
       <FinalCta />
     </>
   );

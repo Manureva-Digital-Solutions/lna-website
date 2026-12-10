@@ -10,7 +10,7 @@
     },
     "pricing": {
       "title": "Tarifs LNA — Des offres pour chaque taille d'équipe",
-      "description": "Des tarifs simples et transparents pour la plateforme de traitement documentaire IA de LNA. À partir de 39 €/mois. Essai gratuit de 14 jours sur toutes les offres, carte bancaire requise."
+      "description": "Des tarifs simples et transparents pour la plateforme de traitement documentaire IA de LNA. À partir de 39 €/mois. Essai gratuit de 14 jours sur toutes les offres, sans carte bancaire."
     },
     "about": {
       "title": "À propos de LNA — Traitement Documentaire Intelligent par Lemon Tree SAS",
@@ -242,6 +242,10 @@
         "provenance": "Démo illustrative : utilisateurs et noms de fichiers fictifs. Pas un journal d'audit client réel."
       }
     },
+    "pricingTeaser": {
+      "line": "À partir de 39 €/mois · Essai gratuit de 14 jours, sans carte bancaire",
+      "cta": "Voir les tarifs"
+    },
     "finalCta": {
       "heading": "Tester sur mes documents",
       "reassurance": "Vous créez un compte, vous déposez un modèle et deux ou trois PDF. Vous voyez le résultat avant de décider quoi que ce soit.",
@@ -393,7 +397,7 @@
         "priceAnnual": "32,50 €",
         "savings": "Économisez 78 €/an",
         "cta": "Démarrer l'essai gratuit",
-        "microcopy": "Essai gratuit de 14 jours · Carte bancaire requise",
+        "microcopy": "Essai gratuit de 14 jours · Sans carte bancaire",
         "features": {
           "f1": "Jusqu'à 500 documents/mois",
           "f2": "3 postes utilisateurs",
@@ -417,7 +421,7 @@
         "priceAnnual": "82,50 €",
         "savings": "Économisez 198 €/an",
         "cta": "Démarrer l'essai gratuit",
-        "microcopy": "Essai gratuit de 14 jours · Carte bancaire requise",
+        "microcopy": "Essai gratuit de 14 jours · Sans carte bancaire",
         "features": {
           "f1": "Jusqu'à 5 000 documents/mois",
           "f2": "15 postes utilisateurs",
@@ -435,7 +439,7 @@
         "priceAnnual": "207,50 €",
         "savings": "Économisez 498 €/an",
         "cta": "Démarrer l'essai gratuit",
-        "microcopy": "Essai gratuit de 14 jours · Carte bancaire requise",
+        "microcopy": "Essai gratuit de 14 jours · Sans carte bancaire",
         "features": {
           "f1": "Jusqu'à 20 000 documents/mois",
           "f2": "50 postes utilisateurs",
@@ -468,7 +472,7 @@
     },
     "trust": {
       "t1": "Essai gratuit de 14 jours sur toutes les offres",
-      "t2": "Carte bancaire requise pour l'essai",
+      "t2": "Aucune carte bancaire requise pour l'essai",
       "t3": "Résiliation à tout moment"
     },
     "comparison": {
@@ -539,7 +543,7 @@
       "heading": "Questions fréquentes",
       "q1": {
         "question": "Y a-t-il un essai gratuit ?",
-        "answer": "Oui. Toutes les offres payantes incluent un essai gratuit de 14 jours. Une carte bancaire est requise pour démarrer l'essai. Vous bénéficiez d'un accès complet à toutes les fonctionnalités de l'offre choisie pendant la période d'essai — pour tout évaluer avant de vous engager."
+        "answer": "Oui. Toutes les offres payantes incluent un essai gratuit de 14 jours. Aucune carte bancaire n'est requise pour démarrer l'essai. Vous bénéficiez d'un accès complet à toutes les fonctionnalités de l'offre choisie pendant la période d'essai — pour tout évaluer avant de vous engager."
       },
       "q2": {
         "question": "Comment fonctionne la facturation ?",
@@ -862,7 +866,7 @@
       "b2": "Tous les prix sont en EUR et hors taxes (HT). La TVA est appliquée selon le pays du client (20 % en France).",
       "b3": "Les offres annuelles sont facturées en totalité au début du terme annuel",
       "b4": "Nous nous réservons le droit de modifier les tarifs avec un préavis de 30 jours",
-      "b5": "Toutes les offres payantes incluent un essai gratuit de 14 jours, carte bancaire requise"
+      "b5": "Toutes les offres payantes incluent un essai gratuit de 14 jours, sans carte bancaire"
     },
     "s7": {
       "intro": "Vous pouvez résilier votre abonnement à tout moment depuis les paramètres de votre compte :",
