@@ -3,12 +3,14 @@ import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
+import { DemoModalTrigger } from "@/components/forms/DemoModalTrigger";
 import { ProductLoop } from "@/components/media/ProductLoop";
 import {
   productLoopSources,
   type ProductLoopId,
 } from "@/components/media/product-loop-sources";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { appUrls } from "@/lib/app-urls";
 import { pageAlternates, pageShareMeta } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -83,6 +85,7 @@ export default async function FeaturesPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "features" });
+  const tCommon = await getTranslations({ locale, namespace: "common" });
 
   return (
     <>
@@ -100,17 +103,21 @@ export default async function FeaturesPage({
             </p>
           </AnimateIn>
           <AnimateIn delay={0.2}>
+            {/* LNAW-164 — Start Trial + Book a Demo (modal); pricing stays tertiary. */}
             <div className="mt-6 flex w-full flex-col items-stretch justify-center gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center">
               <LinkButton
                 size="lg"
                 className="w-full px-6 min-[480px]:w-auto"
-                href="/contact"
+                href={appUrls.register}
               >
-                {t("hero.ctaDemo")}
+                {tCommon("startTrial")}
                 <ArrowRight data-icon="inline-end" aria-hidden="true" />
               </LinkButton>
+              <DemoModalTrigger className="w-full px-6 min-[480px]:w-auto">
+                {tCommon("bookDemo")}
+              </DemoModalTrigger>
               <LinkButton
-                variant="outline"
+                variant="ghost"
                 size="lg"
                 className="w-full px-6 min-[480px]:w-auto"
                 href="/pricing"

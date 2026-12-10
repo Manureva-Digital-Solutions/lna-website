@@ -140,8 +140,9 @@ export function DemoRequestForm({ onClose, isModal }: DemoRequestFormProps) {
       <div className="flex flex-col items-center px-6 py-12 text-center">
         {isModal && onClose && (
           <button
+            type="button"
             onClick={onClose}
-            className="text-muted-foreground hover:text-foreground absolute top-4 right-4 p-1"
+            className="text-muted-foreground hover:text-foreground absolute top-4 right-4 cursor-pointer p-1"
             aria-label={t("success.close")}
           >
             <X className="size-5" />
@@ -173,8 +174,9 @@ export function DemoRequestForm({ onClose, isModal }: DemoRequestFormProps) {
     <div className="relative">
       {isModal && onClose && (
         <button
+          type="button"
           onClick={onClose}
-          className="text-muted-foreground hover:text-foreground absolute top-0 right-0 p-1"
+          className="text-muted-foreground hover:text-foreground absolute top-0 right-0 cursor-pointer p-1"
           aria-label={t("success.close")}
         >
           <X className="size-5" />

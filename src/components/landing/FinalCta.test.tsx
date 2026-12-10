@@ -1,14 +1,22 @@
 import { screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { FinalCta } from "@/components/landing/FinalCta";
+import { DemoRequestModal } from "@/components/forms/DemoRequestModal";
 import { renderWithIntl } from "@/test/render";
 import { appUrls } from "@/lib/app-urls";
 import en from "../../../messages/en.json";
 import fr from "../../../messages/fr.json";
 
 describe("FinalCta", () => {
-  it("renders EN final-block copy and navy CTA to the register URL", () => {
-    renderWithIntl(<FinalCta />);
+  it("renders EN final-block copy and dual CTAs (trial + book demo)", async () => {
+    const user = userEvent.setup();
+    renderWithIntl(
+      <>
+        <FinalCta />
+        <DemoRequestModal />
+      </>
+    );
 
     const copy = en.home.finalCta;
     expect(
@@ -20,29 +28,21 @@ describe("FinalCta", () => {
     expect(band).not.toBeNull();
     expect(band).toHaveClass("bg-background");
 
-    // Real link — frozen `.btn` padding 13/64/13/16 + absolute icon (LNAW-82).
-    const cta = screen.getByRole("link", { name: copy.cta });
-    expect(cta).toHaveAttribute("href", appUrls.register);
-    expect(cta).not.toHaveAttribute("role", "button");
-    expect(cta).toHaveAttribute("data-icon", "inline-end");
-    expect(cta).toHaveClass("bg-primary");
-    expect(cta).toHaveClass("rounded-none");
-    expect(cta).toHaveClass("h-12");
-    expect(cta).toHaveClass("min-w-[220px]");
-    expect(cta).toHaveClass("w-full");
-    expect(cta).toHaveClass("min-[672px]:w-auto");
-    expect(cta).toHaveClass("text-base");
-    expect(cta).toHaveClass("py-[13px]");
-    expect(cta).toHaveClass("pl-4");
-    expect(cta).toHaveClass("pr-16");
-    expect(cta).toHaveClass("relative");
-    const icon = cta.querySelector("svg");
-    expect(icon).not.toBeNull();
-    expect(icon).toHaveClass("absolute");
-    expect(icon).toHaveClass("right-4");
+    const trial = screen.getByRole("link", { name: en.common.startTrial });
+    expect(trial).toHaveAttribute("href", appUrls.register);
+    expect(trial).not.toHaveAttribute("role", "button");
+    expect(trial).toHaveAttribute("data-icon", "inline-end");
+    expect(trial).toHaveClass("bg-primary");
+
+    const demo = screen.getByRole("button", { name: en.common.bookDemo });
+    expect(demo).toHaveAttribute("type", "button");
+    await user.click(demo);
+    expect(
+      screen.getByRole("dialog", { name: en.demoForm.heading })
+    ).toBeInTheDocument();
   });
 
-  it("renders matching FR copy", () => {
+  it("renders matching FR copy and dual CTAs", () => {
     renderWithIntl(<FinalCta />, { locale: "fr" });
 
     const copy = fr.home.finalCta;
@@ -50,28 +50,33 @@ describe("FinalCta", () => {
       screen.getByRole("heading", { level: 2, name: copy.heading })
     ).toBeInTheDocument();
     expect(screen.getByText(copy.reassurance)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: copy.cta })).toHaveAttribute(
-      "href",
-      appUrls.register
-    );
+    expect(
+      screen.getByRole("link", { name: fr.common.startTrial })
+    ).toHaveAttribute("href", appUrls.register);
+    expect(
+      screen.getByRole("button", { name: fr.common.bookDemo })
+    ).toBeInTheDocument();
   });
 
   it("matches the hero primary CTA label and destination", () => {
-    expect(en.home.finalCta.cta).toBe(en.home.hero.ctaPrimary);
-    expect(fr.home.finalCta.cta).toBe(fr.home.hero.ctaPrimary);
+    expect(en.home.finalCta.cta).toBe(en.common.startTrial);
+    expect(fr.home.finalCta.cta).toBe(fr.common.startTrial);
+    expect(en.home.hero.ctaPrimary).toBe(en.common.startTrial);
+    expect(fr.home.hero.ctaPrimary).toBe(fr.common.startTrial);
 
     renderWithIntl(<FinalCta />);
     expect(
-      screen.getByRole("link", { name: en.home.finalCta.cta })
+      screen.getByRole("link", { name: en.common.startTrial })
     ).toHaveAttribute("href", appUrls.register);
   });
 
-  it("has no extra logos or secondary marketing lines", () => {
+  it("has no logos; exposes trial link and demo button", () => {
     renderWithIntl(<FinalCta />);
 
     const band = document.querySelector("[data-final-cta]") as HTMLElement;
     expect(within(band).getAllByRole("heading")).toHaveLength(1);
     expect(within(band).getAllByRole("link")).toHaveLength(1);
+    expect(within(band).getAllByRole("button")).toHaveLength(1);
     expect(within(band).queryByRole("img")).toBeNull();
   });
 });

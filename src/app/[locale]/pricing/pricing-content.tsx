@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { LinkButton } from "@/components/ui/button";
+import { DemoModalTrigger } from "@/components/forms/DemoModalTrigger";
 import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -55,6 +56,7 @@ function CellContent({
 
 export function PricingContent() {
   const t = useTranslations("pricing");
+  const tCommon = useTranslations("common");
   const [annual, setAnnual] = useState(true);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -732,22 +734,9 @@ export function PricingContent() {
             </p>
           </AnimateIn>
           <AnimateIn delay={0.2}>
+            {/* LNAW-164 — Start Trial + Book a Demo; enterprise Contact Sales stays on tiers. */}
             <div className="mt-6 flex w-full flex-col items-stretch justify-center gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center md:mt-8">
               <LinkButton
-                size="lg"
-                className="w-full min-[480px]:w-auto"
-                href="/contact"
-                onClick={() =>
-                  trackEvent(ANALYTICS_EVENTS.pricingCta, {
-                    placement: "final",
-                    href: "/contact",
-                  })
-                }
-              >
-                {t("cta.buttonSales")}
-              </LinkButton>
-              <LinkButton
-                variant="outline"
                 size="lg"
                 className="w-full min-[480px]:w-auto"
                 href={registerUrl({ billing })}
@@ -758,8 +747,19 @@ export function PricingContent() {
                   })
                 }
               >
-                {t("cta.buttonTrial")}
+                {tCommon("startTrial")}
               </LinkButton>
+              <DemoModalTrigger
+                className="w-full min-[480px]:w-auto"
+                onClick={() =>
+                  trackEvent(ANALYTICS_EVENTS.pricingCta, {
+                    placement: "final",
+                    href: "book-demo",
+                  })
+                }
+              >
+                {tCommon("bookDemo")}
+              </DemoModalTrigger>
             </div>
           </AnimateIn>
           <AnimateIn delay={0.3}>
