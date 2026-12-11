@@ -35,10 +35,19 @@ describe("LNAW-72 legal notice, seller, emails", () => {
     expect(fr.footer.legalNotice).toBe("Mentions légales");
   });
 
-  it("keeps pricing in EUR with card-required trial and Lemon Tree seller", () => {
+  it("keeps pricing in EUR with no-card trial and Lemon Tree seller (LNAW-165)", () => {
     expect(en.pricing.tiers.starter.priceMonthly).toMatch(/€/);
     expect(fr.pricing.tiers.starter.priceMonthly).toMatch(/€/);
-    expect(en.pricing.tiers.starter.microcopy).toMatch(/Credit card required/i);
+    expect(en.pricing.tiers.starter.microcopy).toMatch(
+      /No credit card required/i
+    );
+    expect(fr.pricing.tiers.starter.microcopy).toMatch(/Sans carte bancaire/i);
+    expect(JSON.stringify(en.pricing)).not.toMatch(
+      /(?<![Nn]o )[Cc]redit card required/
+    );
+    expect(JSON.stringify(fr.pricing)).not.toMatch(
+      /(?<![Ss]ans )(?<![Aa]ucune )[Cc]arte bancaire requise/
+    );
     expect(en.pricing.billing.sellerNote).toMatch(/Lemon Tree SAS/);
     expect(fr.pricing.billing.sellerNote).toMatch(/Lemon Tree SAS/);
     expect(en.pricing.perMonth).toMatch(/excl\. VAT/i);
