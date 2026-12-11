@@ -9,7 +9,7 @@
 ## Meta
 
 - **Title Tag:** LNA Pricing — Plans for Every Team Size
-- **Meta Description:** Simple, transparent pricing for LNA's AI document processing platform. Starter from €39/month. 14-day free trial on all plans. Credit card required.
+- **Meta Description:** Simple, transparent pricing for LNA's AI document processing platform. Starter from €32.50/mo billed annually. 14-day free trial on all plans, no credit card required.
 - **Primary Keyword:** AI document processing pricing
 - **Secondary Keywords:** PDF to Excel automation plans, document AI platform pricing
 
@@ -73,7 +73,7 @@ _Billed annually · Cancel anytime_
 
 #### CTA Microcopy
 
-14-day free trial · Credit card required
+14-day free trial · No credit card required
 
 ---
 
@@ -111,7 +111,7 @@ _Billed annually · Cancel anytime_
 
 #### CTA Microcopy
 
-14-day free trial · Credit card required
+14-day free trial · No credit card required
 
 ---
 
@@ -146,7 +146,7 @@ _Billed annually · Cancel anytime_
 
 #### CTA Microcopy
 
-14-day free trial · Credit card required
+14-day free trial · No credit card required
 
 ---
 
@@ -263,7 +263,7 @@ _Display as an expandable accordion. 8 questions._
 
 ### Q1: Is there a free trial?
 
-Yes. All paid plans include a 14-day free trial. A credit card is required to start the trial. You get full access to all features in your chosen plan during the trial period — so you can evaluate everything before committing.
+Yes. All paid plans include a 14-day free trial. No credit card is required to start the trial. You get full access to all features in your chosen plan during the trial period — so you can evaluate everything before committing.
 
 ---
 
@@ -332,7 +332,7 @@ Talk to our team. We'll help you figure out the right fit based on your document
 ### Trust Signals
 
 - 14-day free trial on all plans
-- Credit card required for the trial
+- No credit card required for the trial
 - Cancel anytime
 
 ---
@@ -343,4 +343,4 @@ Talk to our team. We'll help you figure out the right fit based on your document
 - The annual/monthly billing toggle should update all four prices simultaneously. The annual savings amount can be shown as a small tag beneath each price (e.g., "Save €78/year").
 - The comparison table checkmarks should use a consistent icon — recommend `Check` (Lucide, green) for included and a dash `—` or `X` (muted color) for not included.
 - FAQ accordion should default to all items closed on page load.
-- Trust signals (14-day free trial, credit card required, cancel anytime) should appear at minimum twice: near the top of the page and again at the bottom CTA.
+- Trust signals (14-day free trial, no credit card required, cancel anytime) should appear at minimum twice: near the top of the page and again at the bottom CTA.

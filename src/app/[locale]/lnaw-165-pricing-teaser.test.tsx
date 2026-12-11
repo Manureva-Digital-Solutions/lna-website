@@ -30,7 +30,8 @@ describe("LNAW-165 homepage pricing teaser", () => {
     expect(band).not.toBeNull();
     expect(band).toHaveClass("bg-primary");
     expect(screen.getByText(en.home.pricingTeaser.line)).toBeInTheDocument();
-    expect(en.home.pricingTeaser.line).toMatch(/€39\/month/i);
+    expect(en.home.pricingTeaser.line).toMatch(/€32\.50\/month/i);
+    expect(en.home.pricingTeaser.line).toMatch(/billed annually/i);
     expect(en.home.pricingTeaser.line).toMatch(/no credit card required/i);
     expect(en.home.pricingTeaser.line).not.toMatch(EN_CARD_REQUIRED);
     const link = screen.getByRole("link", { name: en.home.pricingTeaser.cta });
@@ -41,7 +42,8 @@ describe("LNAW-165 homepage pricing teaser", () => {
   it("shows FR teaser copy without requiring a card", () => {
     renderWithIntl(<PricingTeaser />, { locale: "fr" });
     expect(screen.getByText(fr.home.pricingTeaser.line)).toBeInTheDocument();
-    expect(fr.home.pricingTeaser.line).toMatch(/39\s*€\/mois/i);
+    expect(fr.home.pricingTeaser.line).toMatch(/32[,.]50\s*€\/mois/i);
+    expect(fr.home.pricingTeaser.line).toMatch(/facturation annuelle/i);
     expect(fr.home.pricingTeaser.line).toMatch(/sans carte bancaire/i);
     expect(fr.home.pricingTeaser.line).not.toMatch(FR_CARD_REQUIRED);
     expect(
