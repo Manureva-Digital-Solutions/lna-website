@@ -56,7 +56,6 @@ function CellContent({
 
 export function PricingContent() {
   const t = useTranslations("pricing");
-  const tCommon = useTranslations("common");
   const [annual, setAnnual] = useState(true);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -747,7 +746,7 @@ export function PricingContent() {
                   })
                 }
               >
-                {tCommon("startTrial")}
+                {t("cta.buttonTrial")}
               </LinkButton>
               <DemoModalTrigger
                 className="w-full min-[480px]:w-auto"
@@ -758,7 +757,7 @@ export function PricingContent() {
                   })
                 }
               >
-                {tCommon("bookDemo")}
+                {t("cta.buttonDemo")}
               </DemoModalTrigger>
             </div>
           </AnimateIn>

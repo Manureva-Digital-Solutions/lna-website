@@ -76,10 +76,10 @@ describe("PricingContent CTAs", () => {
     renderWithIntl(<PricingContent />);
 
     expect(
-      screen.getByRole("link", { name: en.common.startTrial })
+      screen.getByRole("link", { name: en.pricing.cta.buttonTrial })
     ).toHaveAttribute("href", registerUrl({ billing: "annual" }));
     expect(
-      screen.getByRole("button", { name: en.common.bookDemo })
+      screen.getByRole("button", { name: en.pricing.cta.buttonDemo })
     ).toBeInTheDocument();
   });
 
@@ -107,7 +107,7 @@ describe("PricingContent CTAs", () => {
       registerUrl({ plan: "high", billing: "monthly" })
     );
     expect(
-      screen.getByRole("link", { name: en.common.startTrial })
+      screen.getByRole("link", { name: en.pricing.cta.buttonTrial })
     ).toHaveAttribute("href", registerUrl({ billing: "monthly" }));
 
     // Contact Sales stays on the sales form (enterprise tiers).
@@ -139,10 +139,10 @@ describe("PricingContent CTAs", () => {
     );
 
     expect(
-      screen.getByRole("link", { name: fr.common.startTrial })
+      screen.getByRole("link", { name: fr.pricing.cta.buttonTrial })
     ).toHaveAttribute("href", registerUrl({ billing: "annual" }));
     expect(
-      screen.getByRole("button", { name: fr.common.bookDemo })
+      screen.getByRole("button", { name: fr.pricing.cta.buttonDemo })
     ).toBeInTheDocument();
 
     for (const link of screen.getAllByRole("link", {

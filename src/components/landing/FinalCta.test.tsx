@@ -28,13 +28,13 @@ describe("FinalCta", () => {
     expect(band).not.toBeNull();
     expect(band).toHaveClass("bg-background");
 
-    const trial = screen.getByRole("link", { name: en.common.startTrial });
+    const trial = screen.getByRole("link", { name: copy.cta });
     expect(trial).toHaveAttribute("href", appUrls.register);
     expect(trial).not.toHaveAttribute("role", "button");
     expect(trial).toHaveAttribute("data-icon", "inline-end");
     expect(trial).toHaveClass("bg-primary");
 
-    const demo = screen.getByRole("button", { name: en.common.bookDemo });
+    const demo = screen.getByRole("button", { name: copy.ctaDemo });
     expect(demo).toHaveAttribute("type", "button");
     await user.click(demo);
     expect(
@@ -50,23 +50,24 @@ describe("FinalCta", () => {
       screen.getByRole("heading", { level: 2, name: copy.heading })
     ).toBeInTheDocument();
     expect(screen.getByText(copy.reassurance)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: copy.cta })).toHaveAttribute(
+      "href",
+      appUrls.register
+    );
     expect(
-      screen.getByRole("link", { name: fr.common.startTrial })
-    ).toHaveAttribute("href", appUrls.register);
-    expect(
-      screen.getByRole("button", { name: fr.common.bookDemo })
+      screen.getByRole("button", { name: copy.ctaDemo })
     ).toBeInTheDocument();
   });
 
   it("matches the hero primary CTA label and destination", () => {
-    expect(en.home.finalCta.cta).toBe(en.common.startTrial);
-    expect(fr.home.finalCta.cta).toBe(fr.common.startTrial);
-    expect(en.home.hero.ctaPrimary).toBe(en.common.startTrial);
-    expect(fr.home.hero.ctaPrimary).toBe(fr.common.startTrial);
+    expect(en.home.finalCta.cta).toBe(en.home.hero.ctaPrimary);
+    expect(fr.home.finalCta.cta).toBe(fr.home.hero.ctaPrimary);
+    expect(en.home.finalCta.ctaDemo).toBe(en.home.hero.ctaDemo);
+    expect(fr.home.finalCta.ctaDemo).toBe(fr.home.hero.ctaDemo);
 
     renderWithIntl(<FinalCta />);
     expect(
-      screen.getByRole("link", { name: en.common.startTrial })
+      screen.getByRole("link", { name: en.home.finalCta.cta })
     ).toHaveAttribute("href", appUrls.register);
   });
 

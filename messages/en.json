@@ -972,10 +972,7 @@
     "productLoop": {
       "pause": "Pause animation",
       "play": "Play animation"
-    },
-    "startTrial": "Start Trial",
-    "bookDemo": "Book a Demo",
-    "requestDemo": "Request a Demo"
+    }
   },
   "demoForm": {
     "heading": "Request a Demo",

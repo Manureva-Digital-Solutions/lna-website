@@ -11,7 +11,6 @@ import { appUrls } from "@/lib/app-urls";
 /** Répond à la première question du visiteur : « ça remplit mon tableau ? » */
 export function Hero() {
   const t = useTranslations("home.hero");
-  const tCommon = useTranslations("common");
   const tSteps = useTranslations("home.howItWorks");
 
   return (
@@ -40,14 +39,14 @@ export function Hero() {
                   data-icon="inline-end"
                   className="relative w-full justify-start gap-0 py-[13px] pr-16 pl-4 text-base leading-[22px] min-[672px]:w-auto"
                 >
-                  {tCommon("startTrial")}
+                  {t("ctaPrimary")}
                   <ArrowRight
                     className="absolute top-1/2 right-4 size-4 -translate-y-1/2"
                     aria-hidden="true"
                   />
                 </LinkButton>
                 <DemoModalTrigger className="w-full px-6 text-base min-[672px]:w-auto">
-                  {tCommon("bookDemo")}
+                  {t("ctaDemo")}
                 </DemoModalTrigger>
               </div>
               <LinkButton

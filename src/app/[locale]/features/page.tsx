@@ -85,7 +85,6 @@ export default async function FeaturesPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "features" });
-  const tCommon = await getTranslations({ locale, namespace: "common" });
 
   return (
     <>
@@ -110,11 +109,11 @@ export default async function FeaturesPage({
                 className="w-full px-6 min-[480px]:w-auto"
                 href={appUrls.register}
               >
-                {tCommon("startTrial")}
+                {t("hero.ctaTrial")}
                 <ArrowRight data-icon="inline-end" aria-hidden="true" />
               </LinkButton>
               <DemoModalTrigger className="w-full px-6 min-[480px]:w-auto">
-                {tCommon("bookDemo")}
+                {t("hero.ctaDemo")}
               </DemoModalTrigger>
               <LinkButton
                 variant="ghost"
