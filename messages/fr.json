@@ -10,7 +10,7 @@
     },
     "pricing": {
       "title": "Tarifs LNA — Des offres pour chaque taille d'équipe",
-      "description": "Des tarifs simples et transparents pour la plateforme de traitement documentaire IA de LNA. À partir de 39 €/mois. Essai gratuit de 14 jours sur toutes les offres, sans carte bancaire."
+      "description": "Des tarifs simples et transparents pour la plateforme de traitement documentaire IA de LNA. À partir de 32,50 €/mois en facturation annuelle. Essai gratuit de 14 jours sur toutes les offres, sans carte bancaire."
     },
     "about": {
       "title": "À propos de LNA — Traitement Documentaire Intelligent par Lemon Tree SAS",
@@ -244,7 +244,7 @@
       }
     },
     "pricingTeaser": {
-      "line": "À partir de 39 €/mois · Essai gratuit de 14 jours, sans carte bancaire",
+      "line": "À partir de 32,50 €/mois en facturation annuelle · Essai gratuit de 14 jours, sans carte bancaire",
       "cta": "Voir les tarifs"
     },
     "finalCta": {
