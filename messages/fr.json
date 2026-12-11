@@ -91,7 +91,8 @@
     "hero": {
       "heading": "Vos PDF entrent.",
       "description": "Vous déposez votre modèle Excel et les devis. Vous récupérez le même fichier, complété, directement dans votre modèle Excel.",
-      "ctaPrimary": "Tester sur mes documents",
+      "ctaPrimary": "Démarrer l'essai",
+      "ctaDemo": "Réserver une démo",
       "ctaNote": "Vous créez un compte, puis vous déposez vos premiers documents.",
       "visual": {
         "description": "Vidéo en boucle : trois devis PDF sont lus et reportés dans un tableau Excel comparatif.",
@@ -247,16 +248,18 @@
       "cta": "Voir les tarifs"
     },
     "finalCta": {
-      "heading": "Tester sur mes documents",
-      "reassurance": "Vous créez un compte, vous déposez un modèle et deux ou trois PDF. Vous voyez le résultat avant de décider quoi que ce soit.",
-      "cta": "Tester sur mes documents"
+      "heading": "Commencez avec vos documents, ou réservez une démo",
+      "reassurance": "Créez un compte, déposez un modèle et deux ou trois PDF — ou réservez une démo et nous vous accompagnons.",
+      "cta": "Démarrer l'essai",
+      "ctaDemo": "Réserver une démo"
     }
   },
   "features": {
     "hero": {
       "heading": "Tous les outils nécessaires pour traiter vos documents sans le travail répétitif",
       "description": "LNA combine extraction intelligente des données, export Excel automatisé et analyse documentaire par IA en une seule plateforme — pour que votre équipe se concentre sur les décisions, pas sur la saisie.",
-      "ctaDemo": "Demander une démo",
+      "ctaDemo": "Réserver une démo",
+      "ctaTrial": "Démarrer l'essai",
       "ctaPricing": "Voir les tarifs"
     },
     "documentManagement": {
@@ -578,7 +581,8 @@
       "heading": "Vous ne savez pas quelle offre choisir ?",
       "description": "Échangez avec notre équipe. Nous vous aiderons à trouver la bonne formule en fonction de votre volume de documents, de la taille de votre équipe et de vos flux de travail — sans pression, sans argumentaire commercial.",
       "buttonSales": "Contacter l'équipe commerciale",
-      "buttonTrial": "Démarrer un essai gratuit →"
+      "buttonTrial": "Démarrer l'essai",
+      "buttonDemo": "Réserver une démo"
     }
   },
   "about": {
@@ -968,8 +972,7 @@
     "productLoop": {
       "pause": "Mettre l’animation en pause",
       "play": "Lire l’animation"
-    },
-    "requestDemo": "Demander une démo"
+    }
   },
   "demoForm": {
     "heading": "Demander une démo",

@@ -59,24 +59,28 @@ describe("PricingContent CTAs", () => {
     );
   });
 
-  it("keeps Contact Sales on /contact (tier + final CTA)", () => {
+  it("keeps Contact Sales on /contact for enterprise tiers", () => {
     renderWithIntl(<PricingContent />);
 
     const salesLinks = screen.getAllByRole("link", {
       name: en.pricing.tiers.enterprise.cta,
     });
-    expect(salesLinks.length).toBeGreaterThanOrEqual(2);
+    // Card + comparison table (final band is Start Trial + Book a Demo — LNAW-164).
+    expect(salesLinks.length).toBeGreaterThanOrEqual(1);
     for (const link of salesLinks) {
       expect(link).toHaveAttribute("href", "/contact");
     }
   });
 
-  it("sends the final free-trial CTA to register with the current billing period", () => {
+  it("sends the final Start Trial CTA to register with the current billing period", () => {
     renderWithIntl(<PricingContent />);
 
     expect(
       screen.getByRole("link", { name: en.pricing.cta.buttonTrial })
     ).toHaveAttribute("href", registerUrl({ billing: "annual" }));
+    expect(
+      screen.getByRole("button", { name: en.pricing.cta.buttonDemo })
+    ).toBeInTheDocument();
   });
 
   it("updates register hrefs when switching to monthly billing", async () => {
@@ -106,7 +110,7 @@ describe("PricingContent CTAs", () => {
       screen.getByRole("link", { name: en.pricing.cta.buttonTrial })
     ).toHaveAttribute("href", registerUrl({ billing: "monthly" }));
 
-    // Contact Sales stays on the sales form.
+    // Contact Sales stays on the sales form (enterprise tiers).
     for (const link of screen.getAllByRole("link", {
       name: en.pricing.tiers.enterprise.cta,
     })) {
@@ -137,6 +141,9 @@ describe("PricingContent CTAs", () => {
     expect(
       screen.getByRole("link", { name: fr.pricing.cta.buttonTrial })
     ).toHaveAttribute("href", registerUrl({ billing: "annual" }));
+    expect(
+      screen.getByRole("button", { name: fr.pricing.cta.buttonDemo })
+    ).toBeInTheDocument();
 
     for (const link of screen.getAllByRole("link", {
       name: fr.pricing.tiers.enterprise.cta,

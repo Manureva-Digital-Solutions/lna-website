@@ -4,20 +4,13 @@ import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
+import { DemoModalTrigger } from "@/components/forms/DemoModalTrigger";
 import { appUrls } from "@/lib/app-urls";
 
 /**
- * Reprend le CTA du hero mot pour mot. La phrase dessous dit ce qui se passe
- * après le clic — pas un slogan.
- *
- * LNAW-92 — frozen v4 (lna-v4-fr.html `.final`):
- * white band · heading + body · navy primary CTA ·
- * stack below 1056 · same label/destination as hero (`appUrls.register`).
- *
+ * LNAW-92 — frozen v4 final band.
  * LNAW-151 — padding-block 3rem/4rem; CTA aligned with first line of body.
- *
- * Frozen `.btn`: min-height 48px, padding 13px 64px 13px 16px,
- * svg absolute right 16px (lna-v4-fr.html). Link semantics — not role="button".
+ * LNAW-164 — dual path: Start Trial + Book a Demo (same as hero).
  */
 export function FinalCta() {
   const t = useTranslations("home.finalCta");
@@ -35,7 +28,7 @@ export function FinalCta() {
           </AnimateIn>
           <AnimateIn
             delay={0.05}
-            className="flex justify-start min-[1056px]:col-span-6 min-[1056px]:col-start-11"
+            className="flex w-full flex-col gap-2 min-[672px]:flex-row min-[672px]:flex-wrap min-[1056px]:col-span-6 min-[1056px]:col-start-11"
           >
             <LinkButton
               size="lg"
@@ -49,6 +42,9 @@ export function FinalCta() {
                 aria-hidden="true"
               />
             </LinkButton>
+            <DemoModalTrigger className="h-12 w-full min-w-[220px] px-6 text-base min-[672px]:w-auto">
+              {t("ctaDemo")}
+            </DemoModalTrigger>
           </AnimateIn>
         </div>
       </Container>

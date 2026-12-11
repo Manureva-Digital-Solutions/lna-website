@@ -91,7 +91,8 @@
     "hero": {
       "heading": "Your PDFs go in.",
       "description": "You drop in your Excel template and the quotes. You get the same file back, completed, straight into your Excel template.",
-      "ctaPrimary": "Try it on my documents",
+      "ctaPrimary": "Start Trial",
+      "ctaDemo": "Book a Demo",
       "ctaNote": "Create an account, then drop in your first documents.",
       "visual": {
         "description": "Looping video: three PDF quotes are read and filled into a comparison Excel sheet.",
@@ -247,16 +248,18 @@
       "cta": "See pricing"
     },
     "finalCta": {
-      "heading": "Try it on my documents",
-      "reassurance": "Create an account, drop in a template and two or three PDFs. You see the result before deciding anything.",
-      "cta": "Try it on my documents"
+      "heading": "Start with your documents, or book a walkthrough",
+      "reassurance": "Create an account, drop in a template and two or three PDFs — or book a demo and we walk through it with you.",
+      "cta": "Start Trial",
+      "ctaDemo": "Book a Demo"
     }
   },
   "features": {
     "hero": {
       "heading": "Every Tool You Need to Process Documents Without the Busywork",
       "description": "LNA combines intelligent data extraction, automated Excel export, and AI-powered document analysis into one platform — so your team can focus on decisions, not data entry.",
-      "ctaDemo": "Request a Demo",
+      "ctaDemo": "Book a Demo",
+      "ctaTrial": "Start Trial",
       "ctaPricing": "See Pricing"
     },
     "documentManagement": {
@@ -578,7 +581,8 @@
       "heading": "Not Sure Which Plan Is Right for You?",
       "description": "Talk to our team. We'll help you figure out the right fit based on your document volume, team size, and workflow — no pressure, no sales script.",
       "buttonSales": "Contact Sales",
-      "buttonTrial": "Start a Free Trial →"
+      "buttonTrial": "Start Trial",
+      "buttonDemo": "Book a Demo"
     }
   },
   "about": {
@@ -968,8 +972,7 @@
     "productLoop": {
       "pause": "Pause animation",
       "play": "Play animation"
-    },
-    "requestDemo": "Request a Demo"
+    }
   },
   "demoForm": {
     "heading": "Request a Demo",

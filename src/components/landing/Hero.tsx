@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { HeroLoopVisual } from "@/components/landing/visuals/HeroLoopVisual";
+import { DemoModalTrigger } from "@/components/forms/DemoModalTrigger";
 import { appUrls } from "@/lib/app-urls";
 
 /** Répond à la première question du visiteur : « ça remplit mon tableau ? » */
@@ -29,19 +30,25 @@ export function Hero() {
             </p>
           </AnimateIn>
           <AnimateIn delay={0.1}>
+            {/* LNAW-164 — dual path: Start Trial + Book a Demo. */}
             <div className="flex w-full flex-col items-stretch gap-2 min-[672px]:items-start">
-              <LinkButton
-                size="lg"
-                href={appUrls.register}
-                data-icon="inline-end"
-                className="relative w-full justify-start gap-0 py-[13px] pr-16 pl-4 text-base leading-[22px] min-[672px]:w-auto"
-              >
-                {t("ctaPrimary")}
-                <ArrowRight
-                  className="absolute top-1/2 right-4 size-4 -translate-y-1/2"
-                  aria-hidden="true"
-                />
-              </LinkButton>
+              <div className="flex w-full flex-col gap-2 min-[672px]:flex-row min-[672px]:flex-wrap min-[672px]:items-center">
+                <LinkButton
+                  size="lg"
+                  href={appUrls.register}
+                  data-icon="inline-end"
+                  className="relative w-full justify-start gap-0 py-[13px] pr-16 pl-4 text-base leading-[22px] min-[672px]:w-auto"
+                >
+                  {t("ctaPrimary")}
+                  <ArrowRight
+                    className="absolute top-1/2 right-4 size-4 -translate-y-1/2"
+                    aria-hidden="true"
+                  />
+                </LinkButton>
+                <DemoModalTrigger className="w-full px-6 text-base min-[672px]:w-auto">
+                  {t("ctaDemo")}
+                </DemoModalTrigger>
+              </div>
               <LinkButton
                 variant="ghost"
                 href="#steps"
