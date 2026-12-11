@@ -10,7 +10,7 @@
     },
     "pricing": {
       "title": "LNA Pricing — Plans for Every Team Size",
-      "description": "Simple, transparent pricing for LNA's AI document processing platform. Starter from €39/mo. 14-day free trial on all plans, no credit card required."
+      "description": "Simple, transparent pricing for LNA's AI document processing platform. Starter from €32.50/mo billed annually. 14-day free trial on all plans, no credit card required."
     },
     "about": {
       "title": "About LNA — Intelligent Document Processing by Lemon Tree SAS",
@@ -243,7 +243,7 @@
       }
     },
     "pricingTeaser": {
-      "line": "From €39/month · 14-day free trial, no credit card required",
+      "line": "From €32.50/month billed annually · 14-day free trial, no credit card required",
       "cta": "See pricing"
     },
     "finalCta": {
