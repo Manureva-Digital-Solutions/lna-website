@@ -110,4 +110,129 @@ describe("LNAW-164 Book a Demo + Start Trial CTAs", () => {
       expect(document.activeElement).toBe(demo);
     });
   });
+
+  it("keeps Tab inside the dialog while the submit button is disabled", async () => {
+    let resolveFetch!: (value: {
+      ok: boolean;
+      json: () => Promise<{ success: boolean; acknowledged: boolean }>;
+    }) => void;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        () =>
+          new Promise((resolve) => {
+            resolveFetch = resolve;
+          })
+      )
+    );
+
+    const user = userEvent.setup();
+    renderWithIntl(
+      <>
+        <Hero />
+        <DemoRequestModal />
+      </>
+    );
+
+    await user.click(
+      screen.getByRole("button", { name: en.home.hero.ctaDemo })
+    );
+    const dialog = screen.getByRole("dialog", { name: en.demoForm.heading });
+
+    await user.type(
+      screen.getByLabelText(new RegExp(en.demoForm.nameLabel)),
+      "Ada Broker"
+    );
+    await user.type(
+      screen.getByLabelText(new RegExp(en.demoForm.emailLabel)),
+      "ada@cabinet.fr"
+    );
+    await user.type(
+      screen.getByLabelText(new RegExp(en.demoForm.companyLabel)),
+      "Cabinet Ada"
+    );
+    await user.selectOptions(
+      screen.getByLabelText(new RegExp(en.demoForm.roleLabel)),
+      "other"
+    );
+    await user.click(screen.getByRole("button", { name: en.demoForm.submit }));
+
+    expect(
+      await screen.findByRole("button", { name: en.demoForm.submitting })
+    ).toBeDisabled();
+
+    // Disabled submit drops out of the tab order; simulate focus leaving.
+    (document.activeElement as HTMLElement | null)?.blur();
+    expect(dialog.contains(document.activeElement)).toBe(false);
+
+    await user.tab();
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    expect(
+      screen.getByRole("link", { name: en.home.hero.ctaPrimary })
+    ).not.toHaveFocus();
+
+    resolveFetch({
+      ok: true,
+      json: async () => ({ success: true, acknowledged: true }),
+    });
+  });
+
+  it("moves focus to Close on success and keeps Tab inside the dialog", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ success: true, acknowledged: true }),
+      })
+    );
+
+    const user = userEvent.setup();
+    renderWithIntl(
+      <>
+        <Hero />
+        <DemoRequestModal />
+      </>
+    );
+
+    await user.click(
+      screen.getByRole("button", { name: en.home.hero.ctaDemo })
+    );
+
+    await user.type(
+      screen.getByLabelText(new RegExp(en.demoForm.nameLabel)),
+      "Ada Broker"
+    );
+    await user.type(
+      screen.getByLabelText(new RegExp(en.demoForm.emailLabel)),
+      "ada@cabinet.fr"
+    );
+    await user.type(
+      screen.getByLabelText(new RegExp(en.demoForm.companyLabel)),
+      "Cabinet Ada"
+    );
+    await user.selectOptions(
+      screen.getByLabelText(new RegExp(en.demoForm.roleLabel)),
+      "other"
+    );
+    await user.click(screen.getByRole("button", { name: en.demoForm.submit }));
+
+    const dialog = await screen.findByRole("dialog", {
+      name: en.demoForm.heading,
+    });
+
+    await waitFor(() => {
+      expect(document.querySelector("[data-demo-success-close]")).toHaveFocus();
+    });
+
+    await user.tab();
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    expect(
+      screen.getByRole("link", { name: en.home.hero.ctaPrimary })
+    ).not.toHaveFocus();
+
+    // Shift+Tab reclaim when focus has left the dialog.
+    (document.activeElement as HTMLElement | null)?.blur();
+    await user.tab({ shift: true });
+    expect(dialog.contains(document.activeElement)).toBe(true);
+  });
 });

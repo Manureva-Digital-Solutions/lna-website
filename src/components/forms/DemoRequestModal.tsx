@@ -73,6 +73,15 @@ export function DemoRequestModal() {
       const firstEl = items[0];
       const lastEl = items[items.length - 1];
       const active = document.activeElement;
+      const focusInside = active instanceof Node && dialog.contains(active);
+
+      // Disabled submit (and success remount) can drop focus to <body>.
+      // Reclaim Tab into the dialog instead of leaking to page CTAs.
+      if (!focusInside) {
+        e.preventDefault();
+        (e.shiftKey ? lastEl : firstEl).focus();
+        return;
+      }
 
       if (e.shiftKey) {
         if (active === firstEl || active === dialog) {

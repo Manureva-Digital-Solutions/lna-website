@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Loader2, AlertCircle, X } from "lucide-react";
@@ -28,6 +28,14 @@ export function DemoRequestForm({ onClose, isModal }: DemoRequestFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [errorMessage, setErrorMessage] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+  const successCloseRef = useRef<HTMLButtonElement>(null);
+
+  // Modal success view replaces the form — put focus on Close so Tab stays inside.
+  useEffect(() => {
+    if (status === "success") {
+      successCloseRef.current?.focus();
+    }
+  }, [status]);
 
   // Stable keys as values so the CRM/email payload is locale-independent;
   // labels come from messages/en.json + messages/fr.json (ICP roles).
@@ -159,7 +167,12 @@ export function DemoRequestForm({ onClose, isModal }: DemoRequestFormProps) {
             : t("success.description")}
         </p>
         {onClose && (
-          <Button onClick={onClose} className="mt-6">
+          <Button
+            ref={successCloseRef}
+            onClick={onClose}
+            className="mt-6"
+            data-demo-success-close
+          >
             {t("success.close")}
           </Button>
         )}
