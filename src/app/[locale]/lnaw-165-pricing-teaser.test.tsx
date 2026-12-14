@@ -30,9 +30,11 @@ describe("LNAW-165 homepage pricing teaser", () => {
     expect(band).not.toBeNull();
     expect(band).toHaveClass("bg-primary");
     expect(screen.getByText(en.home.pricingTeaser.line)).toBeInTheDocument();
-    expect(en.home.pricingTeaser.line).toMatch(/€32\.50\/month/i);
+    expect(en.home.pricingTeaser.line).toMatch(/€24\.17\/month/i);
     expect(en.home.pricingTeaser.line).toMatch(/billed annually/i);
+    expect(en.home.pricingTeaser.line).toMatch(/25 documents/i);
     expect(en.home.pricingTeaser.line).toMatch(/no credit card required/i);
+    expect(en.home.pricingTeaser.line).not.toMatch(/14-day/i);
     expect(en.home.pricingTeaser.line).not.toMatch(EN_CARD_REQUIRED);
     const link = screen.getByRole("link", { name: en.home.pricingTeaser.cta });
     expect(link).toHaveAttribute("href", "/pricing");
@@ -42,9 +44,11 @@ describe("LNAW-165 homepage pricing teaser", () => {
   it("shows FR teaser copy without requiring a card", () => {
     renderWithIntl(<PricingTeaser />, { locale: "fr" });
     expect(screen.getByText(fr.home.pricingTeaser.line)).toBeInTheDocument();
-    expect(fr.home.pricingTeaser.line).toMatch(/32[,.]50\s*€\/mois/i);
+    expect(fr.home.pricingTeaser.line).toMatch(/24[,.]17\s*€\/mois/i);
     expect(fr.home.pricingTeaser.line).toMatch(/facturation annuelle/i);
+    expect(fr.home.pricingTeaser.line).toMatch(/25 documents/i);
     expect(fr.home.pricingTeaser.line).toMatch(/sans carte bancaire/i);
+    expect(fr.home.pricingTeaser.line).not.toMatch(/14 jours/i);
     expect(fr.home.pricingTeaser.line).not.toMatch(FR_CARD_REQUIRED);
     expect(
       screen.getByRole("link", { name: fr.home.pricingTeaser.cta })
@@ -56,8 +60,11 @@ describe("LNAW-165 homepage pricing teaser", () => {
     expect(JSON.stringify(en.pricing)).not.toMatch(EN_CARD_REQUIRED);
     expect(JSON.stringify(en.home.pricingTeaser)).not.toMatch(EN_CARD_REQUIRED);
     expect(en.pricing.trust.t2).toMatch(/No credit card required/i);
-    expect(en.pricing.faq.q1.answer).toMatch(/No credit card is required/i);
-    expect(fr.pricing.trust.t2).toMatch(/Aucune carte bancaire requise/i);
+    expect(en.pricing.faq.q1.answer).toMatch(/25 documents/i);
+    expect(en.pricing.faq.q1.answer).toMatch(/no credit card is required/i);
+    expect(en.pricing.faq.q1.answer).not.toMatch(/14-day/i);
+    expect(fr.pricing.trust.t2).toMatch(/Sans carte bancaire/i);
+    expect(fr.pricing.faq.q1.answer).toMatch(/25 documents/i);
     expect(JSON.stringify(fr.pricing)).not.toMatch(FR_CARD_REQUIRED);
     expect(JSON.stringify(fr.seo.pricing)).not.toMatch(FR_CARD_REQUIRED);
   });

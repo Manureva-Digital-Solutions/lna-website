@@ -74,7 +74,7 @@ For cost-conscious visitors who want to evaluate pricing before committing.
 │  /pricing         │
 │                   │
 │  Compare tiers:   │
-│  Starter /        │
+│  Basic /          │
 │  Professional /   │
 │  Enterprise       │
 │                   │
@@ -82,7 +82,7 @@ For cost-conscious visitors who want to evaluate pricing before committing.
 │  Monthly / Annual │
 └──────┬───────────┘
        │
-       ├─── Starter / Professional ──────┐
+       ├─── Basic / Professional ────────┐
        │                                 │
        ▼                                 ▼
 ┌──────────────────┐          ┌───────────────────┐

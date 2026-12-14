@@ -18,6 +18,8 @@ export type RegisterPlan = (typeof registerPlans)[number];
 export type RegisterBilling = "monthly" | "annual";
 
 const planQueryValue: Record<RegisterPlan, string> = {
+  // The product app reads `plan=STARTER` and currently ignores the value.
+  // Gilbert confirmed on 14 Dec 2026: keep STARTER. Do not rename it to BASIC.
   starter: "STARTER",
   professional: "PROFESSIONAL",
   high: "HIGH",

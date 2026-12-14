@@ -35,7 +35,7 @@ LNA uses AI to extract, structure, and export data from your documents in second
 
 ### Hero Supporting Microcopy (below CTAs)
 
-14-day free trial. No credit card required. Up and running in minutes.
+Start free — 25 documents, no credit card required. Up and running in minutes.
 
 ---
 
@@ -299,7 +299,7 @@ Or explore pricing →
 
 ### Trust Signal (below CTA)
 
-14-day free trial. No credit card required. Setup takes minutes. Cancel anytime.
+Start free — 25 documents, no credit card required. Setup takes minutes. Cancel anytime.
 
 ---
 

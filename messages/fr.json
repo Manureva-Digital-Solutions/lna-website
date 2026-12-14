@@ -10,7 +10,7 @@
     },
     "pricing": {
       "title": "Tarifs LNA — Des offres pour chaque taille d'équipe",
-      "description": "Des tarifs simples et transparents pour la plateforme de traitement documentaire IA de LNA. À partir de 32,50 €/mois en facturation annuelle. Essai gratuit de 14 jours sur toutes les offres, sans carte bancaire."
+      "description": "Des tarifs simples et transparents pour la plateforme de traitement documentaire IA de LNA. Basic à partir de 24,17 €/mois en facturation annuelle. Commencez gratuitement — 25 documents, sans carte bancaire."
     },
     "about": {
       "title": "À propos de LNA — Traitement Documentaire Intelligent par Lemon Tree SAS",
@@ -91,7 +91,7 @@
     "hero": {
       "heading": "Vos PDF entrent.",
       "description": "Vous déposez votre modèle Excel et les devis. Vous récupérez le même fichier, complété, directement dans votre modèle Excel.",
-      "ctaPrimary": "Démarrer l'essai",
+      "ctaPrimary": "Commencez gratuitement",
       "ctaDemo": "Réserver une démo",
       "ctaNote": "Vous créez un compte, puis vous déposez vos premiers documents.",
       "visual": {
@@ -244,13 +244,13 @@
       }
     },
     "pricingTeaser": {
-      "line": "À partir de 32,50 €/mois en facturation annuelle · Essai gratuit de 14 jours, sans carte bancaire",
+      "line": "À partir de 24,17 €/mois en facturation annuelle · Commencez gratuitement — 25 documents, sans carte bancaire",
       "cta": "Voir les tarifs"
     },
     "finalCta": {
       "heading": "Commencez avec vos documents, ou réservez une démo",
       "reassurance": "Créez un compte, déposez un modèle et deux ou trois PDF — ou réservez une démo et nous vous accompagnons.",
-      "cta": "Démarrer l'essai",
+      "cta": "Commencez gratuitement",
       "ctaDemo": "Réserver une démo"
     }
   },
@@ -259,7 +259,7 @@
       "heading": "Tous les outils nécessaires pour traiter vos documents sans le travail répétitif",
       "description": "LNA combine extraction intelligente des données, export Excel automatisé et analyse documentaire par IA en une seule plateforme — pour que votre équipe se concentre sur les décisions, pas sur la saisie.",
       "ctaDemo": "Réserver une démo",
-      "ctaTrial": "Démarrer l'essai",
+      "ctaTrial": "Commencez gratuitement",
       "ctaPricing": "Voir les tarifs"
     },
     "documentManagement": {
@@ -394,13 +394,13 @@
     "perMonth": "/mois HT",
     "tiers": {
       "starter": {
-        "name": "Starter",
+        "name": "Basic",
         "tagline": "Tout ce qu'il vous faut pour en finir avec la saisie manuelle.",
-        "priceMonthly": "39 €",
-        "priceAnnual": "32,50 €",
-        "savings": "Économisez 78 €/an",
-        "cta": "Démarrer l'essai gratuit",
-        "microcopy": "Essai gratuit de 14 jours · Sans carte bancaire",
+        "priceMonthly": "29 €",
+        "priceAnnual": "24,17 €",
+        "savings": "Économisez 58 €/an",
+        "cta": "Commencez gratuitement",
+        "microcopy": "Commencez gratuitement — 25 documents, sans carte bancaire",
         "features": {
           "f1": "Jusqu'à 500 documents/mois",
           "f2": "3 postes utilisateurs",
@@ -423,13 +423,13 @@
         "priceMonthly": "99 €",
         "priceAnnual": "82,50 €",
         "savings": "Économisez 198 €/an",
-        "cta": "Démarrer l'essai gratuit",
-        "microcopy": "Essai gratuit de 14 jours · Sans carte bancaire",
+        "cta": "Commencez gratuitement",
+        "microcopy": "Commencez gratuitement — 25 documents, sans carte bancaire",
         "features": {
           "f1": "Jusqu'à 5 000 documents/mois",
           "f2": "15 postes utilisateurs",
           "f3": "50 Go de stockage documentaire",
-          "f4": "Tout le contenu de Starter, plus :",
+          "f4": "Tout le contenu de Basic, plus :",
           "f5": "Bibliothèque de modèles — enregistrez et partagez les configurations",
           "f6": "Export par lots",
           "f7": "Support prioritaire par e-mail et messagerie"
@@ -441,8 +441,8 @@
         "priceMonthly": "249 €",
         "priceAnnual": "207,50 €",
         "savings": "Économisez 498 €/an",
-        "cta": "Démarrer l'essai gratuit",
-        "microcopy": "Essai gratuit de 14 jours · Sans carte bancaire",
+        "cta": "Commencez gratuitement",
+        "microcopy": "Commencez gratuitement — 25 documents, sans carte bancaire",
         "features": {
           "f1": "Jusqu'à 20 000 documents/mois",
           "f2": "50 postes utilisateurs",
@@ -474,14 +474,14 @@
       }
     },
     "trust": {
-      "t1": "Essai gratuit de 14 jours sur toutes les offres",
-      "t2": "Aucune carte bancaire requise pour l'essai",
+      "t1": "Commencez gratuitement avec 25 documents",
+      "t2": "Sans carte bancaire",
       "t3": "Résiliation à tout moment"
     },
     "comparison": {
       "heading": "Comparer les offres en détail",
       "headerFeature": "Fonctionnalité",
-      "headerStarter": "Starter",
+      "headerStarter": "Basic",
       "headerProfessional": "Professional",
       "headerHigh": "High",
       "headerEnterprise": "Enterprise",
@@ -545,8 +545,8 @@
     "faq": {
       "heading": "Questions fréquentes",
       "q1": {
-        "question": "Y a-t-il un essai gratuit ?",
-        "answer": "Oui. Toutes les offres payantes incluent un essai gratuit de 14 jours. Aucune carte bancaire n'est requise pour démarrer l'essai. Vous bénéficiez d'un accès complet à toutes les fonctionnalités de l'offre choisie pendant la période d'essai — pour tout évaluer avant de vous engager."
+        "question": "Puis-je commencer gratuitement ?",
+        "answer": "Oui. L'inscription est gratuite : vous disposez de 25 documents, sans carte bancaire. Vous pouvez les utiliser sur vos propres fichiers avant de choisir une offre payante."
       },
       "q2": {
         "question": "Comment fonctionne la facturation ?",
@@ -581,7 +581,7 @@
       "heading": "Vous ne savez pas quelle offre choisir ?",
       "description": "Échangez avec notre équipe. Nous vous aiderons à trouver la bonne formule en fonction de votre volume de documents, de la taille de votre équipe et de vos flux de travail — sans pression, sans argumentaire commercial.",
       "buttonSales": "Contacter l'équipe commerciale",
-      "buttonTrial": "Démarrer l'essai",
+      "buttonTrial": "Commencez gratuitement",
       "buttonDemo": "Réserver une démo"
     }
   },
@@ -870,7 +870,7 @@
       "b2": "Tous les prix sont en EUR et hors taxes (HT). La TVA est appliquée selon le pays du client (20 % en France).",
       "b3": "Les offres annuelles sont facturées en totalité au début du terme annuel",
       "b4": "Nous nous réservons le droit de modifier les tarifs avec un préavis de 30 jours",
-      "b5": "Toutes les offres payantes incluent un essai gratuit de 14 jours, sans carte bancaire"
+      "b5": "L'inscription est gratuite : 25 documents, sans carte bancaire"
     },
     "s7": {
       "intro": "Vous pouvez résilier votre abonnement à tout moment depuis les paramètres de votre compte :",

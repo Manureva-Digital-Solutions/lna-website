@@ -89,7 +89,7 @@ The Actions deploy is stale relative to the branch flow: it still triggers on `m
 - The same OVH VPS already runs a pm2 process named **`lna-vitrine`**, online, Node **v20.20.2**, pm2 7.0.3 (read-only inspection, 16 Nov, `staging-isolation-plan.md`). ufw allows 22, 80, 443 **and 3000**. The LNA-286 notes say port 3000 (the vitrine) is open to the world and bypasses nginx. The unused Scaleway pack (`deploy/scaleway/nginx/sites/lnaflow.com.conf.optional`) documents the intended shape: nginx proxies `lnaflow.com` / `www.lnaflow.com` to `http://127.0.0.1:3000`.
 - The vitrine checkout path (cwd of `lna-vitrine`) was **not** recorded. **[ASSUMED]** until someone runs `pm2 show lna-vitrine` (see Q1).
 - Repo `Manureva-Digital-Solutions/lna-website`: default branch is `main` at `33334d9` (squash of PR #17). PR #18 is open against `main`. There is **no** `develop` or `release` branch. **`main` is not protected.** The only workflow on `main` is `.github/workflows/ci.yml` (lint, format, type-check, build on Node 20). It has no deploy job. A comment in that file says Vercel previews “can be added later”. A leftover branch `claude/aws-deployment-pipeline-JC96V` has a Docker-on-EC2 `deploy.yml` and a generic `nginx.conf`. **Do not use that branch** — it is not how LNA is hosted.
-- `src/lib/site.ts`: `NEXT_PUBLIC_SITE_URL` defaults to `https://lnaflow.com`. `PRELAUNCH = true` drives `robots.txt` (`disallow: /`) and a per-page noindex meta. That flag is still on in the live code, and it will be flipped to `false` on launch day. That is why staging noindex must live in **nginx**, not in this flag.
+- `src/lib/site.ts`: `NEXT_PUBLIC_SITE_URL` defaults to `https://lnaflow.com`. Indexing is the server env `SITE_INDEXABLE` (default off: `robots.txt` disallows `/` and public pages send noindex). Set it to `true` only in the production `.env` after the app's €29 price fix and production QA, then restart the vitrine process. Leave it unset on staging. Staging noindex must still live in **nginx**, so a wrong env on this host cannot open indexing.
 - `src/lib/app-urls.ts`: `NEXT_PUBLIC_APP_URL` defaults to `https://app.lnaflow.com`. Sign-in and register are absolute links to that host. If staging is built without overriding this, testers will be sent to the **live** app.
 - `.env.example` covers SMTP (Google Workspace relay, IP-allowlisted), Crisp, GA, and `NEXT_PUBLIC_SITE_URL`. It does not list `NEXT_PUBLIC_APP_URL`.
 - Slack `#lna-vitrine-website` (12 Nov, Dinesh): he was already “waiting for staging server and pipeline” before raising PRs. No staging or preview URL has been published in that channel, in GitHub Deployments, or in PR checks.
@@ -112,7 +112,7 @@ feature branch  ──PR──►  develop  ──auto SSH deploy──►  stag
 1. Keep the vitrine on the **same OVH VPS** that already runs `lna-vitrine`, `lna-backend` and `lna-staging-backend` (16 Nov plan: one box, isolated processes).
 2. Add a second checkout, a systemd unit (`lna-vitrine-staging.service`), and a second nginx vhost. Never touch the live vitrine, `lna-backend`, or `lna-staging-backend` to stand this up.
 3. `develop` auto-deploys to staging. `release` is the only branch that may be deployed to `lnaflow.com`, by a workflow in the GitHub Environment `production` with **required reviewers = Gilbert**.
-4. Staging gets basic auth and an nginx `X-Robots-Tag: noindex, nofollow, noarchive` header. Do not flip `PRELAUNCH` or add a noindex meta “for staging” in application code.
+4. Staging gets basic auth and an nginx `X-Robots-Tag: noindex, nofollow, noarchive` header. Do not set `SITE_INDEXABLE=true` on staging, and do not add a noindex meta “for staging” in application code.
 5. `.env` lives on the box, is gitignored, and survives `git reset --hard`. `NEXT_PUBLIC_*` is baked in at **build** time, so an env change needs a rebuild, not just a process restart.
 
 ---
@@ -316,7 +316,7 @@ server {
     ssl_certificate     /etc/letsencrypt/live/staging.lnaflow.com/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/staging.lnaflow.com/privkey.pem;
 
-    # Keep crawlers out even after PRELAUNCH is flipped to false in the app.
+    # Keep crawlers out even if SITE_INDEXABLE=true is ever set on this host.
     add_header X-Robots-Tag "noindex, nofollow, noarchive" always;
 
     auth_basic           "LNA vitrine staging";
@@ -353,7 +353,7 @@ sudo nginx -t && sudo systemctl reload nginx
 
 `reload` is enough. Do not `restart` nginx unless `nginx -t` failed after an edit you have already reverted — a restart is a live-path blip for `app.lnaflow.com` and `lnaflow.com` too.
 
-**Why the header is in nginx, not in code.** `PRELAUNCH` in `src/lib/site.ts` already noindexes the live site today. On launch day that constant becomes `false` and ships in the same git history that staging will deploy from `develop`. A code-level “if staging, noindex” is easy to get wrong (`NEXT_PUBLIC_SITE_URL` checks, forgotten env, a preview that looks like prod). An nginx header on this vhost only cannot leak to `lnaflow.com`.
+**Why the header is in nginx, not in code.** Indexing is the server env `SITE_INDEXABLE`, default off. Production sets it to `true` only after the app's €29 price fix and production QA. Staging and production share git history, so the switch cannot be a constant in the repo. Leave `SITE_INDEXABLE` unset on staging. The nginx `X-Robots-Tag` on this vhost is a second lock: it cannot leak to `lnaflow.com`, and it still blocks indexing if the staging env is ever set wrong.
 
 Basic auth credentials go to Pravin, Dinesh and Gilbert via the team vault, not Slack.
 

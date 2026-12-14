@@ -20,23 +20,23 @@ beforeAll(() => {
 
 describe("LNAW-164 Book a Demo + Start Trial CTAs", () => {
   it("uses page-scoped FR/EN CTA keys (not common.*)", () => {
-    expect(en.home.hero.ctaPrimary).toBe("Start Trial");
+    expect(en.home.hero.ctaPrimary).toBe("Start free");
     expect(en.home.hero.ctaDemo).toBe("Book a Demo");
-    expect(en.home.finalCta.cta).toBe("Start Trial");
+    expect(en.home.finalCta.cta).toBe("Start free");
     expect(en.home.finalCta.ctaDemo).toBe("Book a Demo");
-    expect(en.features.hero.ctaTrial).toBe("Start Trial");
+    expect(en.features.hero.ctaTrial).toBe("Start free");
     expect(en.features.hero.ctaDemo).toBe("Book a Demo");
-    expect(en.pricing.cta.buttonTrial).toBe("Start Trial");
+    expect(en.pricing.cta.buttonTrial).toBe("Start free");
     expect(en.pricing.cta.buttonDemo).toBe("Book a Demo");
     expect(en.pricing.cta.buttonSales).toBe("Contact Sales");
 
-    expect(fr.home.hero.ctaPrimary).toBe("Démarrer l'essai");
+    expect(fr.home.hero.ctaPrimary).toBe("Commencez gratuitement");
     expect(fr.home.hero.ctaDemo).toBe("Réserver une démo");
-    expect(fr.home.finalCta.cta).toBe("Démarrer l'essai");
+    expect(fr.home.finalCta.cta).toBe("Commencez gratuitement");
     expect(fr.home.finalCta.ctaDemo).toBe("Réserver une démo");
-    expect(fr.features.hero.ctaTrial).toBe("Démarrer l'essai");
+    expect(fr.features.hero.ctaTrial).toBe("Commencez gratuitement");
     expect(fr.features.hero.ctaDemo).toBe("Réserver une démo");
-    expect(fr.pricing.cta.buttonTrial).toBe("Démarrer l'essai");
+    expect(fr.pricing.cta.buttonTrial).toBe("Commencez gratuitement");
     expect(fr.pricing.cta.buttonDemo).toBe("Réserver une démo");
 
     expect(en.common).not.toHaveProperty("startTrial");

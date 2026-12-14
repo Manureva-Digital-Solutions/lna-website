@@ -10,7 +10,7 @@
     },
     "pricing": {
       "title": "LNA Pricing — Plans for Every Team Size",
-      "description": "Simple, transparent pricing for LNA's AI document processing platform. Starter from €32.50/mo billed annually. 14-day free trial on all plans, no credit card required."
+      "description": "Simple, transparent pricing for LNA's AI document processing platform. Basic from €24.17/mo billed annually. Start free — 25 documents, no credit card required."
     },
     "about": {
       "title": "About LNA — Intelligent Document Processing by Lemon Tree SAS",
@@ -91,7 +91,7 @@
     "hero": {
       "heading": "Your PDFs go in.",
       "description": "You drop in your Excel template and the quotes. You get the same file back, completed, straight into your Excel template.",
-      "ctaPrimary": "Start Trial",
+      "ctaPrimary": "Start free",
       "ctaDemo": "Book a Demo",
       "ctaNote": "Create an account, then drop in your first documents.",
       "visual": {
@@ -244,13 +244,13 @@
       }
     },
     "pricingTeaser": {
-      "line": "From €32.50/month billed annually · 14-day free trial, no credit card required",
+      "line": "From €24.17/month billed annually · Start free — 25 documents, no credit card required",
       "cta": "See pricing"
     },
     "finalCta": {
       "heading": "Start with your documents, or book a walkthrough",
       "reassurance": "Create an account, drop in a template and two or three PDFs — or book a demo and we walk through it with you.",
-      "cta": "Start Trial",
+      "cta": "Start free",
       "ctaDemo": "Book a Demo"
     }
   },
@@ -259,7 +259,7 @@
       "heading": "Every Tool You Need to Process Documents Without the Busywork",
       "description": "LNA combines intelligent data extraction, automated Excel export, and AI-powered document analysis into one platform — so your team can focus on decisions, not data entry.",
       "ctaDemo": "Book a Demo",
-      "ctaTrial": "Start Trial",
+      "ctaTrial": "Start free",
       "ctaPricing": "See Pricing"
     },
     "documentManagement": {
@@ -394,13 +394,13 @@
     "perMonth": "/month excl. VAT",
     "tiers": {
       "starter": {
-        "name": "Starter",
+        "name": "Basic",
         "tagline": "Everything you need to stop manual data entry.",
-        "priceMonthly": "€39",
-        "priceAnnual": "€32.50",
-        "savings": "Save €78/year",
-        "cta": "Start Free Trial",
-        "microcopy": "14-day free trial · No credit card required",
+        "priceMonthly": "€29",
+        "priceAnnual": "€24.17",
+        "savings": "Save €58/year",
+        "cta": "Start free",
+        "microcopy": "Start free — 25 documents, no credit card required",
         "features": {
           "f1": "Up to 500 documents/month",
           "f2": "3 user seats",
@@ -423,13 +423,13 @@
         "priceMonthly": "€99",
         "priceAnnual": "€82.50",
         "savings": "Save €198/year",
-        "cta": "Start Free Trial",
-        "microcopy": "14-day free trial · No credit card required",
+        "cta": "Start free",
+        "microcopy": "Start free — 25 documents, no credit card required",
         "features": {
           "f1": "Up to 5,000 documents/month",
           "f2": "15 user seats",
           "f3": "50GB document storage",
-          "f4": "Everything in Starter, plus:",
+          "f4": "Everything in Basic, plus:",
           "f5": "Template library — save and share configurations",
           "f6": "Batch export",
           "f7": "Priority email and chat support"
@@ -441,8 +441,8 @@
         "priceMonthly": "€249",
         "priceAnnual": "€207.50",
         "savings": "Save €498/year",
-        "cta": "Start Free Trial",
-        "microcopy": "14-day free trial · No credit card required",
+        "cta": "Start free",
+        "microcopy": "Start free — 25 documents, no credit card required",
         "features": {
           "f1": "Up to 20,000 documents/month",
           "f2": "50 user seats",
@@ -474,14 +474,14 @@
       }
     },
     "trust": {
-      "t1": "14-day free trial on all plans",
-      "t2": "No credit card required for the trial",
+      "t1": "Start free with 25 documents",
+      "t2": "No credit card required",
       "t3": "Cancel anytime"
     },
     "comparison": {
       "heading": "Compare Plans in Detail",
       "headerFeature": "Feature",
-      "headerStarter": "Starter",
+      "headerStarter": "Basic",
       "headerProfessional": "Professional",
       "headerHigh": "High",
       "headerEnterprise": "Enterprise",
@@ -545,8 +545,8 @@
     "faq": {
       "heading": "Frequently Asked Questions",
       "q1": {
-        "question": "Is there a free trial?",
-        "answer": "Yes. All paid plans include a 14-day free trial. No credit card is required to start the trial. You get full access to all features in your chosen plan during the trial period — so you can evaluate everything before committing."
+        "question": "Can I start for free?",
+        "answer": "Yes. Signup is free: you get 25 documents, and no credit card is required. Use them on your own files before you choose a paid plan."
       },
       "q2": {
         "question": "How does billing work?",
@@ -581,7 +581,7 @@
       "heading": "Not Sure Which Plan Is Right for You?",
       "description": "Talk to our team. We'll help you figure out the right fit based on your document volume, team size, and workflow — no pressure, no sales script.",
       "buttonSales": "Contact Sales",
-      "buttonTrial": "Start Trial",
+      "buttonTrial": "Start free",
       "buttonDemo": "Book a Demo"
     }
   },
@@ -870,7 +870,7 @@
       "b2": "All prices are in EUR and exclude tax. VAT is applied according to the customer's country (20% in France).",
       "b3": "Annual plans are billed in full at the start of the annual term",
       "b4": "We reserve the right to change pricing with 30 days' notice",
-      "b5": "All paid plans include a 14-day free trial, no credit card required"
+      "b5": "Signup is free: 25 documents, no credit card required"
     },
     "s7": {
       "intro": "You may cancel your subscription at any time from your account settings:",

@@ -36,12 +36,21 @@ describe("LNAW-72 legal notice, seller, emails", () => {
   });
 
   it("keeps pricing in EUR with no-card trial and Lemon Tree seller (LNAW-165)", () => {
-    expect(en.pricing.tiers.starter.priceMonthly).toMatch(/€/);
-    expect(fr.pricing.tiers.starter.priceMonthly).toMatch(/€/);
+    expect(en.pricing.tiers.starter.name).toBe("Basic");
+    expect(en.pricing.tiers.starter.priceMonthly).toBe("€29");
+    expect(en.pricing.tiers.starter.priceAnnual).toBe("€24.17");
+    expect(en.pricing.tiers.starter.savings).toBe("Save €58/year");
+    expect(fr.pricing.tiers.starter.priceMonthly).toBe("29 €");
+    expect(fr.pricing.tiers.starter.priceAnnual).toBe("24,17 €");
+    expect(fr.pricing.tiers.starter.savings).toBe("Économisez 58 €/an");
+    expect(en.pricing.tiers.professional.priceAnnual).toBe("€82.50");
+    expect(en.pricing.tiers.high.priceAnnual).toBe("€207.50");
+    expect(en.pricing.tiers.starter.microcopy).toMatch(/25 documents/i);
     expect(en.pricing.tiers.starter.microcopy).toMatch(
       /No credit card required/i
     );
-    expect(fr.pricing.tiers.starter.microcopy).toMatch(/Sans carte bancaire/i);
+    expect(fr.pricing.tiers.starter.microcopy).toMatch(/25 documents/i);
+    expect(fr.pricing.tiers.starter.microcopy).toMatch(/sans carte bancaire/i);
     expect(JSON.stringify(en.pricing)).not.toMatch(
       /(?<![Nn]o )[Cc]redit card required/
     );
