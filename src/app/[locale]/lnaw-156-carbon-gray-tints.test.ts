@@ -42,9 +42,9 @@ describe("LNAW-156 Carbon gray tints", () => {
   });
 
   it("uses Carbon tokens for steps section chrome (LNAW-159)", () => {
+    // On-screen step cards removed (titles live in the loop); chrome is on the video shell.
     const how = read("src/components/landing/HowItWorks.tsx");
-    expect(how).toContain("border-gray-20");
-    expect(how).toContain("border-primary");
+    expect(how).toMatch(/sr-only/);
     const loop = read("src/components/landing/visuals/StepsLoopVisual.tsx");
     expect(loop).toContain("bg-gray-10");
     expect(loop).toContain("border-gray-30");

@@ -44,7 +44,7 @@ describe("LNAW-124 homepage review/confidence cue removal", () => {
       screen.getByRole("heading", { name: "An Excel ready to share" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Download your Excel" })
+      screen.getByRole("heading", { name: /Download your Excel/ })
     ).toBeInTheDocument();
     expect(
       screen.queryByText(/status-low|text-status/i)
@@ -68,7 +68,7 @@ describe("LNAW-124 homepage review/confidence cue removal", () => {
       screen.getByRole("heading", { name: "Un Excel prêt à partager" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Télécharger votre Excel" })
+      screen.getByRole("heading", { name: /Télécharger votre Excel/ })
     ).toBeInTheDocument();
   });
 });

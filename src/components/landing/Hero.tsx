@@ -68,12 +68,11 @@ export function Hero() {
           delay={0.15}
           className="col-span-4 w-full min-w-0 min-[672px]:col-span-8 min-[1056px]:col-span-10"
         >
-          {/* LNAW-157 — fixed-ratio video panel; no HTML demo chrome. */}
+          {/* LNAW-157 — fixed-ratio video panel; no HTML demo chrome.
+              Revised hero loops burn the illustrative disclaimer in-frame —
+              do not re-render visual.provenance under the video (duplicate). */}
           <div className="w-full min-w-0">
             <HeroLoopVisual />
-            <p className="text-muted-foreground mt-3 max-w-[62ch] text-[11px] leading-4">
-              {t("visual.provenance")}
-            </p>
           </div>
         </AnimateIn>
       </Container>

@@ -14,6 +14,8 @@ describe("LNAW-157 hero loop video", () => {
     expect(hero).toMatch(/HeroLoopVisual/);
     expect(hero).toMatch(/LNAW-157/);
     expect(hero).not.toMatch(/pt-5 sm:p-4 sm:pt-6 md:p-5 md:pt-7/);
+    // Disclaimer is burned into the revised hero loops — no HTML caption under.
+    expect(hero).not.toMatch(/t\("visual\.provenance"\)/);
   });
 
   it("defers media fetch, mobile source media query, and reduced-motion poster", () => {
