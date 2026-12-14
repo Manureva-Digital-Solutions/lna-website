@@ -24,7 +24,7 @@ describe("HowItWorks LNAW-159 wiring", () => {
         addListener: vi.fn(),
         removeListener: vi.fn(),
         addEventListener: vi.fn(),
-        removeListener: vi.fn(),
+        removeEventListener: vi.fn(),
         dispatchEvent: vi.fn(),
       }),
     });
