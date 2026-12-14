@@ -69,7 +69,10 @@ describe("LNAW-95 localisation", () => {
     const steps = document.querySelector("#steps") as HTMLElement;
     const cases = document.querySelector("[data-use-cases]") as HTMLElement;
     for (const n of ["01", "02", "03"]) {
-      expect(within(steps).getByText(n)).toBeInTheDocument();
+      // Steps numbers are sr-only (prefixed on the h3); use-cases stay visible mono.
+      expect(
+        within(steps).getByText(new RegExp(`^${n}\\b`))
+      ).toBeInTheDocument();
       expect(within(cases).getByText(n)).toBeInTheDocument();
     }
   });
@@ -105,8 +108,11 @@ describe("LNAW-95 localisation", () => {
     expect(fr.home.bands.validation.heading).toBe("Un Excel prêt à partager");
 
     renderWithIntl(<HowItWorks />);
+    // Step labels are sr-only (burned into the revised steps loop on-screen).
     expect(
-      screen.getByRole("heading", { name: en.home.howItWorks.download.label })
+      screen.getByRole("heading", {
+        name: new RegExp(en.home.howItWorks.download.label),
+      })
     ).toBeInTheDocument();
   });
 

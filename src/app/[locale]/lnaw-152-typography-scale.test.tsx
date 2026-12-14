@@ -49,7 +49,8 @@ describe("LNAW-152 typography scale usage", () => {
 
     renderWithIntl(<HowItWorks />);
     const step = screen.getByRole("heading", {
-      name: en.home.howItWorks.template.label,
+      level: 3,
+      name: new RegExp(en.home.howItWorks.template.label),
     });
     expect(step.tagName).toBe("H3");
     expect(step.className).toMatch(/\btext-tile\b/);

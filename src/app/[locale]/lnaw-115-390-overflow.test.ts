@@ -38,10 +38,9 @@ describe("LNAW-115 390px overflow containment", () => {
     expect(beforeAfterLoop).toMatch(/aspect-\[480\/940\]/);
     expect(beforeAfterLoop).toMatch(/min-\[672px\]:aspect-\[920\/500\]/);
     const howItWorks = read("src/components/landing/HowItWorks.tsx");
-    expect(howItWorks).toMatch(/tHero\("visual\.provenance"\)/);
-    expect(howItWorks).toMatch(
-      /text-pretty break-words[\s\S]{0,40}tHero\("visual\.provenance"\)/
-    );
+    // Step titles/descriptions are in the loop video; HTML copy is sr-only only.
+    expect(howItWorks).toMatch(/className="sr-only"/);
+    expect(howItWorks).not.toMatch(/tHero\("visual\.provenance"\)/);
     const stepsLoop = read(
       "src/components/landing/visuals/StepsLoopVisual.tsx"
     );
