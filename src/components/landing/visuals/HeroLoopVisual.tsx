@@ -37,7 +37,8 @@ export function heroLoopSources(locale: string): HeroLoopSources {
 
 /**
  * LNAW-157 — replace the HTML hero demo panel with a muted looping video.
- * preload=none until in view; mobile media query picks lighter encodes.
+ * Sources stay off the element until IntersectionObserver says the panel is
+ * visible, so Network shows no media request until then (QA deferred download).
  * WCAG 2.2.2 pause control (clip > 5 s). prefers-reduced-motion → poster only.
  */
 export function HeroLoopVisual() {
@@ -51,6 +52,8 @@ export function HeroLoopVisual() {
   const figureRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [inView, setInView] = useState(false);
+  /** True only after first in-view — mounts <source src> and allows load/play. */
+  const [sourcesReady, setSourcesReady] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const [playing, setPlaying] = useState(false);
   /** Poster covers the panel until the first play after deferred load. */
@@ -61,9 +64,24 @@ export function HeroLoopVisual() {
 
   useEffect(() => {
     const el = figureRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (!el) return;
+
+    // No IO (jsdom / ancient browsers): defer via rAF so we don't sync-setState in effect.
+    if (typeof IntersectionObserver === "undefined") {
+      const id = requestAnimationFrame(() => {
+        setInView(true);
+        setSourcesReady(true);
+      });
+      return () => cancelAnimationFrame(id);
+    }
+
     const io = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
+      ([entry]) => {
+        const visible = entry.isIntersecting;
+        setInView(visible);
+        // Latch sources after first in-view — Network stays quiet until then.
+        if (visible) setSourcesReady(true);
+      },
       { threshold: 0.25 }
     );
     io.observe(el);
@@ -85,20 +103,24 @@ export function HeroLoopVisual() {
       video.removeEventListener("play", onPlay);
       video.removeEventListener("pause", onPause);
     };
-  }, [showPosterOnly, sources.webmSrc]);
+  }, [showPosterOnly, sources.webmSrc, sourcesReady]);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || showPosterOnly) return;
+    if (!video || showPosterOnly || !sourcesReady) return;
 
     // Browsers require the muted *property* (not only the attribute) for scripted play.
     video.muted = true;
     video.defaultMuted = true;
 
     if (inView && !userPaused) {
-      // preload="none" — only fetch bytes once the hero is on screen.
+      // Sources just mounted — load() starts the first network fetch.
       if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
-        video.load();
+        try {
+          video.load();
+        } catch {
+          /* jsdom lacks HTMLMediaElement.load */
+        }
       }
       void video.play().catch(() => {
         /* autoplay blocked or media not ready — pause UI stays via events */
@@ -111,7 +133,7 @@ export function HeroLoopVisual() {
     } catch {
       /* jsdom lacks HTMLMediaElement.pause */
     }
-  }, [inView, userPaused, showPosterOnly, sources.webmSrc]);
+  }, [inView, userPaused, showPosterOnly, sourcesReady, sources.webmSrc]);
 
   function togglePause() {
     const video = videoRef.current;
@@ -125,13 +147,9 @@ export function HeroLoopVisual() {
       }
       return;
     }
+    // Resume — attach sources if needed; the play effect runs after paint.
+    setSourcesReady(true);
     setUserPaused(false);
-    if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
-      video.load();
-    }
-    void video.play().catch(() => {
-      /* ignore */
-    });
   }
 
   return (
@@ -139,6 +157,7 @@ export function HeroLoopVisual() {
       ref={figureRef}
       data-hero-loop
       data-state={playing ? "playing" : "paused"}
+      data-hero-loop-sources={sourcesReady ? "ready" : "pending"}
       className="bg-gray-10 relative m-0 aspect-[938/588] w-full overflow-hidden rounded-none"
     >
       {showPosterOnly ? (
@@ -166,19 +185,23 @@ export function HeroLoopVisual() {
             aria-hidden="true"
             data-hero-loop-video
           >
-            {/* Mobile first — lighter encodes selected by viewport media query. */}
-            <source
-              src={sources.mobileWebmSrc}
-              type="video/webm"
-              media={HERO_LOOP_MOBILE_MEDIA}
-            />
-            <source
-              src={sources.mobileMp4Src}
-              type="video/mp4"
-              media={HERO_LOOP_MOBILE_MEDIA}
-            />
-            <source src={sources.webmSrc} type="video/webm" />
-            <source src={sources.mp4Src} type="video/mp4" />
+            {/* No src until in view — avoids resource selection / fetch before IO. */}
+            {sourcesReady ? (
+              <>
+                <source
+                  src={sources.mobileWebmSrc}
+                  type="video/webm"
+                  media={HERO_LOOP_MOBILE_MEDIA}
+                />
+                <source
+                  src={sources.mobileMp4Src}
+                  type="video/mp4"
+                  media={HERO_LOOP_MOBILE_MEDIA}
+                />
+                <source src={sources.webmSrc} type="video/webm" />
+                <source src={sources.mp4Src} type="video/mp4" />
+              </>
+            ) : null}
           </video>
           {awaitingFirstFrame ? (
             // eslint-disable-next-line @next/next/no-img-element -- covers panel until deferred load plays

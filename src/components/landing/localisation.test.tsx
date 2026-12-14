@@ -12,6 +12,8 @@ import fr from "../../../messages/fr.json";
 beforeAll(() => {
   HTMLMediaElement.prototype.play = vi.fn(() => Promise.resolve());
   HTMLMediaElement.prototype.pause = vi.fn();
+  // LNAW-157 deferred load() — silence jsdom "Not implemented" noise.
+  HTMLMediaElement.prototype.load = vi.fn();
 });
 
 vi.mock("next/image", () => ({
@@ -109,8 +111,17 @@ describe("LNAW-95 localisation", () => {
   });
 
   it("serves locale hero loop media for EN vs FR (LNAW-157)", async () => {
+    const flushIoFallback = async () => {
+      // HeroLoopVisual latches sources via rAF when IntersectionObserver is missing.
+      await act(async () => {
+        await new Promise<void>((resolve) => {
+          requestAnimationFrame(() => resolve());
+        });
+      });
+    };
+
     const { container: enRoot, unmount } = renderWithIntl(<HeroLoopVisual />);
-    await act(async () => {});
+    await flushIoFallback();
     expect(enRoot.querySelector("source")?.getAttribute("src")).toContain(
       "lna-hero-loop-v3-en"
     );
@@ -120,7 +131,7 @@ describe("LNAW-95 localisation", () => {
     const { container: frRoot } = renderWithIntl(<HeroLoopVisual />, {
       locale: "fr",
     });
-    await act(async () => {});
+    await flushIoFallback();
     expect(frRoot.querySelector("source")?.getAttribute("src")).toContain(
       "lna-hero-loop-v3-fr"
     );

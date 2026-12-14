@@ -28,6 +28,9 @@ describe("LNAW-157 hero loop video", () => {
     expect(src).toMatch(/HERO_LOOP_MOBILE_MEDIA/);
     expect(src).toMatch(/mobileWebmSrc|mobileMp4Src/);
     expect(src).toMatch(/video\.load\(/);
+    // Sources mount only after in-view (QA: deferred downloading).
+    expect(src).toMatch(/sourcesReady/);
+    expect(src).toMatch(/data-hero-loop-sources/);
     expect(src).not.toMatch(/\bautoPlay\b/);
     expect(src).not.toMatch(/preload="auto"/);
     expect(src).not.toMatch(/DEMO_FILLED|HERO_LOOP_PHASE_MS|ExcelGrid/);
