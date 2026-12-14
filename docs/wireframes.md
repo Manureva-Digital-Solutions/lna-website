@@ -271,7 +271,7 @@ All pages share this structure:
 │                                                       │
 │  PRICING CARDS (3 columns)                            │
 │  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ │
-│  │  Starter     │ │ Professional │ │  Enterprise  │  │
+│  │  Basic       │ │ Professional │ │  Enterprise  │  │
 │  │              │ │  ★ Popular   │ │              │  │
 │  │  €XX/mo      │ │  €XX/mo      │ │  Custom      │  │
 │  │              │ │              │ │              │  │

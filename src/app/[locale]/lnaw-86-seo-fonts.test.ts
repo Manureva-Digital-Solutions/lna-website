@@ -5,7 +5,7 @@ import en from "../../../messages/en.json";
 import fr from "../../../messages/fr.json";
 import { pageAlternates } from "@/lib/seo";
 import { localeOgImagePath } from "@/lib/og";
-import { PRELAUNCH, SITE_URL } from "@/lib/site";
+import { isSiteIndexable, SITE_URL } from "@/lib/site";
 
 const root = process.cwd();
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
@@ -149,19 +149,25 @@ describe("LNAW-86 SEO metadata (title, canonical, hreflang, OG)", () => {
   });
 });
 
-describe("LNAW-86 robots ownership (LNA-251 — do not change)", () => {
-  it("leaves PRELAUNCH-driven robots meta and robots.txt as-is", () => {
-    expect(PRELAUNCH).toBe(true);
+describe("LNAW-86 indexing stays off until SITE_INDEXABLE=true", () => {
+  it("does not index unless the env flag is exactly true", () => {
+    const previous = process.env.SITE_INDEXABLE;
+    delete process.env.SITE_INDEXABLE;
+    expect(isSiteIndexable()).toBe(false);
+    process.env.SITE_INDEXABLE = "false";
+    expect(isSiteIndexable()).toBe(false);
+    process.env.SITE_INDEXABLE = "true";
+    expect(isSiteIndexable()).toBe(true);
+    if (previous === undefined) delete process.env.SITE_INDEXABLE;
+    else process.env.SITE_INDEXABLE = previous;
 
     const robots = read("src/app/robots.ts");
-    expect(robots).toMatch(/PRELAUNCH/);
+    expect(robots).toMatch(/isSiteIndexable/);
     expect(robots).toMatch(/disallow:\s*"\/"/);
-    expect(robots).toMatch(/sitemap:\s*`\$\{SITE_URL\}\/sitemap\.xml`/);
+    expect(robots).toMatch(/sitemap/);
 
     const layout = read("src/app/[locale]/layout.tsx");
-    expect(layout).toMatch(
-      /robots:\s*PRELAUNCH\s*\?\s*\{\s*index:\s*false,\s*follow:\s*false\s*\}/
-    );
+    expect(layout).toMatch(/isSiteIndexable/);
     expect(layout).not.toMatch(/index:\s*true/);
   });
 });

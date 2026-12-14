@@ -11,10 +11,16 @@ import { PlausibleAnalytics } from "@/components/integrations/PlausibleAnalytics
 import { ToastProvider } from "@/components/ui/toast";
 import { DemoRequestModal } from "@/components/forms/DemoRequestModal";
 import { routing } from "@/i18n/routing";
-import { SITE_URL, PRELAUNCH } from "@/lib/site";
+import { SITE_URL, isSiteIndexable } from "@/lib/site";
 import { localeOgImagePath } from "@/lib/og";
 import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import { ibmPlexMono, ibmPlexSans } from "@/lib/fonts";
+import { JsonLd } from "@/components/seo/json-ld";
+import { siteGraph } from "@/lib/structured-data";
+
+// Metadata (including the robots meta) is rendered per request so
+// SITE_INDEXABLE can be flipped by restarting the process, without a rebuild.
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -68,8 +74,11 @@ export async function generateMetadata({
       images: [ogImage],
     },
     metadataBase: new URL(SITE_URL),
-    // Pre-launch: keep the site out of search indexes until launch day.
-    robots: PRELAUNCH ? { index: false, follow: false } : undefined,
+    // Absent when the site is indexable, so public pages do not send noindex.
+    // The 404 page and the design-system route set their own robots meta.
+    ...(isSiteIndexable()
+      ? {}
+      : { robots: { index: false as const, follow: false as const } }),
     alternates: pageAlternates(locale),
   };
 }
@@ -97,6 +106,7 @@ export default async function LocaleLayout({
       className={`${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
       <body>
+        <JsonLd data={siteGraph(locale)} />
         <NextIntlClientProvider>
           <SkipToContent />
           <Header />

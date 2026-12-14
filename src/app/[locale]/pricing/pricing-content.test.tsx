@@ -7,6 +7,21 @@ import { registerUrl } from "@/lib/app-urls";
 import en from "../../../../messages/en.json";
 import fr from "../../../../messages/fr.json";
 
+/** Plan cards include `plan=` on the register URL. The closing band does not. */
+function planRegisterLinks(name: string) {
+  return screen
+    .getAllByRole("link", { name })
+    .filter((link) => (link.getAttribute("href") ?? "").includes("plan="));
+}
+
+function closingRegisterLink(name: string) {
+  const matches = screen
+    .getAllByRole("link", { name })
+    .filter((link) => !(link.getAttribute("href") ?? "").includes("plan="));
+  expect(matches).toHaveLength(1);
+  return matches[0];
+}
+
 describe("PricingContent CTAs", () => {
   it("uses Carbon tokens on the annual savings badge (LNAW-153)", () => {
     const { container } = renderWithIntl(<PricingContent />);
@@ -40,10 +55,8 @@ describe("PricingContent CTAs", () => {
   it("routes self-serve tier trials to register with plan + annual billing by default", () => {
     renderWithIntl(<PricingContent />);
 
-    const trialLinks = screen.getAllByRole("link", {
-      name: en.pricing.tiers.starter.cta,
-    });
-    // Starter, Professional, High share the same CTA label.
+    const trialLinks = planRegisterLinks(en.pricing.tiers.starter.cta);
+    // Basic, Professional, High share the same CTA label.
     expect(trialLinks).toHaveLength(3);
     expect(trialLinks[0]).toHaveAttribute(
       "href",
@@ -75,9 +88,10 @@ describe("PricingContent CTAs", () => {
   it("sends the final Start Trial CTA to register with the current billing period", () => {
     renderWithIntl(<PricingContent />);
 
-    expect(
-      screen.getByRole("link", { name: en.pricing.cta.buttonTrial })
-    ).toHaveAttribute("href", registerUrl({ billing: "annual" }));
+    expect(closingRegisterLink(en.pricing.cta.buttonTrial)).toHaveAttribute(
+      "href",
+      registerUrl({ billing: "annual" })
+    );
     expect(
       screen.getByRole("button", { name: en.pricing.cta.buttonDemo })
     ).toBeInTheDocument();
@@ -91,9 +105,7 @@ describe("PricingContent CTAs", () => {
       screen.getByRole("button", { name: en.pricing.billing.monthly })
     );
 
-    const trialLinks = screen.getAllByRole("link", {
-      name: en.pricing.tiers.starter.cta,
-    });
+    const trialLinks = planRegisterLinks(en.pricing.tiers.starter.cta);
     expect(trialLinks[0]).toHaveAttribute(
       "href",
       registerUrl({ plan: "starter", billing: "monthly" })
@@ -106,9 +118,10 @@ describe("PricingContent CTAs", () => {
       "href",
       registerUrl({ plan: "high", billing: "monthly" })
     );
-    expect(
-      screen.getByRole("link", { name: en.pricing.cta.buttonTrial })
-    ).toHaveAttribute("href", registerUrl({ billing: "monthly" }));
+    expect(closingRegisterLink(en.pricing.cta.buttonTrial)).toHaveAttribute(
+      "href",
+      registerUrl({ billing: "monthly" })
+    );
 
     // Contact Sales stays on the sales form (enterprise tiers).
     for (const link of screen.getAllByRole("link", {
@@ -121,9 +134,7 @@ describe("PricingContent CTAs", () => {
   it("uses FR CTA labels and the same register destinations", () => {
     renderWithIntl(<PricingContent />, { locale: "fr" });
 
-    const trialLinks = screen.getAllByRole("link", {
-      name: fr.pricing.tiers.starter.cta,
-    });
+    const trialLinks = planRegisterLinks(fr.pricing.tiers.starter.cta);
     expect(trialLinks).toHaveLength(3);
     expect(trialLinks[0]).toHaveAttribute(
       "href",
@@ -138,9 +149,10 @@ describe("PricingContent CTAs", () => {
       registerUrl({ plan: "high", billing: "annual" })
     );
 
-    expect(
-      screen.getByRole("link", { name: fr.pricing.cta.buttonTrial })
-    ).toHaveAttribute("href", registerUrl({ billing: "annual" }));
+    expect(closingRegisterLink(fr.pricing.cta.buttonTrial)).toHaveAttribute(
+      "href",
+      registerUrl({ billing: "annual" })
+    );
     expect(
       screen.getByRole("button", { name: fr.pricing.cta.buttonDemo })
     ).toBeInTheDocument();

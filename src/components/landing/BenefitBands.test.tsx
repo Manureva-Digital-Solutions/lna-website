@@ -48,7 +48,7 @@ describe("BenefitBands", () => {
   it("exposes Try it as a text link, not a ghost button", () => {
     renderWithIntl(<BenefitBands />);
 
-    const link = screen.getByRole("link", { name: /Start Trial/i });
+    const link = screen.getByRole("link", { name: /Start free/i });
     expect(link.tagName).toBe("A");
     expect(link).not.toHaveAttribute("data-slot", "button");
     expect(link.className).toMatch(/hover:underline/);

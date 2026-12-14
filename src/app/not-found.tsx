@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { Header } from "@/components/layout/header";
@@ -12,6 +13,10 @@ import "./globals.css";
  * LNAW-145 — root fallback when `[locale]/layout` never mounts (e.g. invalid
  * locale segment). Reuses the existing localized 404 + site chrome; default FR.
  */
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
+
 export default async function RootNotFound() {
   const locale = routing.defaultLocale;
   setRequestLocale(locale);

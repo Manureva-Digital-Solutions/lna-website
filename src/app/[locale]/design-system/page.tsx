@@ -16,6 +16,8 @@ import { ArrowRight } from "lucide-react";
 export const metadata = {
   title: "Design System — LNA",
   description: "LNA Website v4 design tokens and component showcase",
+  // Internal showcase. robots.txt also disallows this path once indexing is on.
+  robots: { index: false, follow: false },
 };
 
 export default function DesignSystemPage() {

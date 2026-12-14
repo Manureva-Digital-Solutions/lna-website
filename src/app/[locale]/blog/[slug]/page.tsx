@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
@@ -8,8 +9,28 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BlogArticle } from "@/components/blog/BlogArticle";
+import { JsonLd } from "@/components/seo/json-ld";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
+import { lastModified } from "@/lib/lastmod";
 import { pageAlternates, pageUrl } from "@/lib/seo";
+import { articleGraph } from "@/lib/structured-data";
+
+function postFile(slug: string, locale: string): string {
+  const localized = `content/blog/${locale}/${slug}.mdx`;
+  if (locale !== "en" && fs.existsSync(localized)) return localized;
+  return `content/blog/${slug}.mdx`;
+}
+
+/** Later of the MDX commit date and the frontmatter publication date. */
+function modifiedIso(slug: string, locale: string, published: string): string {
+  const gitDate = lastModified([postFile(slug, locale)]);
+  const publishedDate = published ? new Date(published) : null;
+  if (gitDate && publishedDate && !Number.isNaN(publishedDate.getTime())) {
+    return (gitDate > publishedDate ? gitDate : publishedDate).toISOString();
+  }
+  if (gitDate) return gitDate.toISOString();
+  return published;
+}
 
 interface Props {
   params: Promise<{ slug: string; locale: string }>;
@@ -57,6 +78,17 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={articleGraph(locale, {
+          title: post.title,
+          description: post.description,
+          slug: post.slug,
+          datePublished: post.date,
+          dateModified: modifiedIso(post.slug, locale, post.date),
+          author: post.author,
+          image: post.ogImage ?? post.articleImage ?? post.image,
+        })}
+      />
       <Section className="overflow-hidden pt-6 pb-10 md:pt-12 md:pb-12">
         <Container>
           <AnimateIn>

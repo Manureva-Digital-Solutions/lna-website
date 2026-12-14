@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { FileQuestion } from "lucide-react";
 import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+
+// The 404 stays out of the index even after SITE_INDEXABLE is turned on.
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function NotFound() {
   const t = await getTranslations("error");

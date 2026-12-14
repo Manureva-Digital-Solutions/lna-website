@@ -10,10 +10,18 @@ export const SOCIAL_LINKS: ReadonlyArray<{
   href: string;
 }> = [];
 
-/** Pre-launch: the site is publicly reachable but must NOT be indexed until launch day.
- *  Flip to `false` on launch — it drives both robots.txt and the per-page noindex meta. */
-export const PRELAUNCH = true;
-
-/** Last substantive content change to the static pages. Bump this when page copy
- *  changes so sitemap `lastModified` reflects reality instead of the build time. */
-export const CONTENT_UPDATED_AT = "2026-10-30";
+/**
+ * Search indexing is off unless the server environment sets `SITE_INDEXABLE=true`.
+ * Unset, empty, or any other value keeps the pre-launch block: `robots.txt`
+ * disallows every path, and public pages send `noindex, nofollow`.
+ *
+ * Merging this code does not open indexing. Turn it on in production only after
+ * the app's €29 price fix and production QA, then restart the Next.js process.
+ * Leave it unset on staging. It is read per request (the locale layout and
+ * `robots.ts` are dynamic), so a rebuild is not required.
+ *
+ * Bracket access keeps the Next compiler from inlining the value at build time.
+ */
+export function isSiteIndexable(): boolean {
+  return process.env["SITE_INDEXABLE"] === "true";
+}

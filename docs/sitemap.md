@@ -68,11 +68,11 @@ This document defines every page on the LNA marketing website, its purpose, call
 
 1. **Hero** — "Simple, transparent pricing" headline
 2. **Toggle** — Monthly / Annual billing switch
-3. **Pricing Cards** — 3 tiers (Starter, Professional, Enterprise) with feature lists
+3. **Pricing Cards** — tiers (Basic, Professional, High, Enterprise) with feature lists
 4. **Feature Comparison Table** — Detailed row-by-row comparison across tiers
 5. **FAQ Accordion** — Common pricing and billing questions
 6. **Enterprise CTA** — "Need a custom plan?" + Contact Sales
-7. **Final CTA Banner** — "Start your free trial today"
+7. **Final CTA Banner** — "Start free"
 
 ---
 
