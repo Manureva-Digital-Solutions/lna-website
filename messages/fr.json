@@ -1000,9 +1000,11 @@
     },
     "errors": {
       "nameRequired": "Le nom est requis.",
+      "nameTooShort": "Saisissez au moins 2 caractères pour votre nom.",
       "emailRequired": "L'email est requis.",
       "emailInvalid": "Veuillez saisir une adresse email valide.",
       "companyRequired": "L'entreprise est requise.",
+      "companyTooShort": "Saisissez au moins 2 caractères pour votre entreprise.",
       "roleRequired": "Veuillez sélectionner votre rôle.",
       "generic": "Une erreur est survenue. Veuillez réessayer.",
       "rateLimited": "Trop de demandes. Veuillez patienter une minute avant de réessayer."

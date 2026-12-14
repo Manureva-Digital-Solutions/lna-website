@@ -5,6 +5,10 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Loader2, AlertCircle, X } from "lucide-react";
 import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics";
+import {
+  isCompanyNameTooShort,
+  isPersonNameTooShort,
+} from "@/lib/form-field-limits";
 
 interface FormErrors {
   name?: string;
@@ -48,7 +52,10 @@ export function DemoRequestForm({ onClose, isModal }: DemoRequestFormProps) {
     const trimmed = value.trim();
     switch (field) {
       case "name":
-        return trimmed ? undefined : t("errors.nameRequired");
+        if (!trimmed) return t("errors.nameRequired");
+        // LNAW-158 follow-up — reject single-character / tiny names.
+        if (isPersonNameTooShort(trimmed)) return t("errors.nameTooShort");
+        return undefined;
       case "email":
         if (!trimmed) return t("errors.emailRequired");
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
@@ -56,7 +63,9 @@ export function DemoRequestForm({ onClose, isModal }: DemoRequestFormProps) {
         }
         return undefined;
       case "company":
-        return trimmed ? undefined : t("errors.companyRequired");
+        if (!trimmed) return t("errors.companyRequired");
+        if (isCompanyNameTooShort(trimmed)) return t("errors.companyTooShort");
+        return undefined;
       case "role":
         return trimmed ? undefined : t("errors.roleRequired");
       default:

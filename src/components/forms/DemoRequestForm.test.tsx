@@ -346,4 +346,50 @@ describe("DemoRequestForm ICP roles", () => {
       screen.getByText(fr.demoForm.errors.emailRequired)
     ).toBeInTheDocument();
   });
+
+  it("rejects single-character name and company until min length is met (LNAW-158)", async () => {
+    const user = userEvent.setup();
+    renderWithIntl(<DemoRequestForm />);
+
+    await user.type(
+      screen.getByLabelText(new RegExp(en.demoForm.nameLabel)),
+      "A"
+    );
+    await user.type(
+      screen.getByLabelText(new RegExp(en.demoForm.companyLabel)),
+      "B"
+    );
+    await user.type(
+      screen.getByLabelText(new RegExp(en.demoForm.emailLabel)),
+      "ada@cabinet.fr"
+    );
+    await user.selectOptions(
+      screen.getByLabelText(new RegExp(en.demoForm.roleLabel)),
+      "other"
+    );
+    await user.click(screen.getByRole("button", { name: en.demoForm.submit }));
+
+    expect(
+      await screen.findByText(en.demoForm.errors.nameTooShort)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(en.demoForm.errors.companyTooShort)
+    ).toBeInTheDocument();
+
+    await user.type(
+      screen.getByLabelText(new RegExp(en.demoForm.nameLabel)),
+      "da"
+    );
+    expect(
+      screen.queryByText(en.demoForm.errors.nameTooShort)
+    ).not.toBeInTheDocument();
+
+    await user.type(
+      screen.getByLabelText(new RegExp(en.demoForm.companyLabel)),
+      "ureau"
+    );
+    expect(
+      screen.queryByText(en.demoForm.errors.companyTooShort)
+    ).not.toBeInTheDocument();
+  });
 });

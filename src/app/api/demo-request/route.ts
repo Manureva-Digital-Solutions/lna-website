@@ -9,6 +9,10 @@ import {
   resolveEmailLocale,
 } from "@/lib/transactional-email";
 import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import {
+  isCompanyNameTooShort,
+  isPersonNameTooShort,
+} from "@/lib/form-field-limits";
 
 interface DemoRequestBody {
   name: string;
@@ -32,6 +36,14 @@ export async function POST(request: Request) {
     if (!name || !email || !company || !role) {
       return NextResponse.json(
         { error: "Missing required fields" },
+        { status: 400 }
+      );
+    }
+
+    // LNAW-158 follow-up — same floors as DemoRequestForm (reject 1-char junk).
+    if (isPersonNameTooShort(name) || isCompanyNameTooShort(company)) {
+      return NextResponse.json(
+        { error: "Name or company too short" },
         { status: 400 }
       );
     }
