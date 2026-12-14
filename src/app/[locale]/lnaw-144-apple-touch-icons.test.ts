@@ -44,7 +44,10 @@ describe("LNAW-144 Repère favicon, apple-touch and PWA icons", () => {
     expect(layout).toMatch(/favicon\.svg/);
     expect(layout).toMatch(/favicon\.ico/);
     expect(layout).not.toMatch(/apple:\s*["']\/favicon\.svg["']/);
-    expect(layout).toMatch(/manifest:\s*["']\/site\.webmanifest["']/);
+    // LNAW-167 — credentialed <link rel="manifest"> in <head> (not metadata.manifest).
+    expect(layout).toMatch(/rel=["']manifest["']/);
+    expect(layout).toMatch(/href=["']\/site\.webmanifest["']/);
+    expect(layout).toMatch(/crossOrigin=["']use-credentials["']/);
   });
 
   it("declares 192, 512, and maskable 512 in site.webmanifest with navy theme", () => {

@@ -40,7 +40,9 @@ export async function generateMetadata({
     description: t("description"),
     // LNAW-144 — Repère kit favicon + apple-touch / PWA icons (incl. maskable).
     // ?v= busts Chrome's sticky favicon cache for localhost / prior 404s.
-    manifest: "/site.webmanifest",
+    // LNAW-167 — do NOT set metadata.manifest here: Next only emits
+    // crossOrigin="use-credentials" when VERCEL_ENV=preview. Staging is nginx
+    // basic auth, so the credentialed <link> is rendered in <head> below.
     icons: {
       icon: [
         { url: "/favicon.ico?v=lnaw-144b", sizes: "any" },
@@ -96,6 +98,19 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       className={`${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
+      <head>
+        {/*
+          LNAW-167 — manifest fetches omit credentials by default (App Manifest
+          spec). Staging basic auth needs use-credentials so Chrome sends the
+          Authorization header; without it, /site.webmanifest 401s and retries.
+          Same-origin production is unchanged (no auth required).
+        */}
+        <link
+          rel="manifest"
+          href="/site.webmanifest"
+          crossOrigin="use-credentials"
+        />
+      </head>
       <body>
         <NextIntlClientProvider>
           <SkipToContent />
