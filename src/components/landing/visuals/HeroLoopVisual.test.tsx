@@ -124,11 +124,15 @@ describe("HeroLoopVisual (LNAW-157)", () => {
     }
   });
 
-  it("defers download (preload=none) and lists mobile then desktop sources", async () => {
+  it("keeps video shell off-screen with preload=none and no <source> (deferred)", async () => {
+    stubIntersectionObserver(false);
     const { container } = renderWithIntl(<HeroLoopVisual />);
     await act(async () => {});
+
     const figure = container.querySelector("[data-hero-loop]");
     expect(figure).toHaveClass("aspect-[938/588]");
+    expect(figure).toHaveAttribute("data-hero-loop-sources", "pending");
+
     const video = container.querySelector(
       "[data-hero-loop-video]"
     ) as HTMLVideoElement;
@@ -139,6 +143,18 @@ describe("HeroLoopVisual (LNAW-157)", () => {
     expect(video.getAttribute("aria-hidden")).toBe("true");
     expect(video.getAttribute("autoplay")).toBeNull();
     expect(video.getAttribute("preload")).toBe("none");
+    expect(video.querySelectorAll("source")).toHaveLength(0);
+    expect(HTMLMediaElement.prototype.load).not.toHaveBeenCalled();
+  });
+
+  it("attaches mobile then desktop sources and calls load() once in view", async () => {
+    const { container } = renderWithIntl(<HeroLoopVisual />);
+    await act(async () => {});
+    const figure = container.querySelector("[data-hero-loop]");
+    expect(figure).toHaveAttribute("data-hero-loop-sources", "ready");
+    const video = container.querySelector(
+      "[data-hero-loop-video]"
+    ) as HTMLVideoElement;
     const sourceEls = [...video.querySelectorAll("source")];
     expect(sourceEls).toHaveLength(4);
     expect(sourceEls[0].getAttribute("src")).toMatch(/-mobile\.webm$/);
