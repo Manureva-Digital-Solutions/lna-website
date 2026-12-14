@@ -1000,9 +1000,11 @@
     },
     "errors": {
       "nameRequired": "Name is required.",
+      "nameTooShort": "Enter at least 2 characters for your name.",
       "emailRequired": "Email is required.",
       "emailInvalid": "Please enter a valid email address.",
       "companyRequired": "Company is required.",
+      "companyTooShort": "Enter at least 2 characters for your company.",
       "roleRequired": "Please select your role.",
       "generic": "Something went wrong. Please try again.",
       "rateLimited": "Too many requests. Please wait a minute and try again."

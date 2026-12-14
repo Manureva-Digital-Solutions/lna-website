@@ -174,6 +174,28 @@ describe("POST /api/demo-request", () => {
     error.mockRestore();
   });
 
+  it("rejects single-character name or company (LNAW-158 follow-up)", async () => {
+    mailConfigured.mockReturnValue(true);
+    const { POST } = await loadRoute();
+
+    const shortName = await POST(
+      demoRequest({ ...VALID_BODY, name: "A", company: "Cabinet Martin" })
+    );
+    expect(shortName.status).toBe(400);
+    await expect(shortName.json()).resolves.toEqual({
+      error: "Name or company too short",
+    });
+    expect(sendMail).not.toHaveBeenCalled();
+
+    const shortCompany = await POST(
+      demoRequest({ ...VALID_BODY, name: "Léa Martin", company: "X" })
+    );
+    expect(shortCompany.status).toBe(400);
+    await expect(shortCompany.json()).resolves.toEqual({
+      error: "Name or company too short",
+    });
+  });
+
   it("rejects roles outside the ICP allowlist", async () => {
     mailConfigured.mockReturnValue(true);
 

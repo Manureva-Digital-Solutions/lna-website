@@ -24,4 +24,18 @@ describe("LNAW-158 contact validation clear-on-change", () => {
     expect(form).toMatch(/onChange=\{?\(e\) => handleFieldChange\("company"/);
     expect(form).toMatch(/onChange=\{?\(e\) => handleFieldChange\("role"/);
   });
+
+  it("enforces min length on name and company in the form and API", () => {
+    const form = read("src/components/forms/DemoRequestForm.tsx");
+    const api = read("src/app/api/demo-request/route.ts");
+    const limits = read("src/lib/form-field-limits.ts");
+    expect(limits).toMatch(/MIN_PERSON_NAME_LENGTH\s*=\s*2/);
+    expect(limits).toMatch(/MIN_COMPANY_NAME_LENGTH\s*=\s*2/);
+    expect(form).toMatch(/isPersonNameTooShort/);
+    expect(form).toMatch(/isCompanyNameTooShort/);
+    expect(form).toMatch(/nameTooShort/);
+    expect(form).toMatch(/companyTooShort/);
+    expect(api).toMatch(/isPersonNameTooShort/);
+    expect(api).toMatch(/isCompanyNameTooShort/);
+  });
 });
