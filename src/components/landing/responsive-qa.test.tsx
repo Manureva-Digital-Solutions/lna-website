@@ -20,6 +20,7 @@ describe("LNAW-82 responsive contracts", () => {
     });
     expect(cta).toHaveClass("w-full");
     expect(cta).toHaveClass("min-[672px]:w-auto");
+    expect(cta).toHaveClass("shrink-0");
   });
 
   it("makes the closing CTA full width below 672px with frozen icon slot", () => {
@@ -27,6 +28,7 @@ describe("LNAW-82 responsive contracts", () => {
     const cta = screen.getByRole("link", { name: en.home.finalCta.cta });
     expect(cta).toHaveClass("w-full");
     expect(cta).toHaveClass("min-[672px]:w-auto");
+    expect(cta).toHaveClass("shrink-0");
     expect(cta).toHaveAttribute("data-icon", "inline-end");
     expect(cta).toHaveClass("pr-16");
     expect(cta).toHaveClass("pl-4");

@@ -37,7 +37,7 @@ export function Hero() {
                   size="lg"
                   href={appUrls.register}
                   data-icon="inline-end"
-                  className="relative w-full justify-start gap-0 py-[13px] pr-16 pl-4 text-base leading-[22px] min-[672px]:w-auto"
+                  className="relative w-full shrink-0 justify-start gap-0 py-[13px] pr-16 pl-4 text-base leading-[22px] min-[672px]:w-auto"
                 >
                   {t("ctaPrimary")}
                   <ArrowRight

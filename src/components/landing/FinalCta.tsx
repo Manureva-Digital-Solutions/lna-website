@@ -34,7 +34,7 @@ export function FinalCta() {
               size="lg"
               href={appUrls.register}
               data-icon="inline-end"
-              className="relative h-12 w-full min-w-[220px] justify-start gap-0 py-[13px] pr-16 pl-4 text-base leading-[22px] min-[672px]:w-auto"
+              className="relative h-12 w-full min-w-[220px] shrink-0 justify-start gap-0 py-[13px] pr-16 pl-4 text-base leading-[22px] min-[672px]:w-auto"
             >
               {t("cta")}
               <ArrowRight
@@ -42,7 +42,7 @@ export function FinalCta() {
                 aria-hidden="true"
               />
             </LinkButton>
-            <DemoModalTrigger className="h-12 w-full min-w-[220px] px-6 text-base min-[672px]:w-auto">
+            <DemoModalTrigger className="h-12 w-full min-w-[220px] shrink-0 px-6 text-base min-[672px]:w-auto">
               {t("ctaDemo")}
             </DemoModalTrigger>
           </AnimateIn>
