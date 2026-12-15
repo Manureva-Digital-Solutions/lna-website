@@ -3,15 +3,16 @@
 import { useEffect, useSyncExternalStore } from "react";
 import Script from "next/script";
 import {
+  COOKIE_CONSENT_OPEN_EVENT,
   getConsent,
   type ConsentValue,
 } from "@/components/integrations/CookieConsent";
 import { captureUtmFromLocation } from "@/lib/analytics";
 
 /**
- * LNAW-12 — Plausible Cloud (EU). Script loads only after full cookie consent.
+ * Plausible Cloud (EU). Script loads only after full cookie consent.
  *
- * Domain resolution (Gilbert #89):
+ * Domain resolution:
  * 1. NEXT_PUBLIC_PLAUSIBLE_DOMAIN when set
  * 2. else hostname from NEXT_PUBLIC_SITE_URL, but only when it is lnaflow.com
  *    (www.lnaflow.com → lnaflow.com). Staging SITE_URL must not fall back to
@@ -38,12 +39,27 @@ const PLAUSIBLE_SCRIPT_SRC =
   process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_SRC?.trim() ||
   "https://plausible.io/js/script.js";
 
+/** Remove injected Plausible tags and the global when consent is revoked. */
+export function unloadPlausible() {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  document
+    .querySelectorAll('script[data-domain], script[src*="plausible"]')
+    .forEach((node) => node.remove());
+  try {
+    delete window.plausible;
+  } catch {
+    window.plausible = undefined;
+  }
+}
+
 function subscribeConsent(cb: () => void) {
   const onChange = () => cb();
   window.addEventListener("cookie-consent-change", onChange);
+  window.addEventListener(COOKIE_CONSENT_OPEN_EVENT, onChange);
   window.addEventListener("storage", onChange);
   return () => {
     window.removeEventListener("cookie-consent-change", onChange);
+    window.removeEventListener(COOKIE_CONSENT_OPEN_EVENT, onChange);
     window.removeEventListener("storage", onChange);
   };
 }
@@ -66,6 +82,10 @@ export function PlausibleAnalytics() {
   useEffect(() => {
     captureUtmFromLocation();
   }, []);
+
+  useEffect(() => {
+    if (consent !== "all") unloadPlausible();
+  }, [consent]);
 
   if (consent !== "all" || !PLAUSIBLE_DOMAIN) return null;
 
