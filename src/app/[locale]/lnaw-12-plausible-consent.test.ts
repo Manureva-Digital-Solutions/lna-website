@@ -22,6 +22,7 @@ describe("LNAW-12 Plausible + CNIL cookie consent", () => {
     expect(plausible).toMatch(/NEXT_PUBLIC_SITE_URL/);
     expect(plausible).toMatch(/resolvePlausibleDomain/);
     expect(plausible).toMatch(/consent !== "all"/);
+    expect(plausible).toMatch(/unloadPlausible/);
     expect(plausible).toMatch(/lnaflow\.com/);
     expect(plausible).toMatch(/plausible\.io\/js\/script\.js/);
     expect(plausible).not.toMatch(/googletagmanager|GTM-|GA_MEASUREMENT/i);

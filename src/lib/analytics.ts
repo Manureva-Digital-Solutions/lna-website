@@ -1,7 +1,9 @@
 /**
- * LNAW-12 — privacy-first analytics helpers (Plausible Cloud).
+ * Privacy-first analytics helpers (Plausible Cloud).
  * Events no-op until the Plausible script is loaded after full cookie consent.
  */
+
+import { hasFullConsent } from "@/components/integrations/CookieConsent";
 
 export const ANALYTICS_EVENTS = {
   demoRequest: "Demo Request",
@@ -57,12 +59,14 @@ export function getStoredUtm(): UtmParams {
   }
 }
 
-/** Fire a Plausible custom event when the script is present. */
+/** Fire a Plausible custom event only when full consent is still active. */
 export function trackEvent(
   name: AnalyticsEvent | string,
   props?: Record<string, string | number | boolean | undefined>
 ) {
   if (typeof window === "undefined") return;
+  // After "Cookie settings" revoke, the script may linger — never fire without consent.
+  if (!hasFullConsent()) return;
   if (!props) {
     window.plausible?.(name);
     return;
