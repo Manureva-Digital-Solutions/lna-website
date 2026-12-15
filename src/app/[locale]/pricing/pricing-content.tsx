@@ -424,14 +424,16 @@ export function PricingContent() {
       {/* ── Tier Cards ── LNAW-153: keep comparison close (24–40px well, not md:pb-24). */}
       <Section data-pricing-tiers className="py-6 md:py-8">
         <Container>
-          <div className="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {/* 4-col only from 1312: at ~1040 (lg) FR “Commencez gratuitement”
+              overflows nowrap CTAs inside p-6/p-8 cards. */}
+          <div className="mx-auto grid max-w-7xl gap-8 min-[1312px]:grid-cols-4 sm:grid-cols-2">
             {tiers.map((tier, i) => {
               const isPro = tier.key === "professional";
               return (
                 <AnimateIn key={tier.key} delay={0.1 * i}>
                   <div
                     className={cn(
-                      "bg-card border-border relative flex flex-col rounded-none border p-6 shadow-none lg:p-8",
+                      "bg-card border-border relative flex flex-col rounded-none border p-6 shadow-none min-[1312px]:p-8",
                       isPro && "border-primary"
                     )}
                   >
@@ -474,7 +476,7 @@ export function PricingContent() {
                     </div>
 
                     <LinkButton
-                      className="mt-6 w-full"
+                      className="mt-6 w-full whitespace-normal"
                       variant={isPro ? "default" : "outline"}
                       href={tier.ctaHref}
                       onClick={() =>

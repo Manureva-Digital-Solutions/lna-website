@@ -43,6 +43,27 @@ describe("PricingContent CTAs", () => {
     expect(comparison?.className).not.toMatch(/\bmd:py-24\b/);
   });
 
+  it("defers 4-col tier grid past ~1040 so FR trial CTAs do not overflow", () => {
+    const { container } = renderWithIntl(<PricingContent />);
+    const grid = container.querySelector(
+      "[data-pricing-tiers] .mx-auto.grid.max-w-7xl"
+    );
+    expect(grid?.className).toMatch(/min-\[1312px\]:grid-cols-4/);
+    expect(grid?.className).not.toMatch(/\blg:grid-cols-4\b/);
+
+    const trialCtas = planRegisterLinks(en.pricing.tiers.starter.cta);
+    expect(trialCtas.length).toBeGreaterThan(0);
+    for (const cta of trialCtas) {
+      expect(cta).toHaveClass("whitespace-normal");
+    }
+
+    const card = container.querySelector(
+      "[data-pricing-tiers] .bg-card.border-border"
+    );
+    expect(card?.className).toMatch(/min-\[1312px\]:p-8/);
+    expect(card?.className).not.toMatch(/\blg:p-8\b/);
+  });
+
   it("renders comparison category rows without unkeyed fragments", () => {
     const { container } = renderWithIntl(<PricingContent />);
     const categoryCells = container.querySelectorAll("tbody td[colspan='5']");
