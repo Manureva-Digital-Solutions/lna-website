@@ -262,6 +262,10 @@
       "ctaTrial": "Start free",
       "ctaPricing": "See Pricing"
     },
+    "screencast": {
+      "title": "Product demo: template, sample PDFs, filled Excel download",
+      "captions": "English"
+    },
     "documentManagement": {
       "label": "Document Management",
       "headline": "One Place for Every Document Your Team Processes",

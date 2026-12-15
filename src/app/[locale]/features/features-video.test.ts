@@ -5,22 +5,26 @@ import en from "../../../../messages/en.json";
 import fr from "../../../../messages/fr.json";
 
 /**
- * Launch-readiness: features must not ship the Rick Astley YouTube placeholder
- * (dQw4w9WgXcQ) or any third-party video request on first paint until a real
- * product video exists.
+ * Rickroll placeholder removed; Features may wire VideoEmbed for a self-hosted
+ * screencast (gated until media exists) — still no YouTube.
  */
-describe("features page video placeholder", () => {
+describe("features page video", () => {
   const pageSource = readFileSync(resolve(__dirname, "page.tsx"), "utf8");
 
-  it("does not embed the rickroll YouTube id or VideoEmbed", () => {
+  it("wires VideoEmbed for self-hosted screencast with no YouTube", () => {
+    expect(pageSource).toContain("VideoEmbed");
+    expect(pageSource).toContain("featuresScreencastReady");
+    expect(pageSource).toContain("featuresScreencastSources");
+    expect(pageSource).toContain("data-features-screencast");
     expect(pageSource).not.toContain("dQw4w9WgXcQ");
-    expect(pageSource).not.toContain("VideoEmbed");
     expect(pageSource).not.toContain("youtube.com");
   });
 
-  it("drops unused videoTitle copy from EN/FR features messages", () => {
-    expect(en.features).not.toHaveProperty("videoTitle");
-    expect(fr.features).not.toHaveProperty("videoTitle");
+  it("keeps EN/FR screencast copy keys in sync", () => {
+    expect(en.features.screencast.title.length).toBeGreaterThan(8);
+    expect(fr.features.screencast.title.length).toBeGreaterThan(8);
+    expect(en.features.screencast.captions).toBe("English");
+    expect(fr.features.screencast.captions).toBe("Français");
     expect(Object.keys(en.features).sort()).toEqual(
       Object.keys(fr.features).sort()
     );

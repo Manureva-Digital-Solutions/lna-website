@@ -68,7 +68,7 @@ describe("LNAW-140 product loop assets and guards", () => {
     expect(embed).not.toMatch(/ProductLoop/);
   });
 
-  it("wires Features mocks through ProductLoop (no VideoEmbed / YouTube)", () => {
+  it("wires Features mocks through ProductLoop (no YouTube)", () => {
     const guard = read("src/app/[locale]/features/features-video.test.ts");
     expect(guard).toMatch(/VideoEmbed/);
     expect(guard).toMatch(/dQw4w9WgXcQ|youtube\.com/);
@@ -80,7 +80,8 @@ describe("LNAW-140 product loop assets and guards", () => {
     expect(page).toMatch(/"mapping"/);
     expect(page).toMatch(/"export"/);
     expect(page).toMatch(/"access"/);
-    expect(page).not.toMatch(/VideoEmbed/);
+    // Product screencast uses VideoEmbed; Carbon loops stay on ProductLoop.
+    expect(page).toMatch(/VideoEmbed/);
     expect(page).not.toMatch(/youtube\.com|dQw4w9WgXcQ/);
   });
 
