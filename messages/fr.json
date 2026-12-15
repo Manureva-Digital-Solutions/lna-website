@@ -262,6 +262,10 @@
       "ctaTrial": "Commencez gratuitement",
       "ctaPricing": "Voir les tarifs"
     },
+    "screencast": {
+      "title": "Démo produit : modèle, PDF d'exemple, Excel rempli téléchargé",
+      "captions": "Français"
+    },
     "documentManagement": {
       "label": "Gestion documentaire",
       "headline": "Un espace unique pour chaque document traité par votre équipe",

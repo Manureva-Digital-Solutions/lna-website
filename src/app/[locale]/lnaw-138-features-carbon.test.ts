@@ -43,7 +43,8 @@ describe("LNAW-138 Features Carbon mocks", () => {
     expect(page).toMatch(/width=\{1600\}/);
     expect(page).toMatch(/height=\{1000\}/);
     expect(page).not.toMatch(/screenshot-dashboard/);
-    expect(page).not.toMatch(/VideoEmbed|youtube\.com|dQw4w9WgXcQ/);
+    // Product screencast may use VideoEmbed; still no YouTube.
+    expect(page).not.toMatch(/youtube\.com|dQw4w9WgXcQ/);
   });
 
   it("keeps export audit file names from colliding with dates", () => {

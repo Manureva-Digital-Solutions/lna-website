@@ -5,12 +5,18 @@ import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { DemoModalTrigger } from "@/components/forms/DemoModalTrigger";
 import { ProductLoop } from "@/components/media/ProductLoop";
+import { VideoEmbed } from "@/components/media/VideoEmbed";
 import {
   productLoopSources,
   type ProductLoopId,
 } from "@/components/media/product-loop-sources";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { appUrls } from "@/lib/app-urls";
+import {
+  featuresScreencastCaptionsReady,
+  featuresScreencastReady,
+  featuresScreencastSources,
+} from "@/lib/features-screencast";
 import { pageAlternates, pageShareMeta } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -85,6 +91,12 @@ export default async function FeaturesPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "features" });
+  // Self-hosted screencast only when media pack is on disk.
+  const screencastReady = featuresScreencastReady(locale);
+  const screencast = screencastReady ? featuresScreencastSources(locale) : null;
+  const screencastCaptions = screencastReady
+    ? featuresScreencastCaptionsReady(locale)
+    : false;
 
   return (
     <>
@@ -125,6 +137,26 @@ export default async function FeaturesPage({
               </LinkButton>
             </div>
           </AnimateIn>
+          {screencast ? (
+            <AnimateIn delay={0.25}>
+              <div
+                data-features-screencast
+                className="mx-auto mt-10 w-full max-w-4xl min-w-0"
+              >
+                <VideoEmbed
+                  webmSrc={screencast.webmSrc}
+                  mp4Src={screencast.mp4Src}
+                  poster={screencast.posterSrc}
+                  captionsSrc={
+                    screencastCaptions ? screencast.captionsSrc : undefined
+                  }
+                  captionsLang={locale === "fr" ? "fr" : "en"}
+                  captionsLabel={t("screencast.captions")}
+                  title={t("screencast.title")}
+                />
+              </div>
+            </AnimateIn>
+          ) : null}
           {/* LNAW-153 — typographic TOC (no boxed tags). */}
           <AnimateIn delay={0.3}>
             <nav
