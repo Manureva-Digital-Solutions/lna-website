@@ -25,7 +25,7 @@ describe("animateInMotionProps", () => {
     expect(props.transition).toMatchObject({ delay: 0.15, duration: 0.2 });
   });
 
-  it("never switches element type — callers always mount motion.div", () => {
+  it("keeps a stable motion props shape for every reduced flag", () => {
     for (const reduced of [true, false, null] as const) {
       const props = animateInMotionProps(reduced);
       expect(props).toHaveProperty("initial");
@@ -33,9 +33,7 @@ describe("animateInMotionProps", () => {
     }
   });
 
-  it("matches SSR (null) to the motion-on config used after mount", () => {
-    // AnimateIn SSR/first paint is a plain visible div; after mount (when
-    // motion is allowed) null ≡ false so the motion config stays consistent.
-    expect(animateInMotionProps(null)).toEqual(animateInMotionProps(false));
+  it("uses initial:false for reduced so SSR/hydrate skip opacity/transform", () => {
+    expect(animateInMotionProps(true).initial).toBe(false);
   });
 });

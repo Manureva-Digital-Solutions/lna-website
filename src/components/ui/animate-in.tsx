@@ -15,22 +15,19 @@ export { animateInMotionProps } from "@/components/ui/animate-in-props";
 /**
  * Scroll-reveal wrapper that cannot blank the page or trip React #418.
  *
- * SSR + first client paint always render a plain visible `<div>` (same tree),
- * so prefers-reduced-motion cannot mismatch hydration and content is never
- * stuck at opacity:0 when IntersectionObserver/whileInView fails to fire.
- *
- * After mount, if motion is allowed, we upgrade to `motion.div` for reveal.
+ * Always mounts the same element type (`motion.div`). Until after hydration,
+ * motion props use the reduced-motion config (`initial: false`) so the server
+ * HTML and the hydrating client never disagree on opacity/transform inline
+ * styles. After mount, real scroll-reveal props apply when motion is allowed.
  */
 export function AnimateIn({ children, delay = 0, className }: AnimateInProps) {
   const prefersReduced = useReducedMotion();
   const mounted = useHasMounted();
-  const motionAllowed = mounted && !prefersReduced;
 
-  if (!motionAllowed) {
-    return <div className={cn(className)}>{children}</div>;
-  }
-
-  const motionProps = animateInMotionProps(false, delay);
+  // Pre-hydration + reduced motion → no opacity/transform inline styles.
+  // Post-mount with motion allowed → scroll reveal (opacity/y).
+  const reduced = !mounted || prefersReduced === true;
+  const motionProps = animateInMotionProps(reduced, delay);
 
   return (
     <motion.div className={cn(className)} {...motionProps}>
