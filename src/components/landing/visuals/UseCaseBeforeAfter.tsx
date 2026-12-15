@@ -9,6 +9,7 @@ import {
   DEMO_USE_CASE_CONDO,
   DEMO_USE_CASE_HEALTH,
 } from "@/components/landing/visuals/demo-use-case-data";
+import { useHasMounted } from "@/lib/use-has-mounted";
 
 export type UseCaseKey = "adp" | "health" | "condo";
 
@@ -16,18 +17,21 @@ const CELL_COUNT = 3;
 const FILL_MS = 700;
 
 /**
- * LNAW-127 — compact document → filled-rows visual for use-case cards.
+ * Compact document → filled-rows visual for use-case cards.
  * Optional one-shot fill on scroll-in; static under reduced motion.
+ * Reduced-motion is ignored until after mount so SSR/client HTML match.
  */
 export function UseCaseBeforeAfter({ useCase }: { useCase: UseCaseKey }) {
   const t = useTranslations(`home.useCases.${useCase}`);
   const g = useTranslations("grid");
   const locale = useLocale();
-  const reduceMotion = useReducedMotion();
+  const mounted = useHasMounted();
+  const prefersReduced = useReducedMotion();
+  const reduceMotion = !mounted || prefersReduced === true;
   const rootRef = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState(CELL_COUNT);
   const [started, setStarted] = useState(false);
-  const showFilled = !!reduceMotion || !started ? CELL_COUNT : revealed;
+  const showFilled = reduceMotion || !started ? CELL_COUNT : revealed;
 
   useEffect(() => {
     if (reduceMotion) return;
