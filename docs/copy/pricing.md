@@ -119,8 +119,8 @@ Start free — 25 documents, no credit card required
 
 - **Plan Name:** High
 - **Tagline:** For high-volume teams that need advanced controls.
-- **Monthly Price:** €249/month
-- **Annual Price:** €207.50/month _(billed annually — save €498/year)_
+- **Price:** On request
+- **Price Subtext:** Contact us for a quote tailored to your volume
 
 #### Included
 
@@ -142,11 +142,11 @@ Start free — 25 documents, no credit card required
 
 #### CTA Button
 
-**Start free**
+**Contact Sales**
 
 #### CTA Microcopy
 
-Start free — 25 documents, no credit card required
+We'll respond within one business day.
 
 ---
 
@@ -191,7 +191,7 @@ Get 2 Months Free With Annual Billing
 
 ### Body
 
-Switch to annual billing and get 2 months free — save €58/year on Basic, €198/year on Professional, or €498/year on High. All plans include the same features — you just pay less.
+Switch to annual billing and get 2 months free — save €58/year on Basic or €198/year on Professional. High and Enterprise are quoted on request. All plans include the same features — you just pay less.
 
 ### Toggle Label
 

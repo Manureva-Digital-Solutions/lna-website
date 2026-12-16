@@ -7,8 +7,9 @@
  * Basic annual billing is Gilbert's decision (14 Dec 2026): two months free.
  * 29 × 10 = 290 per year, shown as €24.17/month (290 / 12, rounded to the
  * cent). The yearly saving is 29 × 2 = 58. Do not recompute the displayed
- * monthly equivalent as 24.17 × 12 (that is 290.04). Professional and High
- * annual prices are unchanged.
+ * monthly equivalent as 24.17 × 12 (that is 290.04). Professional annual
+ * prices are unchanged. High and Enterprise are contact-us tiers (High is
+ * billed at €229/month and €2,290/year, but no public figure is shown).
  */
 export const PRICES_EUR = {
   basic: {
@@ -21,11 +22,6 @@ export const PRICES_EUR = {
     monthly: 99,
     annualPerMonth: 82.5,
     annualSavings: 198,
-  },
-  high: {
-    monthly: 249,
-    annualPerMonth: 207.5,
-    annualSavings: 498,
   },
 } as const;
 

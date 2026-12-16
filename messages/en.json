@@ -442,11 +442,10 @@
       "high": {
         "name": "High",
         "tagline": "For high-volume teams that need advanced controls.",
-        "priceMonthly": "€249",
-        "priceAnnual": "€207.50",
-        "savings": "Save €498/year",
-        "cta": "Start free",
-        "microcopy": "Start free — 25 documents, no credit card required",
+        "price": "On request",
+        "priceDescription": "Contact us for a quote tailored to your volume",
+        "cta": "Contact Sales",
+        "microcopy": "We'll respond within one business day.",
         "features": {
           "f1": "Up to 20,000 documents/month",
           "f2": "50 user seats",
