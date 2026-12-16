@@ -1,22 +1,22 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { DEMO_EXPORT_HISTORY } from "@/components/landing/visuals/export-history-data";
+import {
+  DEMO_EXPORT_HISTORY,
+  formatDemoExportWhen,
+} from "@/components/landing/visuals/export-history-data";
 
 /**
  * LNAW-128 — cropped-style export history / audit log for the security band.
  * Coded visual (staging WebP captures can replace later). Fictional data only.
  * No review / confidence / warning states.
+ * “When” uses a fixed UTC timeZone so SSR and client never disagree (LNAW-119).
  */
 export function ExportHistoryVisual() {
   const t = useTranslations("home.trust.history");
   const locale = useLocale();
 
-  const when = (iso: string) =>
-    new Intl.DateTimeFormat(locale, {
-      dateStyle: "medium",
-      timeStyle: "short",
-    }).format(new Date(iso));
+  const when = (iso: string) => formatDemoExportWhen(iso, locale);
 
   return (
     <div

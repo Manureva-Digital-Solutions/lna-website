@@ -4,11 +4,23 @@
  * Filenames stay aligned with the shared ADP demo set where possible.
  */
 
+/** Fixed zone so SSR and every browser paint the same “When” labels (LNAW-119). */
+export const DEMO_EXPORT_HISTORY_TIME_ZONE = "UTC";
+
+/** Locale-aware label for a demo export instant — always in UTC. */
+export function formatDemoExportWhen(iso: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: DEMO_EXPORT_HISTORY_TIME_ZONE,
+  }).format(new Date(iso));
+}
+
 export const DEMO_EXPORT_HISTORY = [
   {
     userKey: "userCamille",
     file: "comparatif-adp.xlsx",
-    /** UTC instant for locale-aware formatting in the visual. */
+    /** UTC instant; display via formatDemoExportWhen (fixed timeZone). */
     at: "2026-03-18T09:14:00.000Z",
   },
   {
