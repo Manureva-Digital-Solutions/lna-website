@@ -49,7 +49,6 @@ export default async function PricingPage({
           {
             basic: t("tiers.starter.name"),
             professional: t("tiers.professional.name"),
-            high: t("tiers.high.name"),
           },
           faqs
         )}

@@ -77,8 +77,8 @@ describe("PricingContent CTAs", () => {
     renderWithIntl(<PricingContent />);
 
     const trialLinks = planRegisterLinks(en.pricing.tiers.starter.cta);
-    // Basic, Professional, High share the same CTA label.
-    expect(trialLinks).toHaveLength(3);
+    // Basic and Professional are self-serve; High is sales-led.
+    expect(trialLinks).toHaveLength(2);
     expect(trialLinks[0]).toHaveAttribute(
       "href",
       registerUrl({ plan: "starter", billing: "annual" })
@@ -87,10 +87,37 @@ describe("PricingContent CTAs", () => {
       "href",
       registerUrl({ plan: "professional", billing: "annual" })
     );
-    expect(trialLinks[2]).toHaveAttribute(
-      "href",
-      registerUrl({ plan: "high", billing: "annual" })
+  });
+
+  it("keeps Contact Sales on /contact for high and enterprise tiers", () => {
+    renderWithIntl(<PricingContent />);
+
+    const salesLinks = screen.getAllByRole("link", {
+      name: en.pricing.tiers.high.cta,
+    });
+    // High card + Enterprise card.
+    expect(salesLinks).toHaveLength(2);
+    for (const link of salesLinks) {
+      expect(link).toHaveAttribute("href", "/contact");
+    }
+  });
+
+  it("hides High prices and shows its contact-us label", () => {
+    const { container } = renderWithIntl(<PricingContent />);
+    const tierHeadings = [
+      ...container.querySelectorAll("[data-pricing-tiers] h3"),
+    ];
+    const highHeading = tierHeadings.find(
+      (h) => h.textContent === en.pricing.tiers.high.name
     );
+    const highCard = highHeading?.closest(".bg-card");
+    expect(highCard).toBeTruthy();
+    expect(highCard?.textContent).toContain(en.pricing.tiers.high.price);
+    expect(highCard?.textContent).toContain(
+      en.pricing.tiers.high.priceDescription
+    );
+    expect(highCard?.textContent).not.toMatch(/€249|€207|€498/);
+    expect(container.textContent).not.toMatch(/€249|€207\.50|€498/);
   });
 
   it("keeps Contact Sales on /contact for enterprise tiers", () => {
@@ -135,16 +162,12 @@ describe("PricingContent CTAs", () => {
       "href",
       registerUrl({ plan: "professional", billing: "monthly" })
     );
-    expect(trialLinks[2]).toHaveAttribute(
-      "href",
-      registerUrl({ plan: "high", billing: "monthly" })
-    );
     expect(closingRegisterLink(en.pricing.cta.buttonTrial)).toHaveAttribute(
       "href",
       registerUrl({ billing: "monthly" })
     );
 
-    // Contact Sales stays on the sales form (enterprise tiers).
+    // Contact Sales stays on the sales form (high and enterprise tiers).
     for (const link of screen.getAllByRole("link", {
       name: en.pricing.tiers.enterprise.cta,
     })) {
@@ -156,7 +179,7 @@ describe("PricingContent CTAs", () => {
     renderWithIntl(<PricingContent />, { locale: "fr" });
 
     const trialLinks = planRegisterLinks(fr.pricing.tiers.starter.cta);
-    expect(trialLinks).toHaveLength(3);
+    expect(trialLinks).toHaveLength(2);
     expect(trialLinks[0]).toHaveAttribute(
       "href",
       registerUrl({ plan: "starter", billing: "annual" })
@@ -164,10 +187,6 @@ describe("PricingContent CTAs", () => {
     expect(trialLinks[1]).toHaveAttribute(
       "href",
       registerUrl({ plan: "professional", billing: "annual" })
-    );
-    expect(trialLinks[2]).toHaveAttribute(
-      "href",
-      registerUrl({ plan: "high", billing: "annual" })
     );
 
     expect(closingRegisterLink(fr.pricing.cta.buttonTrial)).toHaveAttribute(

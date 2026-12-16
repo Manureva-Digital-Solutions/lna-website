@@ -124,13 +124,13 @@ function offer(
 /**
  * SoftwareApplication + FAQPage for a pricing page.
  * Monthly prices are excl. VAT. Basic also has the confirmed annual charge
- * (€290/year, shown on the page as €24.17/month). Enterprise is omitted:
- * the page shows "Custom" and there is no numeric price to publish.
+ * (€290/year, shown on the page as €24.17/month). High and Enterprise are
+ * omitted: both are contact-us tiers with no numeric price to publish.
  */
 export function pricingGraph(
   locale: string,
   description: string,
-  planNames: { basic: string; professional: string; high: string },
+  planNames: { basic: string; professional: string },
   faqs: Faq[]
 ) {
   const url = pageUrl(locale, "/pricing");
@@ -158,7 +158,6 @@ export function pricingGraph(
             "P1M",
             url
           ),
-          offer(planNames.high, PRICES_EUR.high.monthly, "P1M", url),
         ],
         provider: { "@id": ORGANIZATION_ID },
       },

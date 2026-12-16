@@ -442,11 +442,10 @@
       "high": {
         "name": "High",
         "tagline": "Pour les volumes importants et les équipes qui ont besoin de contrôles avancés.",
-        "priceMonthly": "249 €",
-        "priceAnnual": "207,50 €",
-        "savings": "Économisez 498 €/an",
-        "cta": "Commencez gratuitement",
-        "microcopy": "Commencez gratuitement — 25 documents, sans carte bancaire",
+        "price": "Sur devis",
+        "priceDescription": "Contactez-nous pour un devis adapté à votre volume",
+        "cta": "Contacter l'équipe commerciale",
+        "microcopy": "Nous vous répondrons sous un jour ouvré.",
         "features": {
           "f1": "Jusqu'à 20 000 documents/mois",
           "f2": "50 postes utilisateurs",

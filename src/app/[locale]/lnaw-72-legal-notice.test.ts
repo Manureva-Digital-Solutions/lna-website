@@ -44,7 +44,8 @@ describe("LNAW-72 legal notice, seller, emails", () => {
     expect(fr.pricing.tiers.starter.priceAnnual).toBe("24,17 €");
     expect(fr.pricing.tiers.starter.savings).toBe("Économisez 58 €/an");
     expect(en.pricing.tiers.professional.priceAnnual).toBe("€82.50");
-    expect(en.pricing.tiers.high.priceAnnual).toBe("€207.50");
+    expect(en.pricing.tiers.high.price).toBe("On request");
+    expect(fr.pricing.tiers.high.price).toBe("Sur devis");
     expect(en.pricing.tiers.starter.microcopy).toMatch(/25 documents/i);
     expect(en.pricing.tiers.starter.microcopy).toMatch(
       /No credit card required/i

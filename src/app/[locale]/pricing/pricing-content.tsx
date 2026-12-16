@@ -76,26 +76,31 @@ export function PricingContent() {
   const billing = annual ? "annual" : "monthly";
 
   const tiers = tierKeys.map((key) => {
-    const isEnterprise = key === "enterprise";
+    // High and Enterprise are sales-led: no public price, Contact Sales CTA.
+    const isContactSales = key === "enterprise" || key === "high";
     const featureObj = t.raw(`tiers.${key}.features`) as Record<string, string>;
     const features = Object.values(featureObj);
     return {
       key,
       name: t(`tiers.${key}.name`),
       tagline: t(`tiers.${key}.tagline`),
-      monthlyPrice: isEnterprise ? null : t(`tiers.${key}.priceMonthly`),
-      annualPrice: isEnterprise ? null : t(`tiers.${key}.priceAnnual`),
-      annualSavings: isEnterprise ? null : t(`tiers.${key}.savings`),
+      monthlyPrice: isContactSales ? null : t(`tiers.${key}.priceMonthly`),
+      annualPrice: isContactSales ? null : t(`tiers.${key}.priceAnnual`),
+      annualSavings: isContactSales ? null : t(`tiers.${key}.savings`),
+      priceLabel: isContactSales ? t(`tiers.${key}.price`) : null,
+      priceDescription: isContactSales
+        ? t(`tiers.${key}.priceDescription`)
+        : null,
       badge: key === "professional" ? t("tiers.professional.badge") : null,
       cta: t(`tiers.${key}.cta`),
       // Self-serve tiers keep the chosen plan on the product register URL;
-      // Enterprise stays an explicit Contact Sales path.
-      ctaHref: isEnterprise
+      // High and Enterprise stay an explicit Contact Sales path.
+      ctaHref: isContactSales
         ? "/contact"
         : registerUrl({ plan: key as RegisterPlan, billing }),
       ctaMicrocopy: t(`tiers.${key}.microcopy`),
       features,
-      isEnterprise,
+      isContactSales,
     };
   });
 
@@ -449,7 +454,7 @@ export function PricingContent() {
                     </p>
 
                     <div className="mt-6">
-                      {!tier.isEnterprise ? (
+                      {!tier.isContactSales ? (
                         <>
                           <span className="text-h2 text-foreground">
                             {annual ? tier.annualPrice : tier.monthlyPrice}
@@ -466,10 +471,10 @@ export function PricingContent() {
                       ) : (
                         <>
                           <span className="text-h2 text-foreground">
-                            {t("tiers.enterprise.price")}
+                            {tier.priceLabel}
                           </span>
                           <p className="text-muted-foreground mt-1 text-xs">
-                            {t("tiers.enterprise.priceDescription")}
+                            {tier.priceDescription}
                           </p>
                         </>
                       )}
