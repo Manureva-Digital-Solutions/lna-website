@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useTranslations } from "next-intl";
+import { usePathname } from "@/i18n/navigation";
 import { DemoRequestForm } from "./DemoRequestForm";
 
 const FOCUSABLE =
@@ -9,12 +10,27 @@ const FOCUSABLE =
 
 export function DemoRequestModal() {
   const t = useTranslations("demoForm");
+  const pathname = usePathname();
+  const pathnameRef = useRef(pathname);
   const [open, setOpen] = useState(false);
+  // Path where the modal was opened — layout survives App Router navigations.
+  const [openedPath, setOpenedPath] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
 
+  useEffect(() => {
+    pathnameRef.current = pathname;
+  }, [pathname]);
+
+  // Close when the route changes (back/forward / Link) without an effect setState (LNAW-169).
+  if (open && openedPath !== null && openedPath !== pathname) {
+    setOpen(false);
+    setOpenedPath(null);
+  }
+
   const close = useCallback(() => {
     setOpen(false);
+    setOpenedPath(null);
   }, []);
 
   useEffect(() => {
@@ -24,6 +40,7 @@ export function DemoRequestModal() {
           document.activeElement instanceof HTMLElement
             ? document.activeElement
             : null;
+        setOpenedPath(pathnameRef.current);
         setOpen(true);
       }
     }
@@ -98,8 +115,10 @@ export function DemoRequestModal() {
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
-      previouslyFocusedRef.current?.focus();
+      const prev = previouslyFocusedRef.current;
       previouslyFocusedRef.current = null;
+      // Skip focus restore when the trigger unmounted with the prior route.
+      if (prev?.isConnected) prev.focus();
     };
   }, [open, close]);
 

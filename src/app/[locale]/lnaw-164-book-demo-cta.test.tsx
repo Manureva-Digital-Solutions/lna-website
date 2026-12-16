@@ -6,6 +6,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import { Hero } from "@/components/landing/Hero";
 import { DemoRequestModal } from "@/components/forms/DemoRequestModal";
 import { renderWithIntl } from "@/test/render";
+import { navigationMocks } from "@/test/setup";
 import { appUrls } from "@/lib/app-urls";
 import en from "../../../messages/en.json";
 import fr from "../../../messages/fr.json";
@@ -78,6 +79,38 @@ describe("LNAW-164 Book a Demo + Start Trial CTAs", () => {
     expect(
       screen.getByRole("dialog", { name: en.demoForm.heading })
     ).toBeInTheDocument();
+  });
+
+  it("closes the demo modal when the route changes (back/forward / Link)", async () => {
+    navigationMocks.pathname = "/features";
+    const user = userEvent.setup();
+    const view = renderWithIntl(
+      <>
+        <Hero />
+        <DemoRequestModal />
+      </>
+    );
+
+    await user.click(
+      screen.getByRole("button", { name: en.home.hero.ctaDemo })
+    );
+    expect(
+      screen.getByRole("dialog", { name: en.demoForm.heading })
+    ).toBeInTheDocument();
+
+    // Simulate App Router navigation (browser Back lands on Home).
+    navigationMocks.pathname = "/";
+    view.rerender(
+      <>
+        <Hero />
+        <DemoRequestModal />
+      </>
+    );
+
+    expect(
+      screen.queryByRole("dialog", { name: en.demoForm.heading })
+    ).not.toBeInTheDocument();
+    expect(document.body.style.overflow).toBe("");
   });
 
   it("closes the demo modal on Escape and returns focus to the trigger", async () => {

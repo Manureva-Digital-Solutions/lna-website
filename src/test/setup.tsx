@@ -3,8 +3,14 @@ import { cleanup } from "@testing-library/react";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { afterEach, vi } from "vitest";
 
+/** Mutable pathname for tests that simulate App Router navigations (LNAW-169). */
+export const navigationMocks = {
+  pathname: "/",
+};
+
 afterEach(() => {
   cleanup();
+  navigationMocks.pathname = "/";
 });
 
 vi.mock("@/i18n/navigation", () => ({
@@ -20,7 +26,7 @@ vi.mock("@/i18n/navigation", () => ({
       {children}
     </a>
   ),
-  usePathname: () => "/",
+  usePathname: () => navigationMocks.pathname,
   useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
 }));
 
