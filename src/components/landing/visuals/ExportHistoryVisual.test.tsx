@@ -1,12 +1,56 @@
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { renderToString } from "react-dom/server";
+import { NextIntlClientProvider } from "next-intl";
 import { ExportHistoryVisual } from "@/components/landing/visuals/ExportHistoryVisual";
-import { DEMO_EXPORT_HISTORY } from "@/components/landing/visuals/export-history-data";
+import {
+  DEMO_EXPORT_HISTORY,
+  DEMO_EXPORT_HISTORY_TIME_ZONE,
+  formatDemoExportWhen,
+} from "@/components/landing/visuals/export-history-data";
 import { renderWithIntl } from "@/test/render";
 import en from "../../../../messages/en.json";
 import fr from "../../../../messages/fr.json";
 
 describe("ExportHistoryVisual (LNAW-128)", () => {
+  it("formats When labels in a fixed UTC timeZone (LNAW-119)", () => {
+    expect(DEMO_EXPORT_HISTORY_TIME_ZONE).toBe("UTC");
+    const enLabel = formatDemoExportWhen(DEMO_EXPORT_HISTORY[0].at, "en");
+    const frLabel = formatDemoExportWhen(DEMO_EXPORT_HISTORY[0].at, "fr");
+    expect(enLabel).toBe(
+      new Intl.DateTimeFormat("en", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "UTC",
+      }).format(new Date(DEMO_EXPORT_HISTORY[0].at))
+    );
+    expect(frLabel).toBe(
+      new Intl.DateTimeFormat("fr", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "UTC",
+      }).format(new Date(DEMO_EXPORT_HISTORY[0].at))
+    );
+    // Without a fixed zone, IST would shift the clock and hydrate differently.
+    const istShifted = new Intl.DateTimeFormat("en", {
+      dateStyle: "medium",
+      timeStyle: "short",
+      timeZone: "Asia/Kolkata",
+    }).format(new Date(DEMO_EXPORT_HISTORY[0].at));
+    expect(enLabel).not.toBe(istShifted);
+  });
+
+  it("SSR When labels match the fixed-zone formatter (no local TZ drift)", () => {
+    const html = renderToString(
+      <NextIntlClientProvider locale="en" messages={en}>
+        <ExportHistoryVisual />
+      </NextIntlClientProvider>
+    );
+    for (const row of DEMO_EXPORT_HISTORY) {
+      expect(html).toContain(formatDemoExportWhen(row.at, "en"));
+    }
+  });
+
   it("exposes role=img with EN alt and fictional audit rows", () => {
     const { container } = renderWithIntl(<ExportHistoryVisual />);
     const root = container.querySelector(
