@@ -1,8 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { useHasMounted } from "@/lib/use-has-mounted";
 import { animateInMotionProps } from "@/components/ui/animate-in-props";
 
 interface AnimateInProps extends HTMLMotionProps<"div"> {
@@ -15,18 +15,25 @@ export { animateInMotionProps } from "@/components/ui/animate-in-props";
 /**
  * Scroll-reveal wrapper that cannot blank the page or trip React #418.
  *
- * Always mounts the same element type (`motion.div`). Until after hydration,
- * motion props use the reduced-motion config (`initial: false`) so the server
- * HTML and the hydrating client never disagree on opacity/transform inline
- * styles. After mount, real scroll-reveal props apply when motion is allowed.
+ * Always mounts the same element type (`motion.div`). Opacity/transform
+ * reveal props are enabled only after a post-paint effect — never on the
+ * SSR or hydration render — so server HTML and the first client paint
+ * cannot disagree (LNAW-119). Reduced-motion users stay on `initial: false`.
+ *
+ * Why not useSyncExternalStore(mounted)? Prod still reported #418 with that
+ * gate (client snapshot can arm motion before the hydrate compare finishes).
+ * useState(false) + post-paint rAF keeps the first client tree identical to SSR.
  */
 export function AnimateIn({ children, delay = 0, className }: AnimateInProps) {
   const prefersReduced = useReducedMotion();
-  const mounted = useHasMounted();
+  const [motionReady, setMotionReady] = useState(false);
 
-  // Pre-hydration + reduced motion → no opacity/transform inline styles.
-  // Post-mount with motion allowed → scroll reveal (opacity/y).
-  const reduced = !mounted || prefersReduced === true;
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setMotionReady(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  const reduced = !motionReady || prefersReduced === true;
   const motionProps = animateInMotionProps(reduced, delay);
 
   return (
