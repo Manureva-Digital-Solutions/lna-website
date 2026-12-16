@@ -2,7 +2,7 @@ import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
 import { act } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import en from "../../../messages/en.json";
 
 // Override src/test/setup.tsx stub — this file tests the real AnimateIn.
@@ -49,6 +49,10 @@ describe("AnimateIn hydration", () => {
   let root: Root | null = null;
   let container: HTMLDivElement | null = null;
 
+  beforeEach(() => {
+    stubIntersectionObserver();
+  });
+
   afterEach(() => {
     act(() => {
       root?.unmount();
@@ -75,7 +79,6 @@ describe("AnimateIn hydration", () => {
   });
 
   it("hydrates without React #418 (server HTML matches first client paint)", () => {
-    stubIntersectionObserver();
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     const html = renderToString(
       wrap(
@@ -89,6 +92,8 @@ describe("AnimateIn hydration", () => {
     document.body.appendChild(container);
     container.innerHTML = html;
 
+    // Do not flush effects here — first paint must match SSR (no
+    // opacity/transform). Motion reveal enables only after rAF (LNAW-119).
     act(() => {
       root = hydrateRoot(
         container!,
@@ -99,6 +104,9 @@ describe("AnimateIn hydration", () => {
         )
       );
     });
+
+    expect(container.querySelector("[style*='opacity']")).toBeNull();
+    expect(container.querySelector("[style*='transform']")).toBeNull();
 
     const hydrationNoise = errorSpy.mock.calls.filter((args) =>
       args.some(
@@ -111,5 +119,32 @@ describe("AnimateIn hydration", () => {
     );
     expect(hydrationNoise).toEqual([]);
     expect(container.textContent).toContain("Hydrate me");
+  });
+
+  it("keeps first paint clean even when reduced-motion would allow animation", () => {
+    const html = renderToString(
+      wrap(
+        <AnimateIn>
+          <span>Keep visible</span>
+        </AnimateIn>
+      )
+    );
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    container.innerHTML = html;
+
+    act(() => {
+      root = hydrateRoot(
+        container!,
+        wrap(
+          <AnimateIn>
+            <span>Keep visible</span>
+          </AnimateIn>
+        )
+      );
+    });
+
+    expect(container.innerHTML).not.toMatch(/opacity/);
+    expect(container.innerHTML).not.toMatch(/translate/i);
   });
 });
