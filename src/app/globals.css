@@ -345,7 +345,8 @@
     color: var(--gray-70);
   }
 
-  [data-legal-document] table {
+  [data-legal-document] table,
+  [data-guide-document] table {
     display: block;
     max-width: 100%;
     overflow-x: auto;

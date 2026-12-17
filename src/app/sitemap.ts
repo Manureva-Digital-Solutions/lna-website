@@ -99,6 +99,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
+  // LNAW-170 — French-only ADP guide: one <loc>, no hreflang alternates.
+  const guideRoute = "/comparatif-assurance-emprunteur-excel";
+  const guideSources = [
+    "src/app/[locale]/comparatif-assurance-emprunteur-excel/page.tsx",
+    "content/guides/fr/comparatif-assurance-emprunteur-excel.md",
+  ];
+  const guideModified = lastModified(guideSources);
+  entries.push({
+    url: `${BASE_URL}/fr${guideRoute}`,
+    ...(guideModified ? { lastModified: guideModified } : {}),
+  });
+
   return entries;
 }
 

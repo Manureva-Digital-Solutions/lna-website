@@ -87,6 +87,9 @@
     "downloadPdfEn": "Download PDF (English)",
     "downloadPdfFr": "Télécharger le PDF (français)"
   },
+  "guides": {
+    "onThisPage": "Sur cette page"
+  },
   "home": {
     "hero": {
       "heading": "Vos PDF entrent.",
@@ -197,6 +200,7 @@
       "adp": {
         "title": "Comparer des devis d'assurance emprunteur",
         "description": "Les taux, coûts totaux et quotités de chaque devis atterrissent dans les lignes de votre tableau de comparaison.",
+        "guideLink": "Lire le guide comparatif Excel",
         "visualLabel": "Extrait de devis d'assurance emprunteur à gauche ; le taux, le coût total et la quotité se remplissent dans le tableau à droite.",
         "docBadge": "Devis assurance emprunteur",
         "docHeading": "Lumina Cover"
