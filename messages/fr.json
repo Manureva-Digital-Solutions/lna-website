@@ -10,7 +10,7 @@
     },
     "pricing": {
       "title": "Tarifs LNA — Des offres pour chaque taille d'équipe",
-      "description": "Des tarifs simples et transparents pour la plateforme de traitement documentaire IA de LNA. Basic à partir de 24,17 €/mois en facturation annuelle. Commencez gratuitement — 25 documents, sans carte bancaire."
+      "description": "Des tarifs simples et transparents pour la plateforme de traitement documentaire IA de LNA. Basic à partir de 24,17 €/mois TTC, en facturation annuelle. Commencez gratuitement — 25 documents, sans carte bancaire."
     },
     "about": {
       "title": "À propos de LNA — Traitement Documentaire Intelligent par Lemon Tree SAS",
@@ -244,7 +244,7 @@
       }
     },
     "pricingTeaser": {
-      "line": "À partir de 24,17 €/mois en facturation annuelle · Commencez gratuitement — 25 documents, sans carte bancaire",
+      "line": "À partir de 24,17 €/mois TTC, en facturation annuelle · Commencez gratuitement — 25 documents, sans carte bancaire",
       "cta": "Voir les tarifs"
     },
     "finalCta": {
@@ -392,17 +392,17 @@
       "monthly": "Mensuel",
       "annual": "Annuel",
       "savings": "2 mois offerts",
-      "taxNote": "TVA appliquée selon le pays du client",
+      "taxNote": "Tous les prix affichés sont TTC (TVA comprise)",
       "sellerNote": "Abonnements vendus par Lemon Tree SAS, 21 rue du Docteur Fournier, 37000 Tours, France — RCS Tours (SIREN 904 401 882)."
     },
-    "perMonth": "/mois HT",
+    "perMonth": "/mois TTC",
     "tiers": {
       "starter": {
         "name": "Basic",
         "tagline": "Tout ce qu'il vous faut pour en finir avec la saisie manuelle.",
         "priceMonthly": "29 €",
         "priceAnnual": "24,17 €",
-        "savings": "Économisez 58 €/an",
+        "savings": "290 €/an · Économisez 58 €/an",
         "cta": "Commencez gratuitement",
         "microcopy": "Commencez gratuitement — 25 documents, sans carte bancaire",
         "features": {
@@ -426,7 +426,7 @@
         "tagline": "Pour les équipes en croissance qui ont besoin d'intelligence IA, pas seulement d'extraction.",
         "priceMonthly": "99 €",
         "priceAnnual": "82,50 €",
-        "savings": "Économisez 198 €/an",
+        "savings": "990 €/an · Économisez 198 €/an",
         "cta": "Commencez gratuitement",
         "microcopy": "Commencez gratuitement — 25 documents, sans carte bancaire",
         "features": {
@@ -442,10 +442,11 @@
       "high": {
         "name": "High",
         "tagline": "Pour les volumes importants et les équipes qui ont besoin de contrôles avancés.",
-        "price": "Sur devis",
-        "priceDescription": "Contactez-nous pour un devis adapté à votre volume",
-        "cta": "Contacter l'équipe commerciale",
-        "microcopy": "Nous vous répondrons sous un jour ouvré.",
+        "priceMonthly": "229 €",
+        "priceAnnual": "190,83 €",
+        "savings": "2 290 €/an · Économisez 458 €/an",
+        "cta": "Commencez gratuitement",
+        "microcopy": "Commencez gratuitement — 25 documents, sans carte bancaire",
         "features": {
           "f1": "Jusqu'à 20 000 documents/mois",
           "f2": "50 postes utilisateurs",
@@ -870,7 +871,7 @@
     },
     "s6": {
       "b1": "Les offres payantes sont facturées mensuellement ou annuellement, selon votre choix",
-      "b2": "Tous les prix sont en EUR et hors taxes (HT). La TVA est appliquée selon le pays du client (20 % en France).",
+      "b2": "Tous les prix sont en EUR et incluent la TVA (20 % en France).",
       "b3": "Les offres annuelles sont facturées en totalité au début du terme annuel",
       "b4": "Nous nous réservons le droit de modifier les tarifs avec un préavis de 30 jours",
       "b5": "L'inscription est gratuite : 25 documents, sans carte bancaire"

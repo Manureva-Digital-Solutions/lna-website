@@ -1,15 +1,18 @@
 /**
- * Public prices for the marketing site, in EUR, excluding VAT.
+ * Public prices for the marketing site, in EUR, VAT included (TTC).
  *
  * The pricing cards (via the locale catalogs) and the SoftwareApplication
- * JSON-LD both follow these figures.
+ * JSON-LD both follow these figures. Live Stripe prices are VAT-inclusive,
+ * so the site figures must stay TTC — never add a separate VAT on top.
  *
- * Basic annual billing is Gilbert's decision (14 Dec 2026): two months free.
- * 29 × 10 = 290 per year, shown as €24.17/month (290 / 12, rounded to the
- * cent). The yearly saving is 29 × 2 = 58. Do not recompute the displayed
- * monthly equivalent as 24.17 × 12 (that is 290.04). Professional annual
- * prices are unchanged. High and Enterprise are contact-us tiers (High is
- * billed at €229/month and €2,290/year, but no public figure is shown).
+ * Every paid tier gets two months free on annual billing: annualPerYear is
+ * 10 × monthly, and annualSavings is 2 × monthly. The displayed monthly
+ * equivalent is annualPerYear / 12 rounded to the cent (29 × 10 = 290 →
+ * €24.17/month; 99 × 10 = 990 → €82.50/month; 229 × 10 = 2,290 →
+ * €190.83/month). Do not recompute it as equivalent × 12: 24.17 × 12 =
+ * 290.04 and 190.83 × 12 = 2,289.96, not the billed annual total.
+ *
+ * Enterprise is the only contact-us tier; it has no numeric price here.
  */
 export const PRICES_EUR = {
   basic: {
@@ -21,7 +24,14 @@ export const PRICES_EUR = {
   professional: {
     monthly: 99,
     annualPerMonth: 82.5,
+    annualPerYear: 990,
     annualSavings: 198,
+  },
+  high: {
+    monthly: 229,
+    annualPerMonth: 190.83,
+    annualPerYear: 2290,
+    annualSavings: 458,
   },
 } as const;
 

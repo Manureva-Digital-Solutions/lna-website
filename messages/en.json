@@ -10,7 +10,7 @@
     },
     "pricing": {
       "title": "LNA Pricing — Plans for Every Team Size",
-      "description": "Simple, transparent pricing for LNA's AI document processing platform. Basic from €24.17/mo billed annually. Start free — 25 documents, no credit card required."
+      "description": "Simple, transparent pricing for LNA's AI document processing platform. Basic from €24.17/month incl. VAT, billed annually. Start free — 25 documents, no credit card required."
     },
     "about": {
       "title": "About LNA — Intelligent Document Processing by Lemon Tree SAS",
@@ -244,7 +244,7 @@
       }
     },
     "pricingTeaser": {
-      "line": "From €24.17/month billed annually · Start free — 25 documents, no credit card required",
+      "line": "From €24.17/month incl. VAT, billed annually · Start free — 25 documents, no credit card required",
       "cta": "See pricing"
     },
     "finalCta": {
@@ -392,17 +392,17 @@
       "monthly": "Monthly",
       "annual": "Annual",
       "savings": "2 months free",
-      "taxNote": "VAT applied according to the customer's country",
+      "taxNote": "All prices shown include VAT",
       "sellerNote": "Subscriptions are sold by Lemon Tree SAS, 21 rue du Docteur Fournier, 37000 Tours, France — RCS Tours (SIREN 904 401 882)."
     },
-    "perMonth": "/month excl. VAT",
+    "perMonth": "/month incl. VAT",
     "tiers": {
       "starter": {
         "name": "Basic",
         "tagline": "Everything you need to stop manual data entry.",
         "priceMonthly": "€29",
         "priceAnnual": "€24.17",
-        "savings": "Save €58/year",
+        "savings": "€290/year · Save €58/year",
         "cta": "Start free",
         "microcopy": "Start free — 25 documents, no credit card required",
         "features": {
@@ -426,7 +426,7 @@
         "tagline": "For growing teams that need AI intelligence, not just extraction.",
         "priceMonthly": "€99",
         "priceAnnual": "€82.50",
-        "savings": "Save €198/year",
+        "savings": "€990/year · Save €198/year",
         "cta": "Start free",
         "microcopy": "Start free — 25 documents, no credit card required",
         "features": {
@@ -442,10 +442,11 @@
       "high": {
         "name": "High",
         "tagline": "For high-volume teams that need advanced controls.",
-        "price": "On request",
-        "priceDescription": "Contact us for a quote tailored to your volume",
-        "cta": "Contact Sales",
-        "microcopy": "We'll respond within one business day.",
+        "priceMonthly": "€229",
+        "priceAnnual": "€190.83",
+        "savings": "€2,290/year · Save €458/year",
+        "cta": "Start free",
+        "microcopy": "Start free — 25 documents, no credit card required",
         "features": {
           "f1": "Up to 20,000 documents/month",
           "f2": "50 user seats",
@@ -870,7 +871,7 @@
     },
     "s6": {
       "b1": "Paid plans are billed monthly or annually, depending on your selection",
-      "b2": "All prices are in EUR and exclude tax. VAT is applied according to the customer's country (20% in France).",
+      "b2": "All prices are in EUR and include VAT (20% in France).",
       "b3": "Annual plans are billed in full at the start of the annual term",
       "b4": "We reserve the right to change pricing with 30 days' notice",
       "b5": "Signup is free: 25 documents, no credit card required"
