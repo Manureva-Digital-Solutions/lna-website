@@ -1,5 +1,7 @@
 import * as React from "react";
 import { act, cleanup, render, waitFor } from "@testing-library/react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { openCookiePreferences } from "@/components/integrations/CookieConsent";
 import {
@@ -17,6 +19,18 @@ const pageviews: Array<{ event: string; data?: { u?: string } }> = vi.hoisted(
 
 const CONSENT_KEY = "lna-cookie-consent";
 const UTM_KEY = "lna-utm";
+
+const restoreStoredUtmSpy = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/analytics", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/analytics")>();
+  return {
+    ...actual,
+    restoreStoredUtmToLocation: () => {
+      restoreStoredUtmSpy();
+      return actual.restoreStoredUtmToLocation();
+    },
+  };
+});
 
 /**
  * Emulate the Plausible tracker: it loads asynchronously after `afterInteractive`
@@ -63,6 +77,7 @@ describe("PlausibleAnalytics consent-gated UTM handling", () => {
     sessionStorage.clear();
     pageviews.length = 0;
     delete window.plausible;
+    restoreStoredUtmSpy.mockClear();
     vi.unstubAllEnvs();
     vi.restoreAllMocks();
   });
@@ -168,6 +183,40 @@ describe("PlausibleAnalytics consent-gated UTM handling", () => {
     expect(window.location.search).toBe("");
     expect(pageviews[0]?.data?.u).not.toContain("utm_");
     next.unmount();
+  });
+
+  it("SSR hydration with existing full consent never restores stale lna-utm", async () => {
+    storeConsent("all");
+    sessionStorage.setItem(UTM_KEY, JSON.stringify({ utm_source: "legacy" }));
+    window.history.replaceState(null, "", "/en/contact");
+    const replaceSpy = vi.spyOn(window.history, "replaceState");
+
+    // Server render: useSyncExternalStore returns the server snapshot (null),
+    // so markup is empty. The client then hydrates with consent already "all".
+    const html = renderToString(React.createElement(PlausibleAnalytics));
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    document.body.appendChild(container);
+
+    const root = hydrateRoot(
+      container,
+      React.createElement(PlausibleAnalytics)
+    );
+
+    await waitFor(() => expect(sessionStorage.getItem(UTM_KEY)).toBeNull());
+    await waitFor(() => expect(pageviews).toHaveLength(1));
+
+    expect(window.location.pathname).toBe("/en/contact");
+    expect(window.location.search).toBe("");
+    expect(pageviews[0]?.data?.u).not.toContain("utm_");
+    expect(restoreStoredUtmSpy).not.toHaveBeenCalled();
+    const rewrites = replaceSpy.mock.calls.filter(
+      ([, , url]) => typeof url === "string" && url.includes("utm_")
+    );
+    expect(rewrites).toHaveLength(0);
+
+    await act(async () => root.unmount());
+    container.remove();
   });
 });
 

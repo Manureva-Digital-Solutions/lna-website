@@ -84,8 +84,13 @@ export function PlausibleAnalytics() {
   );
 
   const previousConsent = useRef<ConsentValue | undefined>(undefined);
+  // Consent read from storage at mount. The hydration render's snapshot is
+  // always the server value (null), so the render snapshot alone cannot tell
+  // an already-consented visitor apart from one who just granted consent.
+  const consentAtMount = useRef<ConsentValue | undefined>(undefined);
 
   useEffect(() => {
+    consentAtMount.current = getConsent();
     captureUtmFromLocation();
   }, []);
 
@@ -97,7 +102,12 @@ export function PlausibleAnalytics() {
     const previous = previousConsent.current;
     previousConsent.current = consent;
     if (consent === "all") {
-      if (previous !== undefined && previous !== "all") {
+      const alreadyConsentedAtMount = consentAtMount.current === "all";
+      if (
+        !alreadyConsentedAtMount &&
+        previous !== undefined &&
+        previous !== "all"
+      ) {
         restoreStoredUtmToLocation();
       } else {
         // Already consented at mount: any leftover stash is stale.
