@@ -7,7 +7,10 @@ import {
   getConsent,
   type ConsentValue,
 } from "@/components/integrations/CookieConsent";
-import { captureUtmFromLocation } from "@/lib/analytics";
+import {
+  captureUtmFromLocation,
+  restoreStoredUtmToLocation,
+} from "@/lib/analytics";
 
 /**
  * Plausible Cloud (EU). Script loads only after full cookie consent.
@@ -83,8 +86,25 @@ export function PlausibleAnalytics() {
     captureUtmFromLocation();
   }, []);
 
+  // Consent granted after the visitor already navigated away from a campaign
+  // landing URL: restore first-touch UTMs before the script's first pageview.
   useEffect(() => {
-    if (consent !== "all") unloadPlausible();
+    if (consent === "all") restoreStoredUtmToLocation();
+  }, [consent]);
+
+  useEffect(() => {
+    if (consent === "all") return;
+    const trackerLoaded =
+      typeof document !== "undefined" &&
+      document.querySelector(
+        'script[data-domain], script[src*="plausible"]'
+      ) !== null;
+    unloadPlausible();
+    // Removing the <script> tag does not stop a tracker that already ran: its
+    // history/visibility listeners keep sending pageviews on SPA navigation.
+    // Reload so a revoked choice actually ends analytics for this tab.
+    if (trackerLoaded && typeof window !== "undefined")
+      window.location.reload();
   }, [consent]);
 
   if (consent !== "all" || !PLAUSIBLE_DOMAIN) return null;

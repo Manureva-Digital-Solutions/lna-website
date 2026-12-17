@@ -59,6 +59,37 @@ export function getStoredUtm(): UtmParams {
   }
 }
 
+/** True when the URL already carries at least one utm_* parameter. */
+export function hasUtmParams(search: string): boolean {
+  const params = new URLSearchParams(search);
+  return UTM_KEYS.some((key) => params.has(key));
+}
+
+/**
+ * Late-consent attribution. Plausible reads utm_* from the page URL when the
+ * first pageview fires, i.e. only after consent — by then a visitor who landed
+ * on a campaign URL and navigated client-side (Next Link drops the query) would
+ * have lost the UTMs. Put the stored first-touch UTMs back on the current URL
+ * before the script loads. Returns true when the URL was rewritten.
+ */
+export function restoreStoredUtmToLocation(): boolean {
+  if (typeof window === "undefined") return false;
+  const { pathname, search, hash } = window.location;
+  if (hasUtmParams(search)) return false;
+  const stored = getStoredUtm();
+  const keys = UTM_KEYS.filter((key) => stored[key]);
+  if (keys.length === 0) return false;
+  const params = new URLSearchParams(search);
+  for (const key of keys) params.set(key, stored[key] as string);
+  const next = `${pathname}?${params.toString()}${hash}`;
+  try {
+    window.history.replaceState(window.history.state, "", next);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Fire a Plausible custom event only when full consent is still active. */
 export function trackEvent(
   name: AnalyticsEvent | string,

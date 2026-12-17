@@ -89,6 +89,23 @@ describe("marketing cookie consent banner", () => {
     ).toBeInTheDocument();
   });
 
+  it("re-prompts once the six-month consent TTL has elapsed", () => {
+    localStorage.setItem(
+      CONSENT_KEY,
+      JSON.stringify({
+        value: "all",
+        at: Date.now() - 183 * 24 * 60 * 60 * 1000,
+      })
+    );
+    expect(getConsent()).toBeNull();
+    renderWithIntl(<CookieConsent />);
+    expect(
+      screen.getByRole("region", {
+        name: en.common.cookieConsent.ariaLabel,
+      })
+    ).toBeInTheDocument();
+  });
+
   it("does not fire trackEvent without full consent", () => {
     const plausible = vi.fn();
     window.plausible = plausible;
