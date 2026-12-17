@@ -1,5 +1,6 @@
 /**
- * Public prices for the marketing site, in EUR, excluding VAT.
+ * Public prices for the marketing site, in EUR, VAT included (TTC, LNA-539:
+ * the price shown is the price paid).
  *
  * The pricing cards (via the locale catalogs) and the SoftwareApplication
  * JSON-LD both follow these figures.

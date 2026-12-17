@@ -116,14 +116,14 @@ function offer(
       price,
       priceCurrency: "EUR",
       billingDuration,
-      valueAddedTaxIncluded: false,
+      valueAddedTaxIncluded: true,
     },
   };
 }
 
 /**
  * SoftwareApplication + FAQPage for a pricing page.
- * Monthly prices are excl. VAT. Basic also has the confirmed annual charge
+ * Prices include VAT (LNA-539). Basic also has the confirmed annual charge
  * (€290/year, shown on the page as €24.17/month). High and Enterprise are
  * omitted: both are contact-us tiers with no numeric price to publish.
  */

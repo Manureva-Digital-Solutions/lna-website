@@ -392,10 +392,10 @@
       "monthly": "Monthly",
       "annual": "Annual",
       "savings": "2 months free",
-      "taxNote": "VAT applied according to the customer's country",
+      "taxNote": "Prices include VAT",
       "sellerNote": "Subscriptions are sold by Lemon Tree SAS, 21 rue du Docteur Fournier, 37000 Tours, France — RCS Tours (SIREN 904 401 882)."
     },
-    "perMonth": "/month excl. VAT",
+    "perMonth": "/month incl. VAT",
     "tiers": {
       "starter": {
         "name": "Basic",
@@ -870,7 +870,7 @@
     },
     "s6": {
       "b1": "Paid plans are billed monthly or annually, depending on your selection",
-      "b2": "All prices are in EUR and exclude tax. VAT is applied according to the customer's country (20% in France).",
+      "b2": "All prices are in EUR and include VAT. VAT is calculated according to the customer's country (20% in France).",
       "b3": "Annual plans are billed in full at the start of the annual term",
       "b4": "We reserve the right to change pricing with 30 days' notice",
       "b5": "Signup is free: 25 documents, no credit card required"

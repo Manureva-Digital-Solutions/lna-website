@@ -60,7 +60,11 @@ describe("LNAW-72 legal notice, seller, emails", () => {
     );
     expect(en.pricing.billing.sellerNote).toMatch(/Lemon Tree SAS/);
     expect(fr.pricing.billing.sellerNote).toMatch(/Lemon Tree SAS/);
-    expect(en.pricing.perMonth).toMatch(/excl\. VAT/i);
+    // LNA-539: prices are VAT-inclusive (TTC).
+    expect(en.pricing.perMonth).toMatch(/incl\. VAT/i);
+    expect(fr.pricing.perMonth).toMatch(/TTC/);
+    expect(JSON.stringify(en.pricing)).not.toMatch(/excl\. VAT/i);
+    expect(JSON.stringify(fr.pricing)).not.toMatch(/\bHT\b/);
     expect(JSON.stringify(en.pricing)).not.toMatch(/\$[0-9]/);
     expect(JSON.stringify(fr.pricing)).not.toMatch(/\$[0-9]/);
   });

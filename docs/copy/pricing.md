@@ -40,8 +40,8 @@ _Billed annually · Cancel anytime_
 
 - **Plan Name:** Basic
 - **Tagline:** Everything you need to stop manual data entry.
-- **Monthly Price:** €29/month excl. VAT
-- **Annual Price:** €24.17/month billed annually (€290/year excl. VAT, 2 months free, save €58/year)
+- **Monthly Price:** €29/month incl. VAT
+- **Annual Price:** €24.17/month billed annually (€290/year incl. VAT, 2 months free, save €58/year)
 - **Annual Billing Badge:** Best for individuals & small teams
 
 #### Included
