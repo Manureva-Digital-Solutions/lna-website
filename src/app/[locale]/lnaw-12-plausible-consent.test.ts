@@ -79,6 +79,17 @@ describe("LNAW-12 Plausible + CNIL cookie consent", () => {
     expect(pricing).toMatch(/ANALYTICS_EVENTS\.pricingCta/);
   });
 
+  it("unloads the tracker and reloads the tab when consent is revoked", () => {
+    const plausible = read(
+      "src/components/integrations/PlausibleAnalytics.tsx"
+    );
+    // Removing the <script> tag alone leaves the already-running tracker's
+    // history listeners active; the revoke path must reload the tab.
+    expect(plausible).toMatch(/restoreStoredUtmToLocation\(\)/);
+    expect(plausible).toMatch(/script\[data-domain\]/);
+    expect(plausible).toMatch(/window\.location\.reload\(\)/);
+  });
+
   it("replaces GA env with Plausible in .env.example (domain commented out)", () => {
     const env = read(".env.example");
     expect(env).toMatch(/#\s*NEXT_PUBLIC_PLAUSIBLE_DOMAIN=/);

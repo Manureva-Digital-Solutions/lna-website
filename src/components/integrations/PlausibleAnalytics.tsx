@@ -1,13 +1,17 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import Script from "next/script";
 import {
   COOKIE_CONSENT_OPEN_EVENT,
   getConsent,
   type ConsentValue,
 } from "@/components/integrations/CookieConsent";
-import { captureUtmFromLocation } from "@/lib/analytics";
+import {
+  captureUtmFromLocation,
+  clearStoredUtm,
+  restoreStoredUtmToLocation,
+} from "@/lib/analytics";
 
 /**
  * Plausible Cloud (EU). Script loads only after full cookie consent.
@@ -79,12 +83,55 @@ export function PlausibleAnalytics() {
     getServerSnapshot
   );
 
+  const previousConsent = useRef<ConsentValue | undefined>(undefined);
+  // Consent read from storage at mount. The hydration render's snapshot is
+  // always the server value (null), so the render snapshot alone cannot tell
+  // an already-consented visitor apart from one who just granted consent.
+  const consentAtMount = useRef<ConsentValue | undefined>(undefined);
+
   useEffect(() => {
+    consentAtMount.current = getConsent();
     captureUtmFromLocation();
   }, []);
 
+  // Consent granted after the visitor already navigated away from a campaign
+  // landing URL: restore first-touch UTMs before the script's first pageview.
+  // Only on the transition to "all" on this page — visitors who were already
+  // consented at mount must never have stale UTMs rewritten onto a new URL.
   useEffect(() => {
-    if (consent !== "all") unloadPlausible();
+    const previous = previousConsent.current;
+    previousConsent.current = consent;
+    if (consent === "all") {
+      const alreadyConsentedAtMount = consentAtMount.current === "all";
+      if (
+        !alreadyConsentedAtMount &&
+        previous !== undefined &&
+        previous !== "all"
+      ) {
+        restoreStoredUtmToLocation();
+      } else {
+        // Already consented at mount: any leftover stash is stale.
+        clearStoredUtm();
+      }
+      return;
+    }
+    // Revoked: drop any pending stash so it cannot be applied later.
+    if (previous === "all") clearStoredUtm();
+  }, [consent]);
+
+  useEffect(() => {
+    if (consent === "all") return;
+    const trackerLoaded =
+      typeof document !== "undefined" &&
+      document.querySelector(
+        'script[data-domain], script[src*="plausible"]'
+      ) !== null;
+    unloadPlausible();
+    // Removing the <script> tag does not stop a tracker that already ran: its
+    // history/visibility listeners keep sending pageviews on SPA navigation.
+    // Reload so a revoked choice actually ends analytics for this tab.
+    if (trackerLoaded && typeof window !== "undefined")
+      window.location.reload();
   }, [consent]);
 
   if (consent !== "all" || !PLAUSIBLE_DOMAIN) return null;
