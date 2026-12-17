@@ -28,7 +28,11 @@ const UTM_STORAGE_KEY = "lna-utm";
 
 export type UtmParams = Partial<Record<(typeof UTM_KEYS)[number], string>>;
 
-/** Persist first-touch UTMs from the landing URL (Plausible also reads them live). */
+/**
+ * Persist first-touch UTMs from the landing URL (Plausible also reads them
+ * live). Once full consent is already stored the live URL is authoritative,
+ * so never store UTMs in that case.
+ */
 export function captureUtmFromLocation(
   search = typeof window !== "undefined" ? window.location.search : ""
 ): UtmParams {
@@ -39,6 +43,7 @@ export function captureUtmFromLocation(
     const value = params.get(key);
     if (value) next[key] = value;
   }
+  if (hasFullConsent()) return next;
   if (Object.keys(next).length === 0) return getStoredUtm();
   try {
     sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(next));
@@ -46,6 +51,15 @@ export function captureUtmFromLocation(
     /* private mode */
   }
   return next;
+}
+
+export function clearStoredUtm(): void {
+  if (typeof window === "undefined") return;
+  try {
+    sessionStorage.removeItem(UTM_STORAGE_KEY);
+  } catch {
+    /* private mode */
+  }
 }
 
 export function getStoredUtm(): UtmParams {
@@ -75,7 +89,11 @@ export function hasUtmParams(search: string): boolean {
 export function restoreStoredUtmToLocation(): boolean {
   if (typeof window === "undefined") return false;
   const { pathname, search, hash } = window.location;
-  if (hasUtmParams(search)) return false;
+  if (hasUtmParams(search)) {
+    // Live URL wins; the stash is no longer needed.
+    clearStoredUtm();
+    return false;
+  }
   const stored = getStoredUtm();
   const keys = UTM_KEYS.filter((key) => stored[key]);
   if (keys.length === 0) return false;
@@ -84,6 +102,8 @@ export function restoreStoredUtmToLocation(): boolean {
   const next = `${pathname}?${params.toString()}${hash}`;
   try {
     window.history.replaceState(window.history.state, "", next);
+    // One-shot restore: never re-apply these UTMs on a later navigation.
+    clearStoredUtm();
     return true;
   } catch {
     return false;

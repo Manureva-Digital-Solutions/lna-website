@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import Script from "next/script";
 import {
   COOKIE_CONSENT_OPEN_EVENT,
@@ -9,6 +9,7 @@ import {
 } from "@/components/integrations/CookieConsent";
 import {
   captureUtmFromLocation,
+  clearStoredUtm,
   restoreStoredUtmToLocation,
 } from "@/lib/analytics";
 
@@ -82,14 +83,30 @@ export function PlausibleAnalytics() {
     getServerSnapshot
   );
 
+  const previousConsent = useRef<ConsentValue | undefined>(undefined);
+
   useEffect(() => {
     captureUtmFromLocation();
   }, []);
 
   // Consent granted after the visitor already navigated away from a campaign
   // landing URL: restore first-touch UTMs before the script's first pageview.
+  // Only on the transition to "all" on this page — visitors who were already
+  // consented at mount must never have stale UTMs rewritten onto a new URL.
   useEffect(() => {
-    if (consent === "all") restoreStoredUtmToLocation();
+    const previous = previousConsent.current;
+    previousConsent.current = consent;
+    if (consent === "all") {
+      if (previous !== undefined && previous !== "all") {
+        restoreStoredUtmToLocation();
+      } else {
+        // Already consented at mount: any leftover stash is stale.
+        clearStoredUtm();
+      }
+      return;
+    }
+    // Revoked: drop any pending stash so it cannot be applied later.
+    if (previous === "all") clearStoredUtm();
   }, [consent]);
 
   useEffect(() => {

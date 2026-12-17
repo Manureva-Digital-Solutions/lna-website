@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   ANALYTICS_EVENTS,
   captureUtmFromLocation,
+  clearStoredUtm,
   getStoredUtm,
   hasUtmParams,
   restoreStoredUtmToLocation,
@@ -50,6 +51,33 @@ describe("analytics UTM attribution", () => {
     sessionStorage.clear();
     window.history.replaceState(null, "", "/fr/pricing");
     expect(restoreStoredUtmToLocation()).toBe(false);
+  });
+
+  it("clears stored UTMs after restore so later navigations are clean", () => {
+    captureUtmFromLocation("?utm_source=linkedin&utm_campaign=launch");
+    window.history.replaceState(null, "", "/fr/pricing");
+    expect(restoreStoredUtmToLocation()).toBe(true);
+    expect(sessionStorage.getItem("lna-utm")).toBeNull();
+    expect(getStoredUtm()).toEqual({});
+
+    window.history.replaceState(null, "", "/fr/contact");
+    expect(restoreStoredUtmToLocation()).toBe(false);
+    expect(window.location.search).toBe("");
+  });
+
+  it("does not store UTMs when full consent is already granted", () => {
+    localStorage.setItem(
+      CONSENT_KEY,
+      JSON.stringify({ value: "all", at: Date.now() })
+    );
+    window.history.replaceState(null, "", "/fr?utm_source=news");
+    expect(captureUtmFromLocation("?utm_source=news")).toEqual({
+      utm_source: "news",
+    });
+    expect(sessionStorage.getItem("lna-utm")).toBeNull();
+
+    clearStoredUtm();
+    expect(sessionStorage.getItem("lna-utm")).toBeNull();
   });
 });
 
