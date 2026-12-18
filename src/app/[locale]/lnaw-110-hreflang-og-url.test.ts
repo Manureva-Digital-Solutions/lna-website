@@ -30,6 +30,14 @@ describe("LNAW-110 hreflang + og:url", () => {
 
     expect(pageOpenGraph("fr", "/about")).toEqual({
       url: `${SITE_URL}/fr/about`,
+      locale: "fr_FR",
+      images: [
+        {
+          url: "/brand/og-fr-1200x630.png",
+          width: 1200,
+          height: 630,
+        },
+      ],
     });
   });
 

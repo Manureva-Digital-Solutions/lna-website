@@ -17,9 +17,7 @@ describe("blog locale content (FR MDX + EN fallback)", () => {
     const five = getPostBySlug("five-signs-you-need-document-automation", "fr");
     const why = getPostBySlug("why-pdf-to-excel-automation-matters", "fr");
 
-    expect(five?.title).toBe(
-      "5 signes que votre équipe a besoin d'automatiser ses documents"
-    );
+    expect(five?.title).toBe("5 signes : automatiser ses documents");
     expect(five?.category).toBe("Bonnes pratiques");
     expect(five?.image).toBe(
       "/illustrations/blog/fr/blog-cover-five-signs.png"
@@ -30,9 +28,7 @@ describe("blog locale content (FR MDX + EN fallback)", () => {
     expect(five?.ogImage).toBe("/illustrations/og/fr/og-five-signs.png");
     expect(five?.content).toMatch(/L'automatisation documentaire/);
 
-    expect(why?.title).toBe(
-      "Pourquoi l'automatisation PDF vers Excel compte plus que jamais"
-    );
+    expect(why?.title).toBe("Pourquoi automatiser le PDF vers Excel");
     expect(why?.category).toBe("Perspectives sectorielles");
     expect(why?.image).toBe(
       "/illustrations/blog/fr/blog-cover-pdf-to-excel.png"
@@ -100,8 +96,8 @@ describe("blog locale content (FR MDX + EN fallback)", () => {
     const fr = getAllPosts("fr");
     expect(en.map((p) => p.slug).sort()).toEqual(fr.map((p) => p.slug).sort());
     expect(fr.map((p) => p.title)).toEqual([
-      "5 signes que votre équipe a besoin d'automatiser ses documents",
-      "Pourquoi l'automatisation PDF vers Excel compte plus que jamais",
+      "5 signes : automatiser ses documents",
+      "Pourquoi automatiser le PDF vers Excel",
     ]);
   });
 

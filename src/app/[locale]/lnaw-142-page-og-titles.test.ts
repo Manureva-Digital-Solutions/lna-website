@@ -23,8 +23,10 @@ describe("LNAW-142 page-specific og:title", () => {
         description: "Desc FR",
       },
       twitter: {
+        card: "summary_large_image",
         title: "Fonctionnalités LNA",
         description: "Desc FR",
+        images: ["/brand/og-fr-1200x630.png"],
       },
     });
     expect(pageOpenGraph("en", "/pricing").url).toBe(`${SITE_URL}/en/pricing`);
@@ -40,12 +42,10 @@ describe("LNAW-142 page-specific og:title", () => {
       const src = read(`src/app/[locale]/${slug}/page.tsx`);
       expect(src, slug).toMatch(/pageShareMeta\(/);
       expect(src, slug).toMatch(new RegExp(`seo\\.${slug}`));
-      // No new OG image invented in this ticket
-      expect(src, slug).not.toMatch(/images\s*:/);
     }
   });
 
-  it("leaves legal pages on url-only pageOpenGraph (out of scope)", () => {
+  it("wires pageShareMeta on legal pages so they keep a share image", () => {
     for (const slug of [
       "privacy",
       "terms",
@@ -55,8 +55,7 @@ describe("LNAW-142 page-specific og:title", () => {
       "sub-processors",
     ]) {
       const src = read(`src/app/[locale]/${slug}/page.tsx`);
-      expect(src, slug).toMatch(/pageOpenGraph\(/);
-      expect(src, slug).not.toMatch(/pageShareMeta\(/);
+      expect(src, slug).toMatch(/pageShareMeta\(/);
     }
   });
 });

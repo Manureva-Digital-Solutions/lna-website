@@ -7,7 +7,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { getAllPosts } from "@/lib/blog";
-import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { pageAlternates, pageShareMeta } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -16,11 +16,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "seo.blog" });
+  const title = t("title");
+  const description = t("description");
   return {
-    title: t("title"),
-    description: t("description"),
+    title,
+    description,
     alternates: pageAlternates(locale, "/blog"),
-    openGraph: pageOpenGraph(locale, "/blog"),
+    ...pageShareMeta(locale, "/blog", { title, description }),
   };
 }
 

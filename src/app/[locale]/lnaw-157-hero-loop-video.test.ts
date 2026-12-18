@@ -54,7 +54,7 @@ describe("LNAW-157 hero loop video", () => {
           maxMobile
         );
       }
-      const poster = `public/media/lna-hero-loop-v3-${lang}-poster.png`;
+      const poster = `public/media/lna-hero-loop-v3-${lang}-poster.webp`;
       expect(existsSync(join(root, poster)), poster).toBe(true);
     }
   });

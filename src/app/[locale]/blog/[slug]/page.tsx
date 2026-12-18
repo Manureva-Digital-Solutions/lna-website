@@ -12,7 +12,7 @@ import { BlogArticle } from "@/components/blog/BlogArticle";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { lastModified } from "@/lib/lastmod";
-import { pageAlternates, pageUrl } from "@/lib/seo";
+import { ogLocale, pageAlternates, pageUrl } from "@/lib/seo";
 import { articleGraph } from "@/lib/structured-data";
 
 function postFile(slug: string, locale: string): string {
@@ -59,6 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.title,
       description: post.description,
       url: pageUrl(locale, `/blog/${slug}`),
+      locale: ogLocale(locale),
       images,
     },
     // Override layout twitter.images so posts keep their own share card (LNAW-122).

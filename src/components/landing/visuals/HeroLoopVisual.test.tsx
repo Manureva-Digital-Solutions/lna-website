@@ -97,7 +97,7 @@ describe("HeroLoopVisual (LNAW-157)", () => {
       mp4Src: "/media/lna-hero-loop-v3-fr.mp4",
       mobileWebmSrc: "/media/lna-hero-loop-v3-fr-mobile.webm",
       mobileMp4Src: "/media/lna-hero-loop-v3-fr-mobile.mp4",
-      posterSrc: "/media/lna-hero-loop-v3-fr-poster.png",
+      posterSrc: "/media/lna-hero-loop-v3-fr-poster.webp",
     });
     expect(heroLoopSources("en").mobileWebmSrc).toBe(
       "/media/lna-hero-loop-v3-en-mobile.webm"
@@ -118,7 +118,7 @@ describe("HeroLoopVisual (LNAW-157)", () => {
       }
       expect(
         existsSync(
-          join(root, "public/media", `lna-hero-loop-v3-${lang}-poster.png`)
+          join(root, "public/media", `lna-hero-loop-v3-${lang}-poster.webp`)
         )
       ).toBe(true);
     }

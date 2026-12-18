@@ -22,11 +22,11 @@ describe("LNAW-140 product loop assets and guards", () => {
           `${loop}.mp4`,
           `${loop}.webm`,
           `${loop}.gif`,
-          `${loop}-poster.png`,
+          `${loop}-poster.webp`,
         ]) {
           const path = join(dir, file);
           expect(existsSync(path), `${locale}/${file}`).toBe(true);
-          if (!file.endsWith(".png")) {
+          if (!file.endsWith(".webp")) {
             expect(
               statSync(path).size,
               `${locale}/${file} under 2.5 MiB`

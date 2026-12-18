@@ -5,7 +5,7 @@
     "ogTitle": "LNA — your PDFs fill in your Excel sheet",
     "ogDescription": "Drop in your quotes, amortisation schedules or service-charge statements. LNA fills your own Excel template, straight into your sheet.",
     "features": {
-      "title": "LNA Features — AI Document Processing & Intelligent Data Extraction",
+      "title": "LNA Features — AI Processing & Intelligent Data Extraction",
       "description": "Explore LNA's full feature set: AI data extraction, PDF to Excel export, LLM-powered Q&A, and context-aware AI roles. See what sets LNA apart."
     },
     "pricing": {
@@ -13,7 +13,7 @@
       "description": "Simple, transparent pricing for LNA's AI document processing platform. Basic from €24.17/mo billed annually. Start free — 25 documents, no credit card required."
     },
     "about": {
-      "title": "About LNA — Intelligent Document Processing by Lemon Tree SAS",
+      "title": "About LNA — Intelligent Document Processing, Lemon Tree SAS",
       "description": "LNA is an AI-powered document processing platform published by Lemon Tree SAS. Learn about our mission, our team, and why we built LNA."
     },
     "contact": {
@@ -33,7 +33,7 @@
       "description": "Legal notice (mentions légales) for LNA, published by Lemon Tree SAS: publisher, hosting, and contact details."
     },
     "blog": {
-      "title": "LNA Blog — Document AI Insights, Product Updates & Best Practices",
+      "title": "LNA Blog — Document AI, Product Updates & Best Practices",
       "description": "Stay up to date with the latest in AI document processing, product updates from LNA, and best practices for automating PDF to Excel workflows."
     }
   },

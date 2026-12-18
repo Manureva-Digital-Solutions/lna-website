@@ -66,10 +66,10 @@ export async function generateMetadata({
       ],
     },
     openGraph: {
+      ...pageOpenGraph(locale),
       title: t("ogTitle"),
       description: t("ogDescription"),
       images: [ogImage],
-      ...pageOpenGraph(locale),
     },
     twitter: {
       card: "summary_large_image",
