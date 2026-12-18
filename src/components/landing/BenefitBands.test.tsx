@@ -16,7 +16,7 @@ vi.mock("framer-motion", async () => {
 });
 
 describe("BenefitBands", () => {
-  it("renders both feature tiles with P4/P3 loops and provenance", () => {
+  it("renders both feature tiles with P4/P3 loops and video alts", () => {
     const { container } = renderWithIntl(<BenefitBands />);
 
     expect(
@@ -38,11 +38,11 @@ describe("BenefitBands", () => {
       screen.getByAltText(en.home.bands.mixed.videoAlt)
     ).toBeInTheDocument();
     expect(
-      screen.getByText(en.home.bands.template.provenance)
-    ).toBeInTheDocument();
+      screen.queryByText(/Same illustrative sheet as the hero/i)
+    ).not.toBeInTheDocument();
     expect(
-      screen.getByText(en.home.bands.mixed.provenance)
-    ).toBeInTheDocument();
+      screen.queryByText(/Sample filenames for the hero demo/i)
+    ).not.toBeInTheDocument();
   });
 
   it("exposes Try it as a text link, not a ghost button", () => {

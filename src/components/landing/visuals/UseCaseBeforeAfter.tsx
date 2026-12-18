@@ -229,7 +229,7 @@ function buildCondoSheet(
 ) {
   const d = DEMO_USE_CASE_CONDO;
   const fields: Field[] = [
-    { label: t("rowItem"), value: d.item },
+    { label: t("rowItem"), value: t("sampleItem") },
     { label: t("rowAmount"), value: eur(d.amount) },
     { label: t("rowKey"), value: d.allocationKey },
   ];

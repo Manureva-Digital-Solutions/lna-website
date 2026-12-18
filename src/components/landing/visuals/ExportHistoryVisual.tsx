@@ -83,10 +83,6 @@ export function ExportHistoryVisual() {
           </tbody>
         </table>
       </div>
-
-      <p className="text-muted-foreground border-border border-t px-3 py-2 text-[10px] leading-4">
-        {t("provenance")}
-      </p>
     </div>
   );
 }
