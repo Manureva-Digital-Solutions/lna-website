@@ -20,11 +20,11 @@ describe("LNAW-116 FR Features illustrations", () => {
     );
     for (const slot of SLOTS) {
       expect(
-        existsSync(join(root, "public/animations/fr", `${slot}-poster.png`)),
+        existsSync(join(root, "public/animations/fr", `${slot}-poster.webp`)),
         `fr/${slot}-poster`
       ).toBe(true);
       expect(
-        existsSync(join(root, "public/animations/en", `${slot}-poster.png`)),
+        existsSync(join(root, "public/animations/en", `${slot}-poster.webp`)),
         `en/${slot}-poster`
       ).toBe(true);
       expect(

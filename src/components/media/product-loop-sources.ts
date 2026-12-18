@@ -28,7 +28,7 @@ export function productLoopSources(
   return {
     webmSrc: `${base}.webm`,
     mp4Src: `${base}.mp4`,
-    posterSrc: `${base}-poster.png`,
+    posterSrc: `${base}-poster.webp`,
     gifSrc: `${base}.gif`,
   };
 }

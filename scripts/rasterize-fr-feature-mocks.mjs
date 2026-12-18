@@ -3,7 +3,14 @@
  * from SVG after French copy fixes. Uses local @resvg/resvg-js + IBM Plex TTFs
  * from the design kit (same folder as the frozen Features mocks).
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import {
+  existsSync,
+  readdirSync,
+  readFileSync,
+  unlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 
@@ -51,9 +58,22 @@ for (const slot of slots) {
     join(dir, `screenshot-${slot}@2x.png`),
     rasterize(svgPath, 1600)
   );
-  writeFileSync(
-    join(root, "public/animations/fr", `${slot}-poster.png`),
-    rasterize(svgPath, 1280)
+  const posterPng = join(root, "public/animations/fr", `${slot}-poster.png`);
+  const posterWebp = join(root, "public/animations/fr", `${slot}-poster.webp`);
+  writeFileSync(posterPng, rasterize(svgPath, 1280));
+  const converted = spawnSync(
+    "python3",
+    [
+      "-c",
+      "from PIL import Image; import sys; Image.open(sys.argv[1]).save(sys.argv[2], 'WEBP', quality=85, method=6)",
+      posterPng,
+      posterWebp,
+    ],
+    { stdio: "inherit" }
   );
+  if (converted.status !== 0) {
+    throw new Error(`WebP conversion failed for FR ${slot} poster`);
+  }
+  unlinkSync(posterPng);
   console.log(`rasterized FR ${slot}`);
 }

@@ -1,7 +1,7 @@
 ---
 title: "Security"
 metaTitle: "Security — LNA by Lemon Tree SAS"
-metaDescription: "How LNA protects your documents and extracted data: hosting in France, encryption in transit, organisation-level isolation, role-based access, export logging and daily encrypted backups."
+metaDescription: "How LNA protects documents and extracted data: France hosting, encryption in transit, isolation, role-based access, export logging and encrypted backups."
 updated: "Last updated: 30 November 2026"
 slug: "security"
 ---

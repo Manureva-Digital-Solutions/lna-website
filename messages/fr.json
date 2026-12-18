@@ -5,16 +5,16 @@
     "ogTitle": "LNA — vos PDF remplissent votre tableau Excel",
     "ogDescription": "Déposez vos devis, tableaux d'amortissement ou décomptes de charges. LNA remplit votre propre modèle Excel, directement dans votre feuille.",
     "features": {
-      "title": "Fonctionnalités LNA — Traitement Documentaire IA & Extraction Intelligente",
-      "description": "Découvrez toutes les fonctionnalités de LNA : extraction IA, export PDF vers Excel, Q&R propulsé par LLM et rôles contextuels IA. Découvrez ce qui distingue LNA."
+      "title": "Fonctionnalités LNA — Extraction IA, traitement documentaire",
+      "description": "Découvrez les fonctionnalités de LNA : extraction IA, export PDF vers Excel, Q&R propulsé par LLM et rôles contextuels IA. Découvrez ce qui distingue LNA."
     },
     "pricing": {
       "title": "Tarifs LNA — Des offres pour chaque taille d'équipe",
-      "description": "Des tarifs simples et transparents pour la plateforme de traitement documentaire IA de LNA. Basic à partir de 24,17 €/mois TTC, en facturation annuelle. Commencez gratuitement — 25 documents, sans carte bancaire."
+      "description": "Tarifs simples et transparents pour LNA, traitement documentaire IA. Basic dès 24,17 €/mois TTC en annuel. Essai gratuit : 25 documents, sans carte bancaire."
     },
     "about": {
-      "title": "À propos de LNA — Traitement Documentaire Intelligent par Lemon Tree SAS",
-      "description": "LNA est une plateforme de traitement documentaire propulsée par l'IA, éditée par Lemon Tree SAS. Découvrez notre mission, notre équipe et pourquoi nous avons créé LNA."
+      "title": "À propos de LNA — Traitement documentaire par Lemon Tree SAS",
+      "description": "LNA est une plateforme de traitement documentaire IA, éditée par Lemon Tree SAS. Découvrez notre mission, notre équipe et pourquoi nous avons créé LNA."
     },
     "contact": {
       "title": "Contact LNA — Contactez notre équipe",
@@ -33,8 +33,8 @@
       "description": "Mentions légales de LNA, édité par Lemon Tree SAS : éditeur, hébergeur et contacts."
     },
     "blog": {
-      "title": "Blog LNA — Actualités IA documentaire, mises à jour produit & bonnes pratiques",
-      "description": "Restez informé des dernières avancées en traitement documentaire IA, des mises à jour produit de LNA et des bonnes pratiques pour automatiser vos flux PDF vers Excel."
+      "title": "Blog LNA — IA documentaire, mises à jour et bonnes pratiques",
+      "description": "Restez informé des avancées en traitement documentaire IA, des mises à jour produit de LNA et des bonnes pratiques pour automatiser vos flux PDF vers Excel."
     }
   },
   "grid": {

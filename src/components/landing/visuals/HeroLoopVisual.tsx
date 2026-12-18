@@ -31,7 +31,7 @@ export function heroLoopSources(locale: string): HeroLoopSources {
     mp4Src: `${base}.mp4`,
     mobileWebmSrc: `${base}-mobile.webm`,
     mobileMp4Src: `${base}-mobile.mp4`,
-    posterSrc: `${base}-poster.png`,
+    posterSrc: `${base}-poster.webp`,
   };
 }
 

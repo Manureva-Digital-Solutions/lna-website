@@ -1,6 +1,6 @@
 ---
 title: "Accord de traitement des données (DPA)"
-metaTitle: "Accord de traitement des données (DPA) — LNA par Lemon Tree SAS"
+metaTitle: "Accord de traitement des données (DPA) — LNA"
 metaDescription: "L'accord de sous-traitance au sens de l'article 28 du RGPD entre les clients de LNA et Lemon Tree SAS, éditeur de LNA."
 updated: "Dernière mise à jour : 30 novembre 2026"
 slug: "dpa"

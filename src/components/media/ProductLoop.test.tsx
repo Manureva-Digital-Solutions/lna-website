@@ -50,7 +50,7 @@ describe("ProductLoop (LNAW-140)", () => {
     const en = productLoopSources("en", "library");
     expect(en.webmSrc).toBe("/animations/en/library.webm");
     expect(en.mp4Src).toBe("/animations/en/library.mp4");
-    expect(en.posterSrc).toBe("/animations/en/library-poster.png");
+    expect(en.posterSrc).toBe("/animations/en/library-poster.webp");
     expect(en.gifSrc).toBe("/animations/en/library.gif");
   });
 
@@ -71,7 +71,7 @@ describe("ProductLoop (LNAW-140)", () => {
     expect(video.autoplay).toBe(true);
     expect(video.playsInline).toBe(true);
     expect(video.getAttribute("poster")).toBe(
-      "/animations/en/extraction-poster.png"
+      "/animations/en/extraction-poster.webp"
     );
     expect(video.getAttribute("aria-label")).toBe("Extraction loop");
     const sources = video.querySelectorAll("source");
@@ -109,7 +109,7 @@ describe("ProductLoop (LNAW-140)", () => {
     );
     const img = screen.getByAltText("Mapping still");
     expect(img.tagName).toBe("IMG");
-    expect(img).toHaveAttribute("src", "/animations/fr/mapping-poster.png");
+    expect(img).toHaveAttribute("src", "/animations/fr/mapping-poster.webp");
     expect(img).toHaveAttribute("data-product-loop", "still");
     expect(document.querySelector('[data-product-loop="video"]')).toBeNull();
     expect(document.querySelector('[data-product-loop="gif"]')).toBeNull();
@@ -134,7 +134,7 @@ describe("ProductLoop (LNAW-140)", () => {
     fireEvent.click(screen.getByRole("button", { name: /Pause animation/i }));
     expect(screen.getByAltText("Export gif fallback")).toHaveAttribute(
       "src",
-      "/animations/en/export-poster.png"
+      "/animations/en/export-poster.webp"
     );
   });
 });

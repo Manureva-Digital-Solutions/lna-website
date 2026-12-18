@@ -1,7 +1,7 @@
 ---
 title: "Sécurité"
 metaTitle: "Sécurité — LNA par Lemon Tree SAS"
-metaDescription: "Comment LNA protège vos documents et les données extraites : hébergement en France, chiffrement en transit, isolation par organisation, accès par rôle, traçabilité des exports et sauvegardes quotidiennes chiffrées."
+metaDescription: "LNA protège documents et données extraites : hébergement France, chiffrement en transit, isolation, accès par rôle, exports tracés et sauvegardes chiffrées."
 updated: "Dernière mise à jour : 30 novembre 2026"
 slug: "security"
 ---
