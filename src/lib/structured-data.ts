@@ -116,28 +116,28 @@ function offer(
       price,
       priceCurrency: "EUR",
       billingDuration,
-      valueAddedTaxIncluded: false,
+      valueAddedTaxIncluded: true,
     },
   };
 }
 
 /**
  * SoftwareApplication + FAQPage for a pricing page.
- * Monthly prices are excl. VAT. Basic also has the confirmed annual charge
- * (€290/year, shown on the page as €24.17/month). High and Enterprise are
- * omitted: both are contact-us tiers with no numeric price to publish.
+ * Every published figure is VAT included (TTC), matching the live Stripe
+ * prices. Each paid tier gets its monthly and annual charge (Basic
+ * €29/€290, Professional €99/€990, High €229/€2,290). Enterprise is omitted:
+ * it is the contact-us tier with no numeric price to publish.
  */
 export function pricingGraph(
   locale: string,
   description: string,
-  planNames: { basic: string; professional: string },
+  planNames: { basic: string; professional: string; high: string },
   faqs: Faq[]
 ) {
   const url = pageUrl(locale, "/pricing");
-  const annualName =
-    locale === "fr"
-      ? `${planNames.basic} (facturation annuelle)`
-      : `${planNames.basic} (billed annually)`;
+  const annualSuffix =
+    locale === "fr" ? "(facturation annuelle)" : "(billed annually)";
+  const annualName = (name: string) => `${name} ${annualSuffix}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -151,11 +151,29 @@ export function pricingGraph(
         description,
         offers: [
           offer(planNames.basic, PRICES_EUR.basic.monthly, "P1M", url),
-          offer(annualName, PRICES_EUR.basic.annualPerYear, "P1Y", url),
+          offer(
+            annualName(planNames.basic),
+            PRICES_EUR.basic.annualPerYear,
+            "P1Y",
+            url
+          ),
           offer(
             planNames.professional,
             PRICES_EUR.professional.monthly,
             "P1M",
+            url
+          ),
+          offer(
+            annualName(planNames.professional),
+            PRICES_EUR.professional.annualPerYear,
+            "P1Y",
+            url
+          ),
+          offer(planNames.high, PRICES_EUR.high.monthly, "P1M", url),
+          offer(
+            annualName(planNames.high),
+            PRICES_EUR.high.annualPerYear,
+            "P1Y",
             url
           ),
         ],

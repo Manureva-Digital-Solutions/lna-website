@@ -9,6 +9,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BlogArticle } from "@/components/blog/BlogArticle";
+import { BlogArticleCta } from "@/components/blog/BlogArticleCta";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { lastModified } from "@/lib/lastmod";
@@ -141,6 +142,7 @@ export default async function BlogPostPage({ params }: Props) {
               </div>
             )}
             <BlogArticle content={post.content} />
+            <BlogArticleCta />
           </AnimateIn>
         </Container>
       </Section>

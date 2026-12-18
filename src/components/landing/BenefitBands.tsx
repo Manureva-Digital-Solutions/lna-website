@@ -22,21 +22,16 @@ function FeatureTile({
   heading,
   body,
   visual,
-  provenance,
 }: {
   heading: string;
   body: string;
   visual: ReactNode;
-  provenance: string;
 }) {
   return (
     <article className="bg-gray-10 flex h-full min-w-0 flex-col overflow-hidden rounded-none shadow-none">
-      {/* Fixed 32/15 video box + provenance (no fixed-height crop shell). */}
+      {/* Fixed 32/15 video box (no fixed-height crop shell). */}
       <div className="flex w-full min-w-0 flex-col gap-3 px-2 pt-3 sm:px-4 sm:pt-4 md:px-8 md:pt-8">
         {visual}
-        <p className="text-muted-foreground w-full min-w-0 text-[11px] leading-4 text-pretty break-words">
-          {provenance}
-        </p>
       </div>
       {/* .tile .txt — 32px */}
       <div className="flex min-w-0 flex-col px-4 pt-6 pb-8 md:p-8">
@@ -68,13 +63,11 @@ export function BenefitBands() {
               heading={t("template.heading")}
               body={t("template.body")}
               visual={<YourTemplateLoopVisual />}
-              provenance={t("template.provenance")}
             />
             <FeatureTile
               heading={t("mixed.heading")}
               body={t("mixed.body")}
               visual={<MixedBatchLoopVisual />}
-              provenance={t("mixed.provenance")}
             />
           </div>
         </AnimateIn>
@@ -103,9 +96,6 @@ export function BenefitBands() {
               className="bg-gray-10 flex max-w-full min-w-0 flex-col gap-3 overflow-x-auto p-2 max-[1056px]:mt-4 max-[671px]:mt-3 min-[1056px]:col-span-11 min-[1056px]:mt-0 min-[1313px]:p-12 sm:p-4 md:p-8"
             >
               <BeforeAfterLoopVisual />
-              <p className="text-muted-foreground w-full min-w-0 text-[11px] leading-4 text-pretty break-words">
-                {t("fields.provenance")}
-              </p>
             </div>
           </div>
         </AnimateIn>

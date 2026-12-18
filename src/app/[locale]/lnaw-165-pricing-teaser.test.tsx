@@ -31,6 +31,7 @@ describe("LNAW-165 homepage pricing teaser", () => {
     expect(band).toHaveClass("bg-primary");
     expect(screen.getByText(en.home.pricingTeaser.line)).toBeInTheDocument();
     expect(en.home.pricingTeaser.line).toMatch(/€24\.17\/month/i);
+    expect(en.home.pricingTeaser.line).toMatch(/incl\. VAT/i);
     expect(en.home.pricingTeaser.line).toMatch(/billed annually/i);
     expect(en.home.pricingTeaser.line).toMatch(/25 documents/i);
     expect(en.home.pricingTeaser.line).toMatch(/no credit card required/i);
@@ -45,6 +46,7 @@ describe("LNAW-165 homepage pricing teaser", () => {
     renderWithIntl(<PricingTeaser />, { locale: "fr" });
     expect(screen.getByText(fr.home.pricingTeaser.line)).toBeInTheDocument();
     expect(fr.home.pricingTeaser.line).toMatch(/24[,.]17\s*€\/mois/i);
+    expect(fr.home.pricingTeaser.line).toMatch(/TTC/);
     expect(fr.home.pricingTeaser.line).toMatch(/facturation annuelle/i);
     expect(fr.home.pricingTeaser.line).toMatch(/25 documents/i);
     expect(fr.home.pricingTeaser.line).toMatch(/sans carte bancaire/i);

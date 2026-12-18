@@ -56,11 +56,24 @@ describe("UseCases", () => {
     });
   });
 
-  it("has no trailing arrows or link destinations on tiles", () => {
+  it("has no trailing arrows or link destinations on EN tiles", () => {
     renderWithIntl(<UseCases />);
 
     const band = document.querySelector("[data-use-cases]") as HTMLElement;
     expect(within(band).queryAllByRole("link")).toHaveLength(0);
     expect(within(band).queryByText(/→|⟶|➜/)).not.toBeInTheDocument();
+  });
+
+  it("links the FR ADP tile to the Excel comparison guide (LNAW-170)", () => {
+    renderWithIntl(<UseCases />, { locale: "fr" });
+
+    const band = document.querySelector("[data-use-cases]") as HTMLElement;
+    const link = within(band).getByRole("link", {
+      name: fr.home.useCases.adp.guideLink,
+    });
+    expect(link.getAttribute("href")).toMatch(
+      /comparatif-assurance-emprunteur-excel/
+    );
+    expect(within(band).queryAllByRole("link")).toHaveLength(1);
   });
 });

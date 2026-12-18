@@ -9,7 +9,7 @@
 ## Meta
 
 - **Title Tag:** LNA Pricing — Plans for Every Team Size
-- **Meta Description:** Simple, transparent pricing for LNA's AI document processing platform. Basic from €24.17/mo billed annually. Start free — 25 documents, no credit card required.
+- **Meta Description:** Simple, transparent pricing for LNA's AI document processing platform. Basic from €24.17/month incl. VAT, billed annually. Start free — 25 documents, no credit card required.
 - **Primary Keyword:** AI document processing pricing
 - **Secondary Keywords:** PDF to Excel automation plans, document AI platform pricing
 
@@ -40,8 +40,8 @@ _Billed annually · Cancel anytime_
 
 - **Plan Name:** Basic
 - **Tagline:** Everything you need to stop manual data entry.
-- **Monthly Price:** €29/month excl. VAT
-- **Annual Price:** €24.17/month billed annually (€290/year excl. VAT, 2 months free, save €58/year)
+- **Monthly Price:** €29/month incl. VAT (TTC)
+- **Annual Price:** €24.17/month incl. VAT, billed annually (€290/year incl. VAT, 2 months free, save €58/year)
 - **Annual Billing Badge:** Best for individuals & small teams
 
 #### Included
@@ -82,8 +82,8 @@ Start free — 25 documents, no credit card required
 - **Plan Name:** Professional
 - **Recommended Badge:** Most Popular
 - **Tagline:** For growing teams that need AI intelligence, not just extraction.
-- **Monthly Price:** €99/month
-- **Annual Price:** €82.50/month _(billed annually — save €198/year)_
+- **Monthly Price:** €99/month incl. VAT (TTC)
+- **Annual Price:** €82.50/month incl. VAT _(billed annually at €990/year incl. VAT — save €198/year)_
 
 #### Included
 
@@ -119,8 +119,8 @@ Start free — 25 documents, no credit card required
 
 - **Plan Name:** High
 - **Tagline:** For high-volume teams that need advanced controls.
-- **Price:** On request
-- **Price Subtext:** Contact us for a quote tailored to your volume
+- **Monthly Price:** €229/month incl. VAT (TTC)
+- **Annual Price:** €190.83/month incl. VAT _(billed annually at €2,290/year incl. VAT — save €458/year)_
 
 #### Included
 
@@ -142,11 +142,11 @@ Start free — 25 documents, no credit card required
 
 #### CTA Button
 
-**Contact Sales**
+**Start free**
 
 #### CTA Microcopy
 
-We'll respond within one business day.
+Start free — 25 documents, no credit card required
 
 ---
 
@@ -191,7 +191,7 @@ Get 2 Months Free With Annual Billing
 
 ### Body
 
-Switch to annual billing and get 2 months free — save €58/year on Basic or €198/year on Professional. High and Enterprise are quoted on request. All plans include the same features — you just pay less.
+Switch to annual billing and get 2 months free — save €58/year on Basic, €198/year on Professional, or €458/year on High. Enterprise is quoted on request. All plans include the same features — you just pay less. All prices include VAT (TTC).
 
 ### Toggle Label
 
@@ -340,7 +340,7 @@ Talk to our team. We'll help you figure out the right fit based on your document
 ## Copy Notes for Development
 
 - The "Professional" tier should have a visual "Most Popular" badge and be visually elevated (slightly larger card, accent border, or darker header).
-- The annual/monthly billing toggle should update all four prices simultaneously. The annual savings amount can be shown as a small tag beneath each price (e.g., "Save €78/year").
+- The annual/monthly billing toggle should update all four prices simultaneously. The annual savings amount can be shown as a small tag beneath each price (e.g., "€290/year · Save €58/year").
 - The comparison table checkmarks should use a consistent icon — recommend `Check` (Lucide, green) for included and a dash `—` or `X` (muted color) for not included.
 - FAQ accordion should default to all items closed on page load.
 - Trust signals (start free with 25 documents, no credit card required, cancel anytime) should appear at minimum twice: near the top of the page and again at the bottom CTA.

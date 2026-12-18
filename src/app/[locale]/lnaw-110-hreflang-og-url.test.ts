@@ -67,6 +67,13 @@ describe("LNAW-110 hreflang + og:url", () => {
         expect(src, rel).toMatch(/notFound\(\)/);
         continue;
       }
+      // LNAW-170 — French-only guide: self-canonical, no hreflang languages.
+      if (rel.includes("/comparatif-assurance-emprunteur-excel/")) {
+        expect(src, rel).toMatch(/pageCanonicalOnly\(/);
+        expect(src, rel).not.toMatch(/pageAlternates\(/);
+        expect(src, rel).toMatch(/pageOpenGraph\(|pageShareMeta\(|pageUrl\(/);
+        continue;
+      }
       expect(src, rel).toMatch(/pageAlternates\(/);
       expect(src, rel).toMatch(/pageOpenGraph\(|pageShareMeta\(|pageUrl\(/);
     }

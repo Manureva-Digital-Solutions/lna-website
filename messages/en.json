@@ -10,7 +10,7 @@
     },
     "pricing": {
       "title": "LNA Pricing — Plans for Every Team Size",
-      "description": "Simple, transparent pricing for LNA's AI document processing platform. Basic from €24.17/mo billed annually. Start free — 25 documents, no credit card required."
+      "description": "Simple, transparent pricing for LNA's AI document processing. Basic from €24.17/month incl. VAT annually. Start free — 25 documents, no credit card required."
     },
     "about": {
       "title": "About LNA — Intelligent Document Processing, Lemon Tree SAS",
@@ -87,6 +87,9 @@
     "downloadPdfEn": "Download PDF (English)",
     "downloadPdfFr": "Télécharger le PDF (français)"
   },
+  "guides": {
+    "onThisPage": "On this page"
+  },
   "home": {
     "hero": {
       "heading": "Your PDFs go in.",
@@ -140,8 +143,7 @@
         "body": "You get back the file you dropped in, filled. LNA writes cell by cell into your template: formatting, calculated columns and formulas stay exactly as you built them.",
         "before": "Your template, as you dropped it in",
         "after": "The same file, filled",
-        "videoAlt": "Illustrative demo: a broker's branded Excel template fills in, the cheapest-offer gap formula recalculates, and conditional formatting highlights the best quote",
-        "provenance": "Same illustrative sheet as the hero: empty template on the left, filled from the sample PDFs on the right."
+        "videoAlt": "Illustrative demo: a broker's branded Excel template fills in, the cheapest-offer gap formula recalculates, and conditional formatting highlights the best quote"
       },
       "mixed": {
         "heading": "Drop in the whole mixed batch",
@@ -151,15 +153,13 @@
         "roleHealth": "Health cover quote",
         "roleContract": "Contract / terms",
         "roleOther": "Other",
-        "videoAlt": "Illustrative demo: six unsorted PDFs land in a pile, each is labelled by document type, and an unrelated invoice is set aside as Other",
-        "provenance": "Sample filenames for the hero demo (Lumina Cover, Atelier Protect, Rive Prévoyance + amortisation). Fictional issuers only."
+        "videoAlt": "Illustrative demo: six unsorted PDFs land in a pile, each is labelled by document type, and an unrelated invoice is set aside as Other"
       },
       "fields": {
         "heading": "Every field in its place",
         "body": "Amounts, dates, terms: every value from the PDF lands in the right column.",
         "tableCaption": "Filled comparison sheet: one row per guarantee, one column per issuer.",
-        "videoAlt": "Illustrative demo: today values are pasted cell by cell into Excel with a typo flagged, then with LNA the same nine cells fill in one pass",
-        "provenance": "Same sample values and fictional issuers as the hero comparison sheet."
+        "videoAlt": "Illustrative demo: today values are pasted cell by cell into Excel with a typo flagged, then with LNA the same nine cells fill in one pass"
       },
       "validation": {
         "heading": "An Excel ready to share",
@@ -197,6 +197,7 @@
       "adp": {
         "title": "Compare loan insurance quotes",
         "description": "Rates, total costs and coverage shares from each quote land in the rows of your comparison sheet.",
+        "guideLink": "",
         "visualLabel": "Loan insurance quote excerpt on the left; rate, total cost and cover ratio fill into the sheet on the right.",
         "docBadge": "Loan insurance quote",
         "docHeading": "Lumina Cover"
@@ -220,6 +221,7 @@
         "docHeading": "Résidence des Pins",
         "colField": "Field",
         "rowItem": "Item",
+        "sampleItem": "Common area maintenance",
         "rowAmount": "Amount",
         "rowKey": "Allocation key"
       }
@@ -239,12 +241,11 @@
         "userNoah": "Noah Bernard",
         "userLea": "Léa Petit",
         "userInes": "Inès Moreau",
-        "alt": "Illustrative export history: four fictional team members, the Excel files they exported, and the date and time of each export.",
-        "provenance": "Illustrative demo: fictional users and file names. Not a real client audit log."
+        "alt": "Illustrative export history: four fictional team members, the Excel files they exported, and the date and time of each export."
       }
     },
     "pricingTeaser": {
-      "line": "From €24.17/month billed annually · Start free — 25 documents, no credit card required",
+      "line": "From €24.17/month incl. VAT, billed annually · Start free — 25 documents, no credit card required",
       "cta": "See pricing"
     },
     "finalCta": {
@@ -392,17 +393,17 @@
       "monthly": "Monthly",
       "annual": "Annual",
       "savings": "2 months free",
-      "taxNote": "VAT applied according to the customer's country",
+      "taxNote": "All prices shown include VAT",
       "sellerNote": "Subscriptions are sold by Lemon Tree SAS, 21 rue du Docteur Fournier, 37000 Tours, France — RCS Tours (SIREN 904 401 882)."
     },
-    "perMonth": "/month excl. VAT",
+    "perMonth": "/month incl. VAT",
     "tiers": {
       "starter": {
         "name": "Basic",
         "tagline": "Everything you need to stop manual data entry.",
         "priceMonthly": "€29",
         "priceAnnual": "€24.17",
-        "savings": "Save €58/year",
+        "savings": "€290/year · Save €58/year",
         "cta": "Start free",
         "microcopy": "Start free — 25 documents, no credit card required",
         "features": {
@@ -426,7 +427,7 @@
         "tagline": "For growing teams that need AI intelligence, not just extraction.",
         "priceMonthly": "€99",
         "priceAnnual": "€82.50",
-        "savings": "Save €198/year",
+        "savings": "€990/year · Save €198/year",
         "cta": "Start free",
         "microcopy": "Start free — 25 documents, no credit card required",
         "features": {
@@ -442,10 +443,11 @@
       "high": {
         "name": "High",
         "tagline": "For high-volume teams that need advanced controls.",
-        "price": "On request",
-        "priceDescription": "Contact us for a quote tailored to your volume",
-        "cta": "Contact Sales",
-        "microcopy": "We'll respond within one business day.",
+        "priceMonthly": "€229",
+        "priceAnnual": "€190.83",
+        "savings": "€2,290/year · Save €458/year",
+        "cta": "Start free",
+        "microcopy": "Start free — 25 documents, no credit card required",
         "features": {
           "f1": "Up to 20,000 documents/month",
           "f2": "50 user seats",
@@ -870,7 +872,7 @@
     },
     "s6": {
       "b1": "Paid plans are billed monthly or annually, depending on your selection",
-      "b2": "All prices are in EUR and exclude tax. VAT is applied according to the customer's country (20% in France).",
+      "b2": "All prices are in EUR and include VAT (20% in France).",
       "b3": "Annual plans are billed in full at the start of the annual term",
       "b4": "We reserve the right to change pricing with 30 days' notice",
       "b5": "Signup is free: 25 documents, no credit card required"

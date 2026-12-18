@@ -3,7 +3,13 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { getLegalPage } from "@/lib/legal";
 import { getAllPosts } from "@/lib/blog";
-import { ogLocale, pageOpenGraph, pageShareMeta } from "@/lib/seo";
+import { getFrGuide } from "@/lib/guides";
+import {
+  ogLocale,
+  pageCanonicalOnly,
+  pageOpenGraph,
+  pageShareMeta,
+} from "@/lib/seo";
 import { localeOgImagePath } from "@/lib/og";
 import en from "../../../messages/en.json";
 import fr from "../../../messages/fr.json";
@@ -71,6 +77,13 @@ describe("LNAW-172 share images, og:locale, SEO lengths, WebP posters", () => {
       locale: "en_US",
       images: [{ url: localeOgImagePath("en"), width: 1200, height: 630 }],
     });
+    expect(
+      pageCanonicalOnly("fr", "/comparatif-assurance-emprunteur-excel")
+    ).toEqual({
+      canonical: expect.stringContaining(
+        "/fr/comparatif-assurance-emprunteur-excel"
+      ),
+    });
 
     const share = pageShareMeta("en", "/about", {
       title: "About LNA",
@@ -94,6 +107,11 @@ describe("LNAW-172 share images, og:locale, SEO lengths, WebP posters", () => {
     expect(post).toMatch(/ogLocale\(locale\)/);
     expect(post).toMatch(/post\.ogImage \?\? post\.image/);
     expect(post).toMatch(/summary_large_image/);
+    const guide = read(
+      "src/app/[locale]/comparatif-assurance-emprunteur-excel/page.tsx"
+    );
+    expect(guide).toMatch(/pageShareMeta\(/);
+    expect(guide).toMatch(/pageCanonicalOnly\(/);
   });
 
   it("keeps titles ≤ 60 and descriptions ≤ 160, still unique per locale", () => {
@@ -131,6 +149,14 @@ describe("LNAW-172 share images, og:locale, SEO lengths, WebP posters", () => {
           path: `/${locale}/blog/${post.slug}`,
           title: `${post.title} — LNA Blog`,
           description: post.description,
+        });
+      }
+      if (locale === "fr") {
+        const guide = getFrGuide("comparatif-assurance-emprunteur-excel")!;
+        entries.push({
+          path: "/fr/comparatif-assurance-emprunteur-excel",
+          title: guide.metaTitle,
+          description: guide.metaDescription,
         });
       }
 

@@ -10,7 +10,7 @@
     },
     "pricing": {
       "title": "Tarifs LNA — Des offres pour chaque taille d'équipe",
-      "description": "Tarifs simples et transparents pour LNA, traitement documentaire IA. Basic dès 24,17 €/mois en annuel. Essai gratuit : 25 documents, sans carte bancaire."
+      "description": "Tarifs simples et transparents pour LNA, traitement documentaire IA. Basic dès 24,17 €/mois TTC en annuel. Essai gratuit : 25 documents, sans carte bancaire."
     },
     "about": {
       "title": "À propos de LNA — Traitement documentaire par Lemon Tree SAS",
@@ -87,6 +87,9 @@
     "downloadPdfEn": "Download PDF (English)",
     "downloadPdfFr": "Télécharger le PDF (français)"
   },
+  "guides": {
+    "onThisPage": "Sur cette page"
+  },
   "home": {
     "hero": {
       "heading": "Vos PDF entrent.",
@@ -140,8 +143,7 @@
         "body": "Vous récupérez le fichier que vous avez déposé, rempli. LNA écrit cellule par cellule dans votre modèle : la mise en forme, les colonnes calculées et les formules restent celles que vous avez construites.",
         "before": "Votre modèle, tel que vous l'avez déposé",
         "after": "Le même fichier, rempli",
-        "videoAlt": "Démonstration illustrative : le modèle Excel d'un courtier se remplit, la formule d'écart avec le moins cher se recalcule, et la mise en forme conditionnelle met en vert la meilleure offre",
-        "provenance": "Même feuille illustrative que le hero : modèle vide à gauche, rempli à partir des PDF d'exemple à droite."
+        "videoAlt": "Démonstration illustrative : le modèle Excel d'un courtier se remplit, la formule d'écart avec le moins cher se recalcule, et la mise en forme conditionnelle met en vert la meilleure offre"
       },
       "mixed": {
         "heading": "Déposez le paquet entier, mélangé",
@@ -151,15 +153,13 @@
         "roleHealth": "Devis complémentaire santé",
         "roleContract": "Contrat / conditions générales",
         "roleOther": "Autre",
-        "videoAlt": "Démonstration illustrative : six PDF non triés arrivent en tas, chacun reçoit son type de document, et une facture hors sujet est mise de côté en Autre",
-        "provenance": "Noms de fichiers d'exemple pour la démo du hero (Lumina Cover, Atelier Protect, Rive Prévoyance + amortissement). Émetteurs fictifs uniquement."
+        "videoAlt": "Démonstration illustrative : six PDF non triés arrivent en tas, chacun reçoit son type de document, et une facture hors sujet est mise de côté en Autre"
       },
       "fields": {
         "heading": "Chaque champ à sa place",
         "body": "Montants, dates, durées : chaque valeur du PDF arrive dans la bonne colonne.",
         "tableCaption": "Tableau comparatif rempli : une ligne par garantie, une colonne par émetteur.",
-        "videoAlt": "Démonstration illustrative : aujourd'hui les valeurs sont collées cellule par cellule dans Excel avec une erreur de saisie, puis avec LNA les neuf mêmes cellules se remplissent en une passe",
-        "provenance": "Mêmes valeurs d'exemple et émetteurs fictifs que le tableau comparatif du hero."
+        "videoAlt": "Démonstration illustrative : aujourd'hui les valeurs sont collées cellule par cellule dans Excel avec une erreur de saisie, puis avec LNA les neuf mêmes cellules se remplissent en une passe"
       },
       "validation": {
         "heading": "Un Excel prêt à partager",
@@ -197,6 +197,7 @@
       "adp": {
         "title": "Comparer des devis d'assurance emprunteur",
         "description": "Les taux, coûts totaux et quotités de chaque devis atterrissent dans les lignes de votre tableau de comparaison.",
+        "guideLink": "Lire le guide comparatif Excel",
         "visualLabel": "Extrait de devis d'assurance emprunteur à gauche ; le taux, le coût total et la quotité se remplissent dans le tableau à droite.",
         "docBadge": "Devis assurance emprunteur",
         "docHeading": "Lumina Cover"
@@ -220,6 +221,7 @@
         "docHeading": "Résidence des Pins",
         "colField": "Champ",
         "rowItem": "Poste",
+        "sampleItem": "Entretien parties communes",
         "rowAmount": "Montant",
         "rowKey": "Clé de répartition"
       }
@@ -239,12 +241,11 @@
         "userNoah": "Noah Bernard",
         "userLea": "Léa Petit",
         "userInes": "Inès Moreau",
-        "alt": "Historique d'exports illustratif : quatre membres d'équipe fictifs, les fichiers Excel exportés, et la date et l'heure de chaque export.",
-        "provenance": "Démo illustrative : utilisateurs et noms de fichiers fictifs. Pas un journal d'audit client réel."
+        "alt": "Historique d'exports illustratif : quatre membres d'équipe fictifs, les fichiers Excel exportés, et la date et l'heure de chaque export."
       }
     },
     "pricingTeaser": {
-      "line": "À partir de 24,17 €/mois en facturation annuelle · Commencez gratuitement — 25 documents, sans carte bancaire",
+      "line": "À partir de 24,17 €/mois TTC, en facturation annuelle · Commencez gratuitement — 25 documents, sans carte bancaire",
       "cta": "Voir les tarifs"
     },
     "finalCta": {
@@ -392,17 +393,17 @@
       "monthly": "Mensuel",
       "annual": "Annuel",
       "savings": "2 mois offerts",
-      "taxNote": "TVA appliquée selon le pays du client",
+      "taxNote": "Tous les prix affichés sont TTC (TVA comprise)",
       "sellerNote": "Abonnements vendus par Lemon Tree SAS, 21 rue du Docteur Fournier, 37000 Tours, France — RCS Tours (SIREN 904 401 882)."
     },
-    "perMonth": "/mois HT",
+    "perMonth": "/mois TTC",
     "tiers": {
       "starter": {
         "name": "Basic",
         "tagline": "Tout ce qu'il vous faut pour en finir avec la saisie manuelle.",
         "priceMonthly": "29 €",
         "priceAnnual": "24,17 €",
-        "savings": "Économisez 58 €/an",
+        "savings": "290 €/an · Économisez 58 €/an",
         "cta": "Commencez gratuitement",
         "microcopy": "Commencez gratuitement — 25 documents, sans carte bancaire",
         "features": {
@@ -426,7 +427,7 @@
         "tagline": "Pour les équipes en croissance qui ont besoin d'intelligence IA, pas seulement d'extraction.",
         "priceMonthly": "99 €",
         "priceAnnual": "82,50 €",
-        "savings": "Économisez 198 €/an",
+        "savings": "990 €/an · Économisez 198 €/an",
         "cta": "Commencez gratuitement",
         "microcopy": "Commencez gratuitement — 25 documents, sans carte bancaire",
         "features": {
@@ -442,10 +443,11 @@
       "high": {
         "name": "High",
         "tagline": "Pour les volumes importants et les équipes qui ont besoin de contrôles avancés.",
-        "price": "Sur devis",
-        "priceDescription": "Contactez-nous pour un devis adapté à votre volume",
-        "cta": "Contacter l'équipe commerciale",
-        "microcopy": "Nous vous répondrons sous un jour ouvré.",
+        "priceMonthly": "229 €",
+        "priceAnnual": "190,83 €",
+        "savings": "2 290 €/an · Économisez 458 €/an",
+        "cta": "Commencez gratuitement",
+        "microcopy": "Commencez gratuitement — 25 documents, sans carte bancaire",
         "features": {
           "f1": "Jusqu'à 20 000 documents/mois",
           "f2": "50 postes utilisateurs",
@@ -870,7 +872,7 @@
     },
     "s6": {
       "b1": "Les offres payantes sont facturées mensuellement ou annuellement, selon votre choix",
-      "b2": "Tous les prix sont en EUR et hors taxes (HT). La TVA est appliquée selon le pays du client (20 % en France).",
+      "b2": "Tous les prix sont en EUR et incluent la TVA (20 % en France).",
       "b3": "Les offres annuelles sont facturées en totalité au début du terme annuel",
       "b4": "Nous nous réservons le droit de modifier les tarifs avec un préavis de 30 jours",
       "b5": "L'inscription est gratuite : 25 documents, sans carte bancaire"

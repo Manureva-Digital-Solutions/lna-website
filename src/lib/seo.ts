@@ -35,6 +35,15 @@ export function pageAlternates(locale: string, path = "") {
   };
 }
 
+/**
+ * LNAW-170 — self-canonical only (no hreflang) for French-only guide pages.
+ */
+export function pageCanonicalOnly(locale: string, path = "") {
+  return {
+    canonical: pageUrl(locale, path),
+  };
+}
+
 /** Open Graph locale: `fr_FR` on /fr/*, `en_US` on /en/*. */
 export function ogLocale(locale: string): "fr_FR" | "en_US" {
   return locale === "en" ? "en_US" : "fr_FR";

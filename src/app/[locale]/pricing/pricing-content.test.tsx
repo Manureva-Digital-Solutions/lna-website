@@ -77,8 +77,8 @@ describe("PricingContent CTAs", () => {
     renderWithIntl(<PricingContent />);
 
     const trialLinks = planRegisterLinks(en.pricing.tiers.starter.cta);
-    // Basic and Professional are self-serve; High is sales-led.
-    expect(trialLinks).toHaveLength(2);
+    // Basic, Professional and High are self-serve; Enterprise is sales-led.
+    expect(trialLinks).toHaveLength(3);
     expect(trialLinks[0]).toHaveAttribute(
       "href",
       registerUrl({ plan: "starter", billing: "annual" })
@@ -87,22 +87,26 @@ describe("PricingContent CTAs", () => {
       "href",
       registerUrl({ plan: "professional", billing: "annual" })
     );
+    expect(trialLinks[2]).toHaveAttribute(
+      "href",
+      registerUrl({ plan: "high", billing: "annual" })
+    );
   });
 
-  it("keeps Contact Sales on /contact for high and enterprise tiers", () => {
+  it("keeps Contact Sales on /contact for the enterprise tier only", () => {
     renderWithIntl(<PricingContent />);
 
     const salesLinks = screen.getAllByRole("link", {
-      name: en.pricing.tiers.high.cta,
+      name: en.pricing.tiers.enterprise.cta,
     });
-    // High card + Enterprise card.
-    expect(salesLinks).toHaveLength(2);
+    // Enterprise card only; High is self-serve again.
+    expect(salesLinks).toHaveLength(1);
     for (const link of salesLinks) {
       expect(link).toHaveAttribute("href", "/contact");
     }
   });
 
-  it("hides High prices and shows its contact-us label", () => {
+  it("shows High as a self-serve tier with its TTC price", () => {
     const { container } = renderWithIntl(<PricingContent />);
     const tierHeadings = [
       ...container.querySelectorAll("[data-pricing-tiers] h3"),
@@ -112,11 +116,11 @@ describe("PricingContent CTAs", () => {
     );
     const highCard = highHeading?.closest(".bg-card");
     expect(highCard).toBeTruthy();
-    expect(highCard?.textContent).toContain(en.pricing.tiers.high.price);
-    expect(highCard?.textContent).toContain(
-      en.pricing.tiers.high.priceDescription
-    );
-    expect(highCard?.textContent).not.toMatch(/€249|€207|€498/);
+    expect(highCard?.textContent).toContain(en.pricing.tiers.high.priceAnnual);
+    expect(highCard?.textContent).toContain(en.pricing.perMonth);
+    expect(highCard?.textContent).toContain(en.pricing.tiers.high.savings);
+    expect(highCard?.textContent).not.toMatch(/On request|Contact Sales/i);
+    expect(highCard?.querySelector('a[href*="plan=HIGH"]')).toBeTruthy();
     expect(container.textContent).not.toMatch(/€249|€207\.50|€498/);
   });
 
@@ -154,6 +158,7 @@ describe("PricingContent CTAs", () => {
     );
 
     const trialLinks = planRegisterLinks(en.pricing.tiers.starter.cta);
+    expect(trialLinks).toHaveLength(3);
     expect(trialLinks[0]).toHaveAttribute(
       "href",
       registerUrl({ plan: "starter", billing: "monthly" })
@@ -162,12 +167,16 @@ describe("PricingContent CTAs", () => {
       "href",
       registerUrl({ plan: "professional", billing: "monthly" })
     );
+    expect(trialLinks[2]).toHaveAttribute(
+      "href",
+      registerUrl({ plan: "high", billing: "monthly" })
+    );
     expect(closingRegisterLink(en.pricing.cta.buttonTrial)).toHaveAttribute(
       "href",
       registerUrl({ billing: "monthly" })
     );
 
-    // Contact Sales stays on the sales form (high and enterprise tiers).
+    // Contact Sales stays on the sales form (enterprise tier only).
     for (const link of screen.getAllByRole("link", {
       name: en.pricing.tiers.enterprise.cta,
     })) {
@@ -179,7 +188,7 @@ describe("PricingContent CTAs", () => {
     renderWithIntl(<PricingContent />, { locale: "fr" });
 
     const trialLinks = planRegisterLinks(fr.pricing.tiers.starter.cta);
-    expect(trialLinks).toHaveLength(2);
+    expect(trialLinks).toHaveLength(3);
     expect(trialLinks[0]).toHaveAttribute(
       "href",
       registerUrl({ plan: "starter", billing: "annual" })
@@ -187,6 +196,10 @@ describe("PricingContent CTAs", () => {
     expect(trialLinks[1]).toHaveAttribute(
       "href",
       registerUrl({ plan: "professional", billing: "annual" })
+    );
+    expect(trialLinks[2]).toHaveAttribute(
+      "href",
+      registerUrl({ plan: "high", billing: "annual" })
     );
 
     expect(closingRegisterLink(fr.pricing.cta.buttonTrial)).toHaveAttribute(

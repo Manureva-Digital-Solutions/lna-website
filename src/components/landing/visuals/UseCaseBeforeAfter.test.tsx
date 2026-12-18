@@ -53,11 +53,25 @@ describe("UseCaseBeforeAfter (LNAW-127)", () => {
     );
     unmount();
 
-    renderWithIntl(<UseCaseBeforeAfter useCase="condo" />, { locale: "fr" });
+    const frCondo = renderWithIntl(<UseCaseBeforeAfter useCase="condo" />, {
+      locale: "fr",
+    });
     expect(
       screen.getAllByText(fr.home.useCases.condo.rowKey).length
     ).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByText("120/1000").length).toBeGreaterThanOrEqual(2);
+    expect(
+      screen.getAllByText(fr.home.useCases.condo.sampleItem).length
+    ).toBeGreaterThanOrEqual(1);
+    frCondo.unmount();
+
+    renderWithIntl(<UseCaseBeforeAfter useCase="condo" />);
+    expect(
+      screen.getAllByText(en.home.useCases.condo.sampleItem).length
+    ).toBeGreaterThanOrEqual(1);
+    expect(
+      screen.queryByText("Entretien parties communes")
+    ).not.toBeInTheDocument();
   });
 
   it("keeps card titles/descriptions and mounts three visuals in UseCases", () => {

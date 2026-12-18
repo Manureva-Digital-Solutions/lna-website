@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { isFrOnlyPath } from "@/lib/fr-only-routes";
 import { cn } from "@/lib/utils";
 import {
   useEffect,
@@ -52,11 +53,15 @@ export function LanguageSwitcher() {
   const router = useRouter();
   const pathname = usePathname();
   const [isPending, startTransition] = useTransition();
+  const frOnly = isFrOnlyPath(pathname);
 
   // Fixed order FR | EN — only weight/colour marks the active locale.
-  const orderedLocales = ["fr", "en"].filter((loc) =>
-    (routing.locales as readonly string[]).includes(loc)
-  );
+  // LNAW-170: French-only guides omit the EN switch link.
+  const orderedLocales = ["fr", "en"].filter((loc) => {
+    if (!(routing.locales as readonly string[]).includes(loc)) return false;
+    if (frOnly && loc === "en") return false;
+    return true;
+  });
   const localeLabels: Record<string, string> = {
     fr: t("fr"),
     en: t("en"),
@@ -130,11 +135,13 @@ export function FooterLanguageSwitcher() {
   const pendingFocusIndexRef = useRef(0);
   const listId = useId();
 
+  const frOnly = isFrOnlyPath(pathname);
   const currentLabel = locale === "fr" ? t("francais") : t("english");
+  // LNAW-170: French-only guides omit the English locale option.
   const options = [
     { locale: "en" as const, label: t("english") },
     { locale: "fr" as const, label: t("francais") },
-  ];
+  ].filter((option) => !(frOnly && option.locale === "en"));
 
   function switchLocale(nextLocale: string) {
     setOpen(false);

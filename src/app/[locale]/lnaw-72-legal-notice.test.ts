@@ -39,13 +39,24 @@ describe("LNAW-72 legal notice, seller, emails", () => {
     expect(en.pricing.tiers.starter.name).toBe("Basic");
     expect(en.pricing.tiers.starter.priceMonthly).toBe("€29");
     expect(en.pricing.tiers.starter.priceAnnual).toBe("€24.17");
-    expect(en.pricing.tiers.starter.savings).toBe("Save €58/year");
+    expect(en.pricing.tiers.starter.savings).toBe("€290/year · Save €58/year");
     expect(fr.pricing.tiers.starter.priceMonthly).toBe("29 €");
     expect(fr.pricing.tiers.starter.priceAnnual).toBe("24,17 €");
-    expect(fr.pricing.tiers.starter.savings).toBe("Économisez 58 €/an");
+    expect(fr.pricing.tiers.starter.savings).toBe(
+      "290 €/an · Économisez 58 €/an"
+    );
+    expect(en.pricing.tiers.professional.name).toBe("Professional");
+    expect(en.pricing.tiers.professional.priceMonthly).toBe("€99");
     expect(en.pricing.tiers.professional.priceAnnual).toBe("€82.50");
-    expect(en.pricing.tiers.high.price).toBe("On request");
-    expect(fr.pricing.tiers.high.price).toBe("Sur devis");
+    expect(fr.pricing.tiers.professional.priceMonthly).toBe("99 €");
+    expect(fr.pricing.tiers.professional.priceAnnual).toBe("82,50 €");
+    expect(en.pricing.tiers.high.name).toBe("High");
+    expect(en.pricing.tiers.high.priceMonthly).toBe("€229");
+    expect(en.pricing.tiers.high.priceAnnual).toBe("€190.83");
+    expect(fr.pricing.tiers.high.priceMonthly).toBe("229 €");
+    expect(fr.pricing.tiers.high.priceAnnual).toBe("190,83 €");
+    expect(en.pricing.tiers.enterprise.price).toBe("Custom");
+    expect(fr.pricing.tiers.enterprise.price).toBe("Sur mesure");
     expect(en.pricing.tiers.starter.microcopy).toMatch(/25 documents/i);
     expect(en.pricing.tiers.starter.microcopy).toMatch(
       /No credit card required/i
@@ -60,7 +71,10 @@ describe("LNAW-72 legal notice, seller, emails", () => {
     );
     expect(en.pricing.billing.sellerNote).toMatch(/Lemon Tree SAS/);
     expect(fr.pricing.billing.sellerNote).toMatch(/Lemon Tree SAS/);
-    expect(en.pricing.perMonth).toMatch(/excl\. VAT/i);
+    expect(en.pricing.perMonth).toMatch(/incl\. VAT/i);
+    expect(fr.pricing.perMonth).toMatch(/TTC/);
+    expect(JSON.stringify(en.pricing)).not.toMatch(/excl\. VAT|\bHT\b/i);
+    expect(JSON.stringify(fr.pricing)).not.toMatch(/hors taxe|\bHT\b/i);
     expect(JSON.stringify(en.pricing)).not.toMatch(/\$[0-9]/);
     expect(JSON.stringify(fr.pricing)).not.toMatch(/\$[0-9]/);
   });
