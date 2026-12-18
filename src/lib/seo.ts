@@ -32,6 +32,15 @@ export function pageAlternates(locale: string, path = "") {
 }
 
 /**
+ * LNAW-170 — self-canonical only (no hreflang) for French-only guide pages.
+ */
+export function pageCanonicalOnly(locale: string, path = "") {
+  return {
+    canonical: pageUrl(locale, path),
+  };
+}
+
+/**
  * LNAW-110 — `og:url` for the current localized page.
  * Child routes must set this so they do not inherit the layout home URL.
  */

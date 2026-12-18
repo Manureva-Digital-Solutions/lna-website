@@ -87,6 +87,9 @@
     "downloadPdfEn": "Download PDF (English)",
     "downloadPdfFr": "Télécharger le PDF (français)"
   },
+  "guides": {
+    "onThisPage": "On this page"
+  },
   "home": {
     "hero": {
       "heading": "Your PDFs go in.",
@@ -197,6 +200,7 @@
       "adp": {
         "title": "Compare loan insurance quotes",
         "description": "Rates, total costs and coverage shares from each quote land in the rows of your comparison sheet.",
+        "guideLink": "",
         "visualLabel": "Loan insurance quote excerpt on the left; rate, total cost and cover ratio fill into the sheet on the right.",
         "docBadge": "Loan insurance quote",
         "docHeading": "Lumina Cover"

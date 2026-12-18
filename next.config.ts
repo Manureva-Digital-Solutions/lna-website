@@ -60,6 +60,22 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // LNAW-170 — force download for the ADP comparison Excel template.
+        source: "/modele-comparatif-assurance-emprunteur.xlsx",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value:
+              'attachment; filename="modele-comparatif-assurance-emprunteur.xlsx"',
+          },
+          {
+            key: "Content-Type",
+            value:
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          },
+        ],
+      },
     ];
   },
 };

@@ -1,6 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
+import { isFrOnlyRequestPath } from "./lib/fr-only-routes";
 
 const handleI18n = createMiddleware(routing);
 
@@ -60,6 +61,12 @@ export default function middleware(request: NextRequest) {
 
   const response = toPermanentRedirect(handleI18n(request));
   if (response.status >= 300 && response.status < 400) return response;
+
+  // LNAW-170 — French-only guides must not emit hreflang Link headers.
+  if (isFrOnlyRequestPath(request.nextUrl.pathname)) {
+    response.headers.delete("link");
+    return response;
+  }
 
   const link = response.headers.get("link");
   if (link) response.headers.set("link", alignXDefault(link));

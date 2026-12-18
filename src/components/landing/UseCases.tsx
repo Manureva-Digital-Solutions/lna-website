@@ -1,4 +1,5 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
@@ -24,6 +25,7 @@ const CASES = [
 
 export function UseCases() {
   const t = useTranslations("home.useCases");
+  const locale = useLocale();
   return (
     <Section className="pt-0! pb-0! md:pt-0! md:pb-0!">
       <Container>
@@ -51,6 +53,17 @@ export function UseCases() {
                 <p className="text-body text-muted-foreground min-h-[3.5rem]">
                   {t(`${useCase}.description`)}
                 </p>
+                {/* LNAW-170 — FR homepage ADP tile links to the Excel guide. */}
+                {locale === "fr" && useCase === "adp" ? (
+                  <p className="mt-3">
+                    <Link
+                      href="/comparatif-assurance-emprunteur-excel"
+                      className="text-primary focus-visible:outline-primary text-sm font-normal hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                    >
+                      {t("adp.guideLink")}
+                    </Link>
+                  </p>
+                ) : null}
                 <div className="mt-auto pt-1">
                   <UseCaseBeforeAfter useCase={useCase} />
                 </div>
