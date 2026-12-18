@@ -76,8 +76,9 @@ export function PricingContent() {
   const billing = annual ? "annual" : "monthly";
 
   const tiers = tierKeys.map((key) => {
-    // High and Enterprise are sales-led: no public price, Contact Sales CTA.
-    const isContactSales = key === "enterprise" || key === "high";
+    // Enterprise is the only sales-led tier: no public price, Contact Sales CTA.
+    // Basic, Professional and High are self-serve, all VAT included (TTC).
+    const isContactSales = key === "enterprise";
     const featureObj = t.raw(`tiers.${key}.features`) as Record<string, string>;
     const features = Object.values(featureObj);
     return {
@@ -94,7 +95,7 @@ export function PricingContent() {
       badge: key === "professional" ? t("tiers.professional.badge") : null,
       cta: t(`tiers.${key}.cta`),
       // Self-serve tiers keep the chosen plan on the product register URL;
-      // High and Enterprise stay an explicit Contact Sales path.
+      // Enterprise stays an explicit Contact Sales path.
       ctaHref: isContactSales
         ? "/contact"
         : registerUrl({ plan: key as RegisterPlan, billing }),
