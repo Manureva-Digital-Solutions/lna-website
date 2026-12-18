@@ -143,8 +143,7 @@
         "body": "You get back the file you dropped in, filled. LNA writes cell by cell into your template: formatting, calculated columns and formulas stay exactly as you built them.",
         "before": "Your template, as you dropped it in",
         "after": "The same file, filled",
-        "videoAlt": "Illustrative demo: a broker's branded Excel template fills in, the cheapest-offer gap formula recalculates, and conditional formatting highlights the best quote",
-        "provenance": "Same illustrative sheet as the hero: empty template on the left, filled from the sample PDFs on the right."
+        "videoAlt": "Illustrative demo: a broker's branded Excel template fills in, the cheapest-offer gap formula recalculates, and conditional formatting highlights the best quote"
       },
       "mixed": {
         "heading": "Drop in the whole mixed batch",
@@ -154,15 +153,13 @@
         "roleHealth": "Health cover quote",
         "roleContract": "Contract / terms",
         "roleOther": "Other",
-        "videoAlt": "Illustrative demo: six unsorted PDFs land in a pile, each is labelled by document type, and an unrelated invoice is set aside as Other",
-        "provenance": "Sample filenames for the hero demo (Lumina Cover, Atelier Protect, Rive Prévoyance + amortisation). Fictional issuers only."
+        "videoAlt": "Illustrative demo: six unsorted PDFs land in a pile, each is labelled by document type, and an unrelated invoice is set aside as Other"
       },
       "fields": {
         "heading": "Every field in its place",
         "body": "Amounts, dates, terms: every value from the PDF lands in the right column.",
         "tableCaption": "Filled comparison sheet: one row per guarantee, one column per issuer.",
-        "videoAlt": "Illustrative demo: today values are pasted cell by cell into Excel with a typo flagged, then with LNA the same nine cells fill in one pass",
-        "provenance": "Same sample values and fictional issuers as the hero comparison sheet."
+        "videoAlt": "Illustrative demo: today values are pasted cell by cell into Excel with a typo flagged, then with LNA the same nine cells fill in one pass"
       },
       "validation": {
         "heading": "An Excel ready to share",
@@ -224,6 +221,7 @@
         "docHeading": "Résidence des Pins",
         "colField": "Field",
         "rowItem": "Item",
+        "sampleItem": "Common area maintenance",
         "rowAmount": "Amount",
         "rowKey": "Allocation key"
       }
@@ -243,8 +241,7 @@
         "userNoah": "Noah Bernard",
         "userLea": "Léa Petit",
         "userInes": "Inès Moreau",
-        "alt": "Illustrative export history: four fictional team members, the Excel files they exported, and the date and time of each export.",
-        "provenance": "Illustrative demo: fictional users and file names. Not a real client audit log."
+        "alt": "Illustrative export history: four fictional team members, the Excel files they exported, and the date and time of each export."
       }
     },
     "pricingTeaser": {
