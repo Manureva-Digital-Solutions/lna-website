@@ -140,8 +140,7 @@
         "body": "Vous récupérez le fichier que vous avez déposé, rempli. LNA écrit cellule par cellule dans votre modèle : la mise en forme, les colonnes calculées et les formules restent celles que vous avez construites.",
         "before": "Votre modèle, tel que vous l'avez déposé",
         "after": "Le même fichier, rempli",
-        "videoAlt": "Démonstration illustrative : le modèle Excel d'un courtier se remplit, la formule d'écart avec le moins cher se recalcule, et la mise en forme conditionnelle met en vert la meilleure offre",
-        "provenance": "Même feuille illustrative que le hero : modèle vide à gauche, rempli à partir des PDF d'exemple à droite."
+        "videoAlt": "Démonstration illustrative : le modèle Excel d'un courtier se remplit, la formule d'écart avec le moins cher se recalcule, et la mise en forme conditionnelle met en vert la meilleure offre"
       },
       "mixed": {
         "heading": "Déposez le paquet entier, mélangé",
@@ -151,15 +150,13 @@
         "roleHealth": "Devis complémentaire santé",
         "roleContract": "Contrat / conditions générales",
         "roleOther": "Autre",
-        "videoAlt": "Démonstration illustrative : six PDF non triés arrivent en tas, chacun reçoit son type de document, et une facture hors sujet est mise de côté en Autre",
-        "provenance": "Noms de fichiers d'exemple pour la démo du hero (Lumina Cover, Atelier Protect, Rive Prévoyance + amortissement). Émetteurs fictifs uniquement."
+        "videoAlt": "Démonstration illustrative : six PDF non triés arrivent en tas, chacun reçoit son type de document, et une facture hors sujet est mise de côté en Autre"
       },
       "fields": {
         "heading": "Chaque champ à sa place",
         "body": "Montants, dates, durées : chaque valeur du PDF arrive dans la bonne colonne.",
         "tableCaption": "Tableau comparatif rempli : une ligne par garantie, une colonne par émetteur.",
-        "videoAlt": "Démonstration illustrative : aujourd'hui les valeurs sont collées cellule par cellule dans Excel avec une erreur de saisie, puis avec LNA les neuf mêmes cellules se remplissent en une passe",
-        "provenance": "Mêmes valeurs d'exemple et émetteurs fictifs que le tableau comparatif du hero."
+        "videoAlt": "Démonstration illustrative : aujourd'hui les valeurs sont collées cellule par cellule dans Excel avec une erreur de saisie, puis avec LNA les neuf mêmes cellules se remplissent en une passe"
       },
       "validation": {
         "heading": "Un Excel prêt à partager",
@@ -220,6 +217,7 @@
         "docHeading": "Résidence des Pins",
         "colField": "Champ",
         "rowItem": "Poste",
+        "sampleItem": "Entretien parties communes",
         "rowAmount": "Montant",
         "rowKey": "Clé de répartition"
       }
@@ -239,8 +237,7 @@
         "userNoah": "Noah Bernard",
         "userLea": "Léa Petit",
         "userInes": "Inès Moreau",
-        "alt": "Historique d'exports illustratif : quatre membres d'équipe fictifs, les fichiers Excel exportés, et la date et l'heure de chaque export.",
-        "provenance": "Démo illustrative : utilisateurs et noms de fichiers fictifs. Pas un journal d'audit client réel."
+        "alt": "Historique d'exports illustratif : quatre membres d'équipe fictifs, les fichiers Excel exportés, et la date et l'heure de chaque export."
       }
     },
     "pricingTeaser": {

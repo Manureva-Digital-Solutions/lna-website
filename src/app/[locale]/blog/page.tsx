@@ -118,7 +118,7 @@ export default async function BlogPage({
       <Section className="py-6 md:py-12">
         <Container className="text-center">
           <a
-            href="/feed.xml"
+            href={`/${locale}/feed.xml`}
             className="text-muted-foreground hover:text-primary inline-flex items-center gap-2 text-sm transition-colors"
           >
             {t("rssLink")}

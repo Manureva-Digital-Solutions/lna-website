@@ -32,7 +32,6 @@ export const DEMO_USE_CASE_HEALTH = {
 export const DEMO_USE_CASE_CONDO = {
   building: "Résidence des Pins",
   docFile: "decompte-pins-t1-2026.pdf",
-  item: "Entretien parties communes",
   amount: 1240,
   /** Apportionment key (tantièmes). */
   allocationKey: "120/1000",
