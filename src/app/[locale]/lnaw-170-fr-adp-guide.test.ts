@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { getFrGuide } from "@/lib/guides";
@@ -116,5 +117,58 @@ describe("LNAW-170 FR ADP comparison guide", () => {
       isFrOnlyRequestPath("/en/comparatif-assurance-emprunteur-excel")
     ).toBe(true);
     expect(isFrOnlyRequestPath("/fr/pricing")).toBe(false);
+  });
+
+  it("contains the guide layout at 390px (padding, H1 wrap, table scroll)", () => {
+    const guide = read("src/components/guides/GuideDocument.tsx");
+    expect(guide).toMatch(/guidePageWidth/);
+    expect(guide).toMatch(/px-4/);
+    expect(guide).toMatch(/min-\[672px\]:px-8/);
+    expect(guide).toMatch(/min-w-0/);
+    expect(guide).toMatch(/break-words/);
+    expect(guide).toMatch(/text-hero/);
+    expect(guide).toMatch(/text-balance/);
+
+    const css = read("src/app/globals.css");
+    expect(css).toMatch(/LNAW-170/);
+    expect(css).toMatch(/\[data-guide-document\] table/);
+    expect(css).toMatch(/overflow-x:\s*auto/);
+  });
+
+  it("hides the globe and locale switcher on the dedicated French guide", () => {
+    const src = read("src/components/layout/language-switcher.tsx");
+    const headerBlock = src.slice(
+      src.indexOf("export function LanguageSwitcher"),
+      src.indexOf("export function FooterLanguageSwitcher")
+    );
+    const footerBlock = src.slice(
+      src.indexOf("export function FooterLanguageSwitcher")
+    );
+    expect(headerBlock).toMatch(/if \(frOnly\) return null/);
+    expect(footerBlock).toMatch(/if \(frOnly\) return null/);
+  });
+
+  it("spans the Mode d’emploi disclaimer across columns A:B", () => {
+    const xlsx = join(
+      root,
+      "public/modele-comparatif-assurance-emprunteur.xlsx"
+    );
+    const sheet = execFileSync(
+      "unzip",
+      ["-p", xlsx, "xl/worksheets/sheet2.xml"],
+      { encoding: "utf8" }
+    );
+    expect(sheet).toMatch(/mergeCell[^>]*ref="A10:B10"/);
+    expect(sheet).toMatch(/mergeCell[^>]*ref="A12:B12"/);
+    expect(sheet).toContain(
+      "Ce fichier est un outil de travail et ne constitue pas un conseil."
+    );
+    const comparatif = execFileSync(
+      "unzip",
+      ["-p", xlsx, "xl/worksheets/sheet1.xml"],
+      { encoding: "utf8" }
+    );
+    expect(comparatif).toContain("B14*$B$6");
+    expect(comparatif).toContain("MIN($B$15:$D$15)");
   });
 });

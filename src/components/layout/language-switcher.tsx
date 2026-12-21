@@ -55,8 +55,10 @@ export function LanguageSwitcher() {
   const [isPending, startTransition] = useTransition();
   const frOnly = isFrOnlyPath(pathname);
 
+  // LNAW-170: dedicated French pages have no locale switcher (globe / FR / EN).
+  if (frOnly) return null;
+
   // Fixed order FR | EN — only weight/colour marks the active locale.
-  // LNAW-170: French-only guides omit the EN switch link.
   const orderedLocales = ["fr", "en"].filter((loc) => {
     if (!(routing.locales as readonly string[]).includes(loc)) return false;
     if (frOnly && loc === "en") return false;
@@ -137,11 +139,10 @@ export function FooterLanguageSwitcher() {
 
   const frOnly = isFrOnlyPath(pathname);
   const currentLabel = locale === "fr" ? t("francais") : t("english");
-  // LNAW-170: French-only guides omit the English locale option.
   const options = [
     { locale: "en" as const, label: t("english") },
     { locale: "fr" as const, label: t("francais") },
-  ].filter((option) => !(frOnly && option.locale === "en"));
+  ];
 
   function switchLocale(nextLocale: string) {
     setOpen(false);
@@ -240,6 +241,9 @@ export function FooterLanguageSwitcher() {
       closeMenu(false);
     }
   }
+
+  // LNAW-170: dedicated French pages have no locale switcher (globe / FR / EN).
+  if (frOnly) return null;
 
   return (
     <div ref={rootRef} className="relative" data-footer-langsel>

@@ -351,4 +351,22 @@
     max-width: 100%;
     overflow-x: auto;
   }
+
+  /* LNAW-170 — keep the comparison table inside the 390px guide column. */
+  [data-guide-document] {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  [data-guide-document] table {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  [data-guide-document] th,
+  [data-guide-document] td {
+    overflow-wrap: break-word;
+    word-break: normal;
+    white-space: normal;
+  }
 }
