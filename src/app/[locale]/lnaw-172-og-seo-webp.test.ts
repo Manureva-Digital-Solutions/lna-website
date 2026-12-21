@@ -107,11 +107,38 @@ describe("LNAW-172 share images, og:locale, SEO lengths, WebP posters", () => {
     expect(post).toMatch(/ogLocale\(locale\)/);
     expect(post).toMatch(/post\.ogImage \?\? post\.image/);
     expect(post).toMatch(/summary_large_image/);
+    expect(post).toMatch(/post\.seoTitle \?\? post\.title/);
+    expect(post).toMatch(/\{post\.title\}/);
     const guide = read(
       "src/app/[locale]/comparatif-assurance-emprunteur-excel/page.tsx"
     );
     expect(guide).toMatch(/pageShareMeta\(/);
     expect(guide).toMatch(/pageCanonicalOnly\(/);
+  });
+
+  it("keeps original blog headings while SEO titles stay ≤ 60", () => {
+    const fiveFr = getAllPosts("fr").find(
+      (post) => post.slug === "five-signs-you-need-document-automation"
+    )!;
+    const whyFr = getAllPosts("fr").find(
+      (post) => post.slug === "why-pdf-to-excel-automation-matters"
+    )!;
+    const whyEn = getAllPosts("en").find(
+      (post) => post.slug === "why-pdf-to-excel-automation-matters"
+    )!;
+
+    expect(fiveFr.title).toBe(
+      "5 signes que votre équipe a besoin d'automatiser ses documents"
+    );
+    expect(whyFr.title).toBe(
+      "Pourquoi l'automatisation PDF vers Excel compte plus que jamais"
+    );
+    expect(whyEn.title).toBe(
+      "Why PDF to Excel Automation Matters More Than Ever"
+    );
+    expect(`${fiveFr.seoTitle} — LNA Blog`.length).toBeLessThanOrEqual(60);
+    expect(`${whyFr.seoTitle} — LNA Blog`.length).toBeLessThanOrEqual(60);
+    expect(`${whyEn.seoTitle} — LNA Blog`.length).toBeLessThanOrEqual(60);
   });
 
   it("keeps titles ≤ 60 and descriptions ≤ 160, still unique per locale", () => {
@@ -147,7 +174,7 @@ describe("LNAW-172 share images, og:locale, SEO lengths, WebP posters", () => {
       for (const post of getAllPosts(locale)) {
         entries.push({
           path: `/${locale}/blog/${post.slug}`,
-          title: `${post.title} — LNA Blog`,
+          title: `${post.seoTitle ?? post.title} — LNA Blog`,
           description: post.description,
         });
       }

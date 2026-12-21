@@ -17,6 +17,8 @@ export function formatReadingTime(minutes: number, locale = "en"): string {
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Optional shorter `<title>` / og:title; visible heading stays `title`. */
+  seoTitle?: string;
   description: string;
   date: string;
   author: string;
@@ -74,6 +76,7 @@ export function getPostBySlug(slug: string, locale = "en"): BlogPost | null {
   return {
     slug,
     title: data.title ?? "",
+    seoTitle: data.seoTitle ? String(data.seoTitle) : undefined,
     description: data.description ?? "",
     date: data.date ?? "",
     author: data.author ?? "LNA Team",
