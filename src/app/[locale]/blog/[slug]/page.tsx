@@ -13,7 +13,7 @@ import { BlogArticleCta } from "@/components/blog/BlogArticleCta";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { lastModified } from "@/lib/lastmod";
-import { pageAlternates, pageUrl } from "@/lib/seo";
+import { ogLocale, pageAlternates, pageUrl } from "@/lib/seo";
 import { articleGraph } from "@/lib/structured-data";
 
 function postFile(slug: string, locale: string): string {
@@ -52,14 +52,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   const shareImage = post.ogImage ?? post.image;
   const images = shareImage ? [{ url: shareImage }] : [];
+  // LNAW-172 — `<title>` / og:title may use a shorter seoTitle; H1 stays post.title.
+  const seoTitle = post.seoTitle ?? post.title;
   return {
-    title: `${post.title} — LNA Blog`,
+    title: `${seoTitle} — LNA Blog`,
     description: post.description,
     alternates: pageAlternates(locale, `/blog/${slug}`),
     openGraph: {
-      title: post.title,
+      title: seoTitle,
       description: post.description,
       url: pageUrl(locale, `/blog/${slug}`),
+      locale: ogLocale(locale),
       images,
     },
     // Override layout twitter.images so posts keep their own share card (LNAW-122).

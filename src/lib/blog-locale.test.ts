@@ -20,6 +20,7 @@ describe("blog locale content (FR MDX + EN fallback)", () => {
     expect(five?.title).toBe(
       "5 signes que votre équipe a besoin d'automatiser ses documents"
     );
+    expect(five?.seoTitle).toBe("5 signes : automatiser ses documents");
     expect(five?.category).toBe("Bonnes pratiques");
     expect(five?.image).toBe(
       "/illustrations/blog/fr/blog-cover-five-signs.png"
@@ -33,6 +34,7 @@ describe("blog locale content (FR MDX + EN fallback)", () => {
     expect(why?.title).toBe(
       "Pourquoi l'automatisation PDF vers Excel compte plus que jamais"
     );
+    expect(why?.seoTitle).toBe("Pourquoi automatiser le PDF vers Excel");
     expect(why?.category).toBe("Perspectives sectorielles");
     expect(why?.image).toBe(
       "/illustrations/blog/fr/blog-cover-pdf-to-excel.png"
