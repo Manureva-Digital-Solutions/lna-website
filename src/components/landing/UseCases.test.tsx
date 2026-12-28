@@ -36,7 +36,7 @@ describe("UseCases", () => {
     });
   });
 
-  it("renders matching FR i18n copy without a fourth case", () => {
+  it("renders matching FR i18n copy with the supplier invoices case", () => {
     renderWithIntl(<UseCases />, { locale: "fr" });
 
     const copy = fr.home.useCases;
@@ -45,10 +45,10 @@ describe("UseCases", () => {
     ).toBeInTheDocument();
 
     const articles = screen.getAllByRole("article");
-    expect(articles).toHaveLength(3);
-    expect(screen.queryByText("04")).not.toBeInTheDocument();
+    expect(articles).toHaveLength(4);
+    expect(within(articles[3]).getByText("04")).toBeInTheDocument();
 
-    CASES.forEach((key) => {
+    [...CASES, "invoices" as const].forEach((key) => {
       expect(
         screen.getByRole("heading", { name: copy[key].title })
       ).toBeInTheDocument();

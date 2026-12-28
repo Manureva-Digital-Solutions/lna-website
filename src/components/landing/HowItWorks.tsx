@@ -1,8 +1,10 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { StepsLoopVisual } from "@/components/landing/visuals/StepsLoopVisual";
+import { ProofCards } from "@/components/landing/ProofCards";
+import { hasFrProofMedia } from "@/components/media/fr-proof-media";
 
 const STEPS = ["template", "documents", "download"] as const;
 
@@ -15,6 +17,7 @@ const STEPS = ["template", "documents", "download"] as const;
  */
 export function HowItWorks() {
   const t = useTranslations("home.howItWorks");
+  const locale = useLocale();
   return (
     <Section id="steps" className="pt-4 pb-4 md:pt-4 md:pb-4">
       <Container className="flex flex-col gap-9">
@@ -38,6 +41,12 @@ export function HowItWorks() {
             <StepsLoopVisual />
           </div>
         </AnimateIn>
+        {/* LNAW-189 — FR proof cards. */}
+        {hasFrProofMedia(locale) ? (
+          <AnimateIn>
+            <ProofCards />
+          </AnimateIn>
+        ) : null}
       </Container>
     </Section>
   );

@@ -190,10 +190,23 @@
         "description": "Animation : un modèle Excel est déposé et chargé, quatre PDF d'exemple sont classés avec leur type de document, puis le tableau comparatif se remplit et Télécharger Excel est pressé.",
         "videoAlt": "Démonstration illustrative : un modèle Excel vide est déposé, quatre PDF d'exemple sont étiquetés, puis le fichier rempli est téléchargé",
         "dropHint": "Zone de dépôt du modèle Excel"
+      },
+      "proofs": {
+        "heading": "Votre modèle Excel et la preuve de chaque valeur",
+        "template": {
+          "title": "Importez votre propre modèle Excel",
+          "description": "LNA s'adapte à vos colonnes et y reporte les valeurs de vos PDF, quelle que soit leur mise en page.",
+          "alt": "Un devis fournisseur, une facture scannée et un relevé syndic alimentent les colonnes Fournisseur, Référence, Montant HT, TVA et Total TTC de votre modèle Excel."
+        },
+        "source": {
+          "title": "Retrouvez chaque valeur dans le PDF source",
+          "description": "Un clic sur une cellule affiche, côte à côte, l'extrait exact du document d'origine.",
+          "alt": "Une cellule sélectionnée dans le tableau Excel est reliée à la ligne correspondante, surlignée dans l'extrait source du PDF d'origine."
+        }
       }
     },
     "useCases": {
-      "heading": "Trois situations que LNA traite aujourd'hui",
+      "heading": "Quatre situations que LNA traite aujourd'hui",
       "adp": {
         "title": "Comparer des devis d'assurance emprunteur",
         "description": "Les taux, coûts totaux et quotités de chaque devis atterrissent dans les lignes de votre tableau de comparaison.",
@@ -223,7 +236,13 @@
         "rowItem": "Poste",
         "sampleItem": "Entretien parties communes",
         "rowAmount": "Montant",
-        "rowKey": "Clé de répartition"
+        "rowKey": "Clé de répartition",
+        "videoAlt": "Démonstration illustrative : un relevé syndic scanné de 112 pages est reporté dans votre fichier Excel, dans l'ordre exact des lots, avec l'extrait du PDF source affiché à côté de la cellule."
+      },
+      "invoices": {
+        "title": "Traiter un lot de factures fournisseurs",
+        "description": "Fournisseur, référence, quantités et montants de chaque facture arrivent ligne par ligne dans un seul fichier Excel structuré.",
+        "videoAlt": "Démonstration illustrative : 20 factures fournisseurs sont regroupées dans un seul fichier Excel structuré, prêt pour votre ERP."
       }
     },
     "trust": {

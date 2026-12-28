@@ -18,6 +18,8 @@ import {
   featuresScreencastSources,
 } from "@/lib/features-screencast";
 import { pageAlternates, pageShareMeta } from "@/lib/seo";
+import { ProofCards } from "@/components/landing/ProofCards";
+import { hasFrProofMedia } from "@/components/media/fr-proof-media";
 
 export async function generateMetadata({
   params,
@@ -91,6 +93,10 @@ export default async function FeaturesPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "features" });
+  const tProofs = await getTranslations({
+    locale,
+    namespace: "home.howItWorks.proofs",
+  });
   // Self-hosted screencast only when media pack is on disk.
   const screencastReady = featuresScreencastReady(locale);
   const screencast = screencastReady ? featuresScreencastSources(locale) : null;
@@ -276,6 +282,22 @@ export default async function FeaturesPage({
           </div>
         </Container>
       </Section>
+
+      {/* LNAW-189 — FR proof cards. */}
+      {hasFrProofMedia(locale) ? (
+        <Section id="proof-cards" className="py-10 md:py-16">
+          <Container>
+            <AnimateIn>
+              <h2 className="text-h2 text-foreground mb-6 md:mb-10">
+                {tProofs("heading")}
+              </h2>
+            </AnimateIn>
+            <AnimateIn>
+              <ProofCards />
+            </AnimateIn>
+          </Container>
+        </Section>
+      ) : null}
 
       {/* Comparison Table */}
       <Section className="bg-gray-10 border-border border-t py-10 md:py-16">
