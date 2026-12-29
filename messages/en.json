@@ -190,6 +190,19 @@
         "description": "Animation: an Excel template drops in and loads, four sample PDFs are sorted with document-type tags, then the comparison sheet fills and Download Excel is pressed.",
         "videoAlt": "Illustrative demo: blank Excel template drops in, four sample PDFs are labelled, then the filled file is downloaded",
         "dropHint": "Excel template drop zone"
+      },
+      "proofs": {
+        "heading": "Your Excel template and the proof behind every value",
+        "template": {
+          "title": "Bring your own Excel template",
+          "description": "LNA adapts to your columns and fills them from your PDFs, whatever their layout.",
+          "alt": "A supplier quote, a scanned invoice and a condo statement fill the Supplier, Reference, Net amount, VAT and Total columns of your Excel template."
+        },
+        "source": {
+          "title": "Trace every value back to its source PDF",
+          "description": "One click on a cell shows the exact excerpt from the original document, side by side.",
+          "alt": "A selected cell in the Excel sheet is linked to the matching row, highlighted in the source excerpt of the original PDF."
+        }
       }
     },
     "useCases": {
@@ -223,7 +236,13 @@
         "rowItem": "Item",
         "sampleItem": "Common area maintenance",
         "rowAmount": "Amount",
-        "rowKey": "Allocation key"
+        "rowKey": "Allocation key",
+        "videoAlt": "Illustrative demo: a 112-page scanned condo statement is filled into your Excel file in exact lot order, with the source PDF excerpt shown next to the cell."
+      },
+      "invoices": {
+        "title": "Process a batch of supplier invoices",
+        "description": "Supplier, reference, quantities and amounts from each invoice land line by line in one structured Excel file.",
+        "videoAlt": "Illustrative demo: 20 supplier invoices are combined into one structured, ERP-ready Excel file."
       }
     },
     "trust": {
